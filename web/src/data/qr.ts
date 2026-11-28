@@ -61,6 +61,7 @@ const diLuarKatalog: QrEntry[] = [
       ["yellow-bourbon", "Yellow Bourbon"],
       ["manglayang-honey", "Manglayang Honey"],
       ["blueberry-infused", "Blueberry Infused"],
+      ["gunung-tilu", "Gunung Tilu"], // owner, 29 Nov 2026
     ] as const
   ).map(([slug, name]) => ({
     code: `${slug}-pack1`,
