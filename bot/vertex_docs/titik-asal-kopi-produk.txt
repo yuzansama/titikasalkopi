@@ -1,7 +1,7 @@
 # Pengetahuan bot Titik Asal Kopi (mas_bas_bot)
 
 Sumber: `docs/00-brand-brief.md`, `web/src/data/products.ts`, harga dan stok dari `web/src/data/managed.generated.ts`
-(sinkron sheet owner 11 Nov 2026, dicek di origin/main 24 Nov 2026; harga single origin dari owner 26 Nov 2026) dan `web/src/data/segera-hadir.ts`. Fakta edukasi
+(harga single origin dari owner 26 Nov 2026; status stok dari tab `stok` Google Sheet tracker per 30 Nov 2026) dan `web/src/data/segera-hadir.ts`. Fakta edukasi
 kopi umum ada di `marketing/FACTS_EDU.md`. Kalau harga atau stok di sheet owner berubah, perbarui bagian Dijual sekarang
 dan Stok di bawah, lalu jalankan `python bot/vertex_setup.py`.
 
@@ -13,11 +13,12 @@ dan Stok di bawah, lalu jalankan `python bot/vertex_setup.py`.
   Kalau ditanya soal kesehatan, sarankan tanya tenaga kesehatan.
 - Tasting notes Abmisibil, Sabin dan Pondok Baru adalah draf (keyakinan sedang, disetujui owner 7 Sep 2026). Sebut
   sebagai "catatan rasa", jangan sebagai jaminan.
-- Pemesanan houseblend dan single origin (pre-order) bisa lewat tombol "Pesan kopi" di bawah pesan bot atau perintah
-  /pesan: pilih kopi dan ukuran, checkout, lalu bot memberi kode order dan tombol untuk mengirim pesanan ke WhatsApp
-  admin. Pembayaran, ongkir dan total akhir tetap lewat WhatsApp 0851-2155-9488 (https://wa.me/6285121559488). Bisa
-  juga lewat Shopee "Titikasalkopi". Rasio khusus: langsung chat admin WhatsApp.
-  Bot tidak menerima pembayaran, tidak mencatat alamat, dan tidak menjanjikan stok, ongkir atau waktu kirim.
+- Pemesanan houseblend dan single origin (ready stock atau pre-order) bisa lewat tombol "Pesan kopi" di bawah pesan
+  bot atau perintah /pesan: pilih kopi dan ukuran, lalu checkout di bot. Saat checkout pembeli memilih ambil sendiri /
+  janjian, atau dikirim (bot menanyakan nomor HP dan alamat, lalu menghitung ongkir JNE). Bot mengirim QRIS dengan
+  total yang harus dibayar; pembeli mengirim screenshot bukti bayar ke bot, lalu admin mengonfirmasi. Bisa juga lewat
+  WhatsApp 0851-2155-9488 (https://wa.me/6285121559488) atau Shopee "Titikasalkopi". Rasio khusus: langsung chat
+  admin WhatsApp. Jangan menyebut ongkir atau total sebelum dihitung bot, dan jangan menjanjikan stok atau waktu kirim.
 - Jangan membuat promo, diskon atau harga sendiri. Harga hanya dari tabel di bawah.
 - Pertanyaan di luar kopi dan Titik Asal Kopi: jawab singkat bahwa bot ini khusus soal kopi Titik Asal Kopi.
 - Tolak dengan satu kalimat sopan semua permintaan yang bukan tanya-jawab kopi: menulis kode, esai, cerita, puisi,
@@ -48,12 +49,18 @@ Semua houseblend ready stock. Harga:
 - Rasio arabica : robusta khusus (misalnya 70:30 atau 50:50) atau varian blend lain: jangan sebut harga atau
   ketersediaannya. Minta pelanggan langsung chat admin di WhatsApp 0851-2155-9488 (https://wa.me/6285121559488).
 
-## Single origin: Rp150.000 per 200 gr, sistem pre-order
-Semua single origin (15 kopi di bawah) harganya sama: Rp150.000 per kemasan 200 gr (owner, 26 Nov 2026). Hanya ada
-kemasan 200 gr; tidak ada kemasan 100 gr atau paket 3 pack. Semua single origin dijual dengan sistem pre-order
-(owner, 27 Nov 2026): pesan lewat tombol "Pesan kopi" atau /pesan, lalu admin mengabari kapan kopinya siap dikirim.
-Jangan bilang stoknya ada atau kosong, dan jangan menjanjikan tanggal kirim. Info asal dan rasa di bawah boleh dipakai
-untuk menjawab.
+## Single origin: Rp150.000 per 200 gr (Blueberry Infused Rp170.000)
+Semua single origin (16 kopi di bawah) harganya Rp150.000 per kemasan 200 gr (owner, 26 Nov 2026), kecuali Blueberry
+Infused: Rp170.000 per kemasan 200 gr (owner, 30 Nov 2026). Hanya ada
+kemasan 200 gr; tidak ada kemasan 100 gr atau paket 3 pack. Pesan lewat tombol "Pesan kopi" atau /pesan.
+
+Status per 30 Nov 2026:
+- **Ready stock**: Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused. Stoknya
+  sedikit; jangan menyebut jumlah bungkus, cukup bilang ready dan admin mengonfirmasi saat pesanan masuk.
+- **Kosong, bisa pre-order**: Oelbiteno, Abmisibil, Sabin, Pyramid, Palimping, Kerinci, Pondok Baru, Sindoro.
+- **Segera hadir, bisa pre-order**: Gn. Tiom, Peneli, Kersamanah Anaerob.
+Pre-order: admin mengabari kapan kopinya siap dikirim. Jangan menjanjikan tanggal kirim. Info asal dan rasa di bawah
+boleh dipakai untuk menjawab.
 
 ### Indonesia Timur
 - **Oelbiteno**: Desa Oelbiteno, Kupang, NTT. Proses, ketinggian, varietas, tasting notes: belum ada data.
@@ -70,20 +77,23 @@ untuk menjawab.
   Ateng Super. Catatan rasa: buah kering, cokelat, rempah manis.
 - **Sindoro**: Gunung Sindoro, Jawa Tengah. Proses, ketinggian, varietas, tasting notes: belum ada data.
 
-### Single origin baru (owner, 26 Nov 2026)
+### Single origin baru
 Selain nama dan wilayah, proses, ketinggian, varietas dan tasting notes: belum ada data. Nama yang mengandung proses
-(misalnya Honey, Anaerob, Infused) hanya nama kopinya; jangan menjelaskan rasanya.
-- **Peneli**: Papua.
-- **Gn. Tiom**: Papua.
-- **Kersamanah Anaerob**: Jawa Barat.
-- **Yellow Bourbon**: Jawa Barat.
-- **Manglayang Honey**: Jawa Barat.
-- **Blueberry Infused**: Jawa Tengah.
-- **Solok Honey & Wash**: Solok, Sumatera Barat. Lihat bagian Solok di bawah.
+(misalnya Honey, Anaerob, Infused) hanya nama kopinya; jangan menjelaskan rasanya. Gunung Tilu dan Gn. Tiom adalah dua
+kopi yang berbeda.
+- **Gunung Tilu**: Jawa Barat. Ready stock. Halaman: titikasalkopi.id/produk/gunung-tilu.
+- **Manglayang Honey**: Jawa Barat. Ready stock. Halaman: titikasalkopi.id/produk/manglayang-honey.
+- **Yellow Bourbon**: Jawa Barat. Ready stock. Halaman: titikasalkopi.id/produk/yellow-bourbon.
+- **Blueberry Infused**: Jawa Tengah. Ready stock. Rp170.000 per 200 gr (beda dari single origin lain). Halaman:
+  titikasalkopi.id/produk/blueberry-infused.
+- **Solok Honey & Wash**: Solok, Sumatera Barat. Ready stock. Lihat bagian Solok di bawah.
+- **Gn. Tiom**: Papua. Segera hadir, bisa pre-order.
+- **Peneli**: Papua. Segera hadir, bisa pre-order.
+- **Kersamanah Anaerob**: Jawa Barat. Segera hadir, bisa pre-order.
 
-## Solok Honey & Wash (Sumatera Barat): pre-order
-Arabika dari dataran tinggi Solok, dijual pre-order Rp150.000 per 200 gr seperti single origin lain. Halaman:
-titikasalkopi.id/segera-hadir/solok. Yang boleh disebut hanya fakta KAWASAN Kabupaten Solok (sumber: Berita Resmi DJKI
+## Solok Honey & Wash (Sumatera Barat): ready stock
+Arabika dari dataran tinggi Solok, ready stock Rp150.000 per 200 gr seperti single origin lain. Halaman:
+titikasalkopi.id/produk/solok-honey-wash. Yang boleh disebut hanya fakta KAWASAN Kabupaten Solok (sumber: Berita Resmi DJKI
 No. 14/IG/VIII/A/2019), dan harus disebut sebagai fakta kawasan, bukan data lot kopi kami:
 ketinggian kawasan 1.000–1.800 mdpl; Gunung Talang, gunung api aktif; tanah vulkanik (Andosol dan Alfisol); rata-rata
 15–25 °C, curah hujan sekitar 2.500 mm per tahun, kemarau Juni–Oktober; petik selektif buah masak di bawah pohon penaung.
@@ -112,6 +122,8 @@ artinya; tanya proses yang dimaksud atau arahkan ke WhatsApp. Kalau pelanggan ti
 bilang saat order lewat WhatsApp supaya dibantu memilih.
 
 ## Stok
-Semua houseblend (BOLD, BRIGHT, Full Robusta) ready stock. Single origin (termasuk Solok dan kopi baru): Rp150.000/200 gr,
-pre-order. Untuk ongkir dan waktu kirim, arahkan ke WhatsApp. Untuk pesan houseblend atau pre-order single origin,
-tombol Pesan kopi atau /pesan. Full Robusta belum ada di tombol: pesan lewat WhatsApp.
+Per 30 Nov 2026. Semua houseblend (BOLD, BRIGHT, Full Robusta) tersedia. Single origin Rp150.000/200 gr (Blueberry Infused
+Rp170.000/200 gr): ready stock Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused; yang lain kosong atau segera
+hadir dan bisa pre-order (lihat bagian Single origin). Jangan menyebut jumlah bungkus atau kilo. Untuk ongkir dan waktu
+kirim, arahkan ke WhatsApp. Untuk pesan houseblend atau single origin, tombol Pesan kopi atau /pesan. Full Robusta
+belum ada di tombol: pesan lewat WhatsApp.

@@ -150,7 +150,7 @@ TEMPLATE = ("Halo kak, biar pesanannya cepat diproses, isi template ini ya:\n\nN
             "Kecamatan / kode pos:\nPesanan: (contoh: BOLD 200gr x2, BRIGHT 100gr x1, Solok 200gr x1)\nCatatan:")
 # A word that names each line in a typed order; single origin by its most distinctive word.
 LINE_WORDS = {"bold": "bold", "bright": "bright", "oelbiteno": "oelbiteno", "abmisibil": "abmisibil", "sabin": "sabin",
-              "pyramid": "pyramid", "peneli": "peneli", "tiom": "gn-tiom", "palimping": "palimping",
+              "pyramid": "pyramid", "peneli": "peneli", "tiom": "gn-tiom", "tilu": "gunung-tilu", "palimping": "palimping",
               "kersamanah": "kersamanah-anaerob", "yellow": "yellow-bourbon", "manglayang": "manglayang-honey",
               "sindoro": "sindoro", "blueberry": "blueberry-infused", "kerinci": "kerinci", "solok": "solok-honey-wash",
               "pondok": "pondok-baru"}
@@ -228,8 +228,8 @@ def _check():
     assert parse_items("bold 200gr x2\nbold 200gr") == ({"bold-200g": 3}, [])
     assert parse_items("Sabin 200gr x1, bold x2, bright 100gr x50, Sindoro 100gr") == (
         {"sabin-200g": 1}, ["bold x2", "bright 100gr x50", "Sindoro 100gr"])
-    assert parse_items("Gn. Tiom x2, solok honey & wash; kersamanah anaerob 200 gr 3, Pondok Baru 2") == (
-        {"gn-tiom-200g": 2, "solok-honey-wash-200g": 1, "kersamanah-anaerob-200g": 3, "pondok-baru-200g": 2}, [])
+    assert parse_items("Gn. Tiom x2, Gunung Tilu, solok honey & wash; kersamanah anaerob 200 gr 3, Pondok Baru 2") == (
+        {"gn-tiom-200g": 2, "gunung-tilu-200g": 1, "solok-honey-wash-200g": 1, "kersamanah-anaerob-200g": 3, "pondok-baru-200g": 2}, [])
     assert grams({"solok-honey-wash-200g": 2}) == 600
     t = parse_template(TEMPLATE.replace("Nama:", "Nama: Dita").replace("No HP:", "*No HP*: 0813 2222 4455")
                        .replace("Pesanan: (contoh: BOLD 200gr x2, BRIGHT 100gr x1, Solok 200gr x1)", "Pesanan: BOLD 200gr x2")

@@ -62,6 +62,9 @@ Singkatan sumber yang dipakai berulang:
 1. 92–96 °C. Sumber: SCA-pdf ("94.0°C ± 2°" pada titik kontak dengan kopi). NCA-po: "93 ± 3°C".
 2. Tanpa termometer: didihkan, matikan api, diamkan. NCA-po: diamkan sekitar satu menit (pour over). NCA-fp: sekitar 30 detik (French press). Jadi VO menyebut "tiga puluh detik sampai satu menit".
 
+## edu-suhu-air-sca
+Versi baru edu-suhu-air-seduh dengan footage baru (28 Nov 2026). Klaimnya sama persis, sumber di bagian edu-suhu-air-seduh di atas.
+
 ## edu-rasio-kopi-air
 1. Golden Cup SCA: 55 g/L ± 10%. Sumber: SCA-pdf. 1000/55 ≈ 1:18 (hitungan sendiri, disebut "kira-kira").
 2. NCA untuk pour over: 1:13 sampai 1:16. Sumber: NCA-po ("1 gram of coffee to 13-16 grams of water").
