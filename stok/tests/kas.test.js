@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bertanda, hitungKas } from "../src/lib.js";
+import { bertanda, hitungKas, stokKiloan } from "../src/lib.js";
 
 const data = {
   pemodal: [{ nama: "A", modal: 500000 }, { nama: "B", modal: 500000 }],
@@ -42,4 +42,18 @@ test("bertanda", () => {
   assert.equal(bertanda(1500), "+Rp1.500");
   assert.equal(bertanda(-1500), "−Rp1.500");
   assert.equal(bertanda(0), "Rp0");
+});
+
+test("stokKiloan: opname terakhir + masuk − keluar sesudahnya", () => {
+  const rows = [
+    { id: 5, tanggal: "2026-11-30", beans: "Full Arabika", jenis: "keluar", gram: 740 },
+    { id: 4, tanggal: "2026-11-30", beans: "Full Arabika", jenis: "opname", gram: 3300 },
+    { id: 1, tanggal: "2026-11-20", beans: "Full Arabika", jenis: "masuk", gram: 9999 }, // sebelum opname: tidak dihitung
+    { id: 2, tanggal: "2026-11-30", beans: "50:50", jenis: "opname", gram: 900 },
+    { id: 6, tanggal: "2026-12-01", beans: "50:50", jenis: "masuk", gram: 1000 },
+  ];
+  assert.deepEqual(stokKiloan(rows), [
+    { beans: "50:50", gram: 1900, opname: "2026-11-30" },
+    { beans: "Full Arabika", gram: 2560, opname: "2026-11-30" },
+  ]);
 });

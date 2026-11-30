@@ -160,6 +160,20 @@ create table if not exists public.po (
 );
 alter table public.po alter column kg drop not null;
 
+-- Stok kiloan (owner, 30 Nov 2026): biji per beans dalam gram, di luar
+-- hitungan bungkus. Opname = angka hasil hitung (mutlak); masuk/keluar =
+-- perubahan sesudahnya. Rumusnya stokKiloan() di src/lib.js.
+create table if not exists public.stok_kg (
+  id         bigint generated always as identity primary key,
+  tanggal    date not null default current_date,
+  beans      text not null check (char_length(beans) between 1 and 60),
+  jenis      text not null check (jenis in ('opname', 'masuk', 'keluar')),
+  gram       integer not null check (gram between 0 and 1000000 and (jenis = 'opname' or gram > 0)),
+  catatan    text check (catatan is null or char_length(catatan) <= 200),
+  oleh       uuid references auth.users (id) on delete set null default auth.uid(),
+  dibuat_at  timestamptz not null default now()
+);
+
 -- Rincian PO: beans apa dan berapa (pcs atau kg) per batch.
 create table if not exists public.po_item (
   id      bigint generated always as identity primary key,
@@ -241,8 +255,9 @@ alter table public.setoran      enable row level security;
 alter table public.pengembalian enable row level security;
 alter table public.po           enable row level security;
 alter table public.po_item      enable row level security;
+alter table public.stok_kg      enable row level security;
 do $$ declare t text; begin
-  foreach t in array array['pemodal', 'belanja', 'setoran', 'pengembalian', 'po', 'po_item'] loop
+  foreach t in array array['pemodal', 'belanja', 'setoran', 'pengembalian', 'po', 'po_item', 'stok_kg'] loop
     execute format('drop policy if exists %I on public.%I', t || '_owner', t);
     execute format(
       'create policy %I on public.%I for all to authenticated using (public.peran_saya() = ''owner'') with check (public.peran_saya() = ''owner'')',
@@ -370,6 +385,24 @@ as $$
    order by v.urutan, v.kode
 $$;
 
+-- Kopi kiloan yang dijual (mis. ke pemodal dengan harga modal): stok keluar
+-- dan uangnya tercatat dalam satu transaksi. Hanya owner.
+create or replace function public.jual_kiloan(p_beans text, p_gram integer, p_uang integer, p_catatan text, p_tanggal date)
+returns bigint
+language plpgsql security definer set search_path = public
+as $$
+declare pid bigint;
+begin
+  if public.peran_saya() is distinct from 'owner' then
+    raise exception 'Hanya owner yang bisa mencatat penjualan kiloan' using errcode = '42501';
+  end if;
+  insert into public.penjualan (uang_diterima, oleh, catatan) values (p_uang, auth.uid(), p_catatan) returning id into pid;
+  insert into public.stok_kg (tanggal, beans, jenis, gram, catatan)
+  values (coalesce(p_tanggal, current_date), p_beans, 'keluar', p_gram, p_catatan);
+  return pid;
+end
+$$;
+
 -- ------------------------------------------------------------------
 -- Hak eksekusi dan tabel
 -- ------------------------------------------------------------------
@@ -377,7 +410,8 @@ $$;
 revoke all on all tables in schema public from anon;
 revoke execute on all functions in schema public from public, anon;
 grant execute on function public.peran_saya(), public.buat_undangan(text, public.peran),
-  public.klaim_undangan(text), public.catat_penjualan(jsonb, integer), public.stok_saat_ini()
+  public.klaim_undangan(text), public.catat_penjualan(jsonb, integer), public.stok_saat_ini(),
+  public.jual_kiloan(text, integer, integer, text, date)
   to authenticated;
 revoke execute on function public.buat_kode_undangan() from authenticated;
 
