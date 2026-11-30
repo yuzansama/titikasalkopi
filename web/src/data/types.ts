@@ -95,8 +95,12 @@ export type Variant = {
 export type Origin = {
   /** Desa atau lokasi spesifik bila disebut brief, selain itu null. */
   place: string | null;
-  /** Wilayah lebih luas, mis. "Pegunungan Bintang". TANPA provinsi. */
-  region: string;
+  /**
+   * Wilayah lebih luas, mis. "Pegunungan Bintang". TANPA provinsi.
+   * null bila owner hanya menyebut provinsi (mis. Yellow Bourbon): wilayah
+   * tidak dikarang, dan provinsi tidak diulang sebagai wilayah (FR-07).
+   */
+  region: string | null;
   /** Provinsi, mis. "Papua". Dipakai metadata SEO (FR-44). */
   province: string;
   process: string | null;

@@ -148,7 +148,9 @@ export function katalogMetadata(): Metadata {
   return buildPageMetadata({
     title: "Katalog Kopi — Houseblend BOLD & BRIGHT",
     description:
-      "Katalog Titik Asal Kopi: houseblend BOLD dan BRIGHT dalam kemasan 100 gr, 200 gr, dan 1 kg. Single origin dari Papua, Kupang, Aceh, Garut, dan Kerinci sedang kosong.",
+      // 30 Nov 2026: lima single origin baru dijual (Jawa Barat, Jawa Tengah,
+      // Solok); origin lama masih ditandai kosong di sheet.
+      "Katalog Titik Asal Kopi: houseblend BOLD dan BRIGHT dalam kemasan 100 gr, 200 gr, dan 1 kg, serta single origin baru dari Jawa Barat, Jawa Tengah, dan Solok dalam kemasan 200 gr.",
     path: "/katalog",
     keywords: [
       "katalog kopi",
@@ -203,6 +205,22 @@ export function segeraHadirMetadata(kopi: { slug: string; name: string; wilayah:
     description: `Single origin ${kopi.name}, ${kopi.wilayah}, segera hadir di ${site.name}. ${kopi.ringkas} Minta dikabari lewat WhatsApp saat tersedia.`,
     path: `/segera-hadir/${kopi.slug}`,
     keywords: [`kopi ${kopi.name}`, `kopi ${kopi.wilayah}`, `arabika ${kopi.name}`],
+  });
+}
+
+/**
+ * Halaman lama yang dialihkan karena isinya pindah (mis. `/segera-hadir/solok`
+ * setelah kopinya dijual). `noindex`, dan kanonisnya menunjuk ke halaman
+ * TUJUAN, bukan dirinya sendiri: mesin pencari diminta memindahkan nilai
+ * tautan lama ke sana. Pengalihannya sendiri ada di halaman (meta refresh),
+ * karena ekspor statis tidak bisa mengirim HTTP 301.
+ */
+export function pindahMetadata(input: { name: string; from: string; to: string }): Metadata {
+  return buildPageMetadata({
+    title: `${input.name} sudah tersedia`,
+    description: `Halaman ${input.from} sudah pindah. ${input.name} kini dijual di ${site.name}.`,
+    path: input.to,
+    noIndex: true,
   });
 }
 
@@ -274,7 +292,9 @@ function pathOf(product: Product): string {
  */
 export function productTitle(product: Product): string {
   if (product.category === "single-origin" && product.origin) {
-    return `${product.name} — Kopi ${product.origin.province}, ${product.origin.region}`;
+    // Wilayah boleh null (mis. Yellow Bourbon): "Yellow Bourbon — Kopi Jawa Barat".
+    const { province, region } = product.origin;
+    return `${product.name} — Kopi ${region ? `${province}, ${region}` : province}`;
   }
   switch (product.line) {
     case "bold":

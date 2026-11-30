@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { check, summary } from "./_ts-load.mjs";
-import { validateCatalogPayload } from "./sync-katalog.mjs";
+import { KNOWN_STOCK_SLUGS, render, validateCatalogPayload } from "./sync-katalog.mjs";
 
 const HARGA = {
   "single.signature.pack1": 140_000,
@@ -151,6 +151,75 @@ check("KD-08: status stok yang hilang atau tidak dikenal ditolak", () => {
     good({ stok: { ...STOK, abmisibil: "habis" } }),
     /hanya boleh available atau out-of-stock/,
   );
+});
+
+/* ------------------------------------------------------------------ */
+/* Slug stok opsional — lima single origin baru (30 Nov 2026)          */
+/* ------------------------------------------------------------------ */
+
+const BARU = [
+  "gunung-tilu",
+  "manglayang-honey",
+  "yellow-bourbon",
+  "solok-honey-wash",
+  "blueberry-infused",
+];
+
+check("Stok opsional: sheet TANPA baris kelima biji baru tetap diterima", () => {
+  // Inilah keadaan sheet saat PR ini digabung. Sinkronisasi malam tidak boleh
+  // merah hanya karena owner belum sempat menambah lima baris.
+  assert.deepEqual(validateCatalogPayload(good()), []);
+});
+
+check("Stok opsional: sheet DENGAN baris kelima biji baru juga diterima", () => {
+  const stok = { ...STOK, ...Object.fromEntries(BARU.map((s) => [s, "available"])) };
+  stok["yellow-bourbon"] = "out-of-stock";
+  assert.deepEqual(validateCatalogPayload(good({ stok })), []);
+});
+
+check("Stok opsional: status salah ketik pada biji baru tetap ditolak", () => {
+  failsWith(
+    good({ stok: { ...STOK, "gunung-tilu": "habis" } }),
+    /"gunung-tilu" bernilai "habis"/,
+  );
+});
+
+check("Stok: slug yang benar-benar asing tetap ditolak", () => {
+  failsWith(
+    good({ stok: { ...STOK, "gunung-tiluu": "available" } }),
+    /Slug "gunung-tiluu" di tab "stok" tidak dikenali kode/,
+  );
+});
+
+check("Stok opsional: baris yang tidak ada TIDAK ditulis sebagai undefined", () => {
+  const previous = readFileSync(
+    join(import.meta.dirname, "..", "src", "data", "managed.generated.ts"),
+    "utf8",
+  );
+  const tanpa = render(HARGA, STOK, previous);
+  assert.ok(!/undefined/.test(tanpa.slice(tanpa.indexOf("stok: {"))), "slug opsional tertulis undefined");
+  for (const slug of BARU) {
+    assert.ok(!tanpa.includes(`"${slug}":`), `${slug} tertulis padahal tidak ada di sheet`);
+  }
+
+  const dengan = render(HARGA, { ...STOK, "solok-honey-wash": "out-of-stock" }, previous);
+  assert.ok(
+    dengan.includes(`"solok-honey-wash": "out-of-stock",`),
+    "status biji baru dari sheet tidak ditulis",
+  );
+});
+
+check("Stok: setiap managedStatus() di products.ts dikenali sinkronisasi", () => {
+  // Slug yang dipakai kode tetapi tidak dikenal skrip berarti owner tidak bisa
+  // menandainya kosong: barisnya di sheet akan ditolak sebagai slug asing.
+  const products = readFileSync(
+    join(import.meta.dirname, "..", "src", "data", "products.ts"),
+    "utf8",
+  );
+  const used = [...products.matchAll(/managedStatus\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(used.length >= 16, `hanya ${used.length} managedStatus ditemukan`);
+  const missing = used.filter((slug) => !KNOWN_STOCK_SLUGS.includes(slug));
+  assert.deepEqual(missing, [], `slug dipakai products.ts tapi tidak dikenal sync: ${missing.join(", ")}`);
 });
 
 check("KD-08: setiap managedPrice() di products.ts punya kunci wajib", () => {

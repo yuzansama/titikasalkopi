@@ -21,7 +21,9 @@ const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const VALID_TIERS: readonly Tier[] = ["signature", "reguler"];
 
 /** Hitungan pagar dari brand brief (V-15). */
-export const EXPECTED_SINGLE_ORIGIN_COUNT = 8;
+// 8 -> 13 pada 30 Nov 2026: Gunung Tilu, Manglayang Honey, Yellow Bourbon,
+// Solok Honey & Wash, dan Blueberry Infused mulai dijual (owner).
+export const EXPECTED_SINGLE_ORIGIN_COUNT = 13;
 export const EXPECTED_HOUSEBLEND_LINE_COUNT = 3;
 export const EXPECTED_HOUSEBLEND_VARIANT_COUNT = 8;
 
@@ -177,8 +179,20 @@ export function assertCatalogValid(products: Product[]): void {
       if (product.origin === undefined) {
         report(slug, "single origin wajib punya `origin` (FR-07).", "V-07");
       } else {
-        if (!isNonEmptyString(product.origin.region)) {
-          report(slug, "`origin.region` wajib diisi.", "V-07");
+        // `region` boleh null sejak 30 Nov 2026: untuk Yellow Bourbon dan
+        // Blueberry Infused owner hanya menyebut provinsi. Mengulang provinsi
+        // sebagai wilayah mencetak "Jawa Barat, Jawa Barat", dan mengisi
+        // wilayah lain berarti menebak (FR-07). Bila diisi, tetap tidak boleh
+        // string kosong.
+        if (
+          product.origin.region !== null &&
+          !isNonEmptyString(product.origin.region)
+        ) {
+          report(
+            slug,
+            "`origin.region` bila diisi tidak boleh kosong; tulis null bila tidak diketahui.",
+            "V-07",
+          );
         }
         if (!isNonEmptyString(product.origin.province)) {
           report(

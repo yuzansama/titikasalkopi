@@ -84,7 +84,8 @@ function originFacts(product: Product): Array<{ label: string; value: string }> 
   if (!origin) return [];
   const facts: Array<{ label: string; value: string }> = [];
   if (origin.place) facts.push({ label: "Lokasi", value: origin.place });
-  facts.push({ label: "Wilayah", value: origin.region });
+  // Wilayah null bila owner hanya menyebut provinsi; barisnya dilewati.
+  if (origin.region) facts.push({ label: "Wilayah", value: origin.region });
   facts.push({ label: "Provinsi", value: origin.province });
   if (origin.process) facts.push({ label: "Proses", value: origin.process });
   if (origin.processedBy) {

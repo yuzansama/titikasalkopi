@@ -296,6 +296,7 @@ export function houseblendSizeGroups(product: Product): HouseblendSizeGroup[] {
 /* Penyusunan salinan teks — dirakit dari fakta brief, tidak dikarang  */
 /* ------------------------------------------------------------------ */
 
+/** `region` boleh null (lihat `SingleOriginBean.region`); filter melewatinya. */
 function beanOriginPhrase(bean: SingleOriginBean): string {
   return [bean.origin, bean.region, bean.province].filter(Boolean).join(", ");
 }

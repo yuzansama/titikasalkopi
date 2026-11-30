@@ -1,6 +1,6 @@
 import { Container, SectionHeading } from "@/components/ui/container";
 import { catalogGroups } from "@/data/catalog";
-import { segeraHadir } from "@/data/segera-hadir";
+import { segeraHadir, segeraHadirLainnya } from "@/data/segera-hadir";
 import { ViewEvent } from "@/features/analytics/view-event";
 import { ProductGrid } from "@/features/catalog/product-grid";
 import { SegeraHadirCard, SegeraHadirLainnya } from "@/features/catalog/segera-hadir-card";
@@ -34,7 +34,9 @@ export default function KatalogPage() {
           Harga resmi; ongkos kirim dikonfirmasi lewat WhatsApp.
         </p>
 
-        {segeraHadir.length > 0 ? (
+        {/* Blok tetap tampil walau tidak ada kartu berhalaman (sejak 30 Nov 2026
+          Solok pindah ke katalog): daftar ringkas masih berisi kopi lain. */}
+        {segeraHadir.length > 0 || segeraHadirLainnya.length > 0 ? (
           <div className="mt-8 max-w-2xl space-y-3">
             {segeraHadir.map((kopi) => (
               <SegeraHadirCard key={kopi.slug} kopi={kopi} />

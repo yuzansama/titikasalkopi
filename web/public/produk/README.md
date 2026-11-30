@@ -33,6 +33,11 @@ tidak punya artwork di aset mana pun — poster origin hanya memuat tujuh nama
 dan Sindoro bukan salah satunya, sementara lembar houseblend hanya memotret
 BOLD dan BRIGHT.
 
+Sejak 30 November 2026 bertambah **empat**: `gunung-tilu`, `manglayang-honey`,
+`yellow-bourbon`, dan `blueberry-infused`, single origin baru yang belum punya
+artwork. (`solok-honey-wash` memakai ilustrasi Solok di
+`web/src/images/solok/`.) Berkasnya salinan `sindoro.svg` dengan nama diganti.
+
 > **Utang mutu yang disengaja, 10 September 2026.** Empat gambar terakhir
 > (`oelbiteno`, `pyramid`, `palimping`, `kerinci`) BUKAN berasal dari kartu
 > origin tersendiri seperti lima yang pertama. Ia dipotong dari ubin kecil pada

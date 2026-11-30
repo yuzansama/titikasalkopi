@@ -166,7 +166,7 @@ Plafon **kata terlihat** per halaman, diukur dari HTML hasil build, kerangka hea
 | Rute | Plafon | Sebelum | Sesudah |
 |---|---:|---:|---:|
 | `/` | 220 | 467 | 173 |
-| `/katalog` | 280 | 331 | 227 |
+| `/katalog` | 340 (280 sampai 30 Nov 2026) | 331 | 227 |
 | `/houseblend` | 300 | 468 | 240 |
 | `/houseblend/[line]` | 300 | 234–297 | 210–272 |
 | `/produk/[slug]` | 280 | 289–339 | 212–267 |
@@ -174,6 +174,8 @@ Plafon **kata terlihat** per halaman, diukur dari HTML hasil build, kerangka hea
 | `/kontak` | 260 | 292 | 251 |
 
 Plafon `/` dan `/katalog` diturunkan dari 260 dan 420 pada 9 September 2026, setelah ketahuan keduanya diturunkan dari build basi dan `/katalog` 420 justru berada di atas keadaan sebelum dipangkas.
+
+**Plafon `/katalog` naik dari 280 ke 340 pada 30 November 2026**, karena katalognya bertambah, bukan karena teksnya memanjang. Owner memindahkan lima single origin (Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused) dari "segera hadir" ke katalog. Sebelum perubahan itu `/katalog` terukur 276 kata dari build ekspor yang bersih (sisa 4); sesudahnya 305. Setiap kartu baru membawa hanya empat unsur D-12 — nama, baris asal, "Mulai dari Rp150.000 per pack 200 gr" — sekitar 12 kata, dan kartu Solok "segera hadir" beserta tiga baris daftarnya ikut keluar. Plafon baru = 280 + 5 kartu × 12 kata. Tidak ada kalimat baru di halaman itu; yang bertambah hanya jumlah produk. Bila katalog menyusut lagi, plafon ini ikut diturunkan.
 
 Teks `sr-only` tidak ikut dihitung. Ia tidak terlihat, jadi ia bukan bagian dari beban baca yang dikeluhkan — dan menghitungnya akan membuat plafon ini menekan siapa pun untuk menghapus keterangan pembaca layar demi angka yang lebih kecil. `RatioTable` menaruh satu keterangan per sel harga karena "Rp215.000" saja tidak memberi tahu apa yang sedang dipilih; plafon tidak boleh menghukum kalimat itu.
 
