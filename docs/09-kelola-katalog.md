@@ -100,6 +100,18 @@ Begitu pula kemasan 100 gr: ia wajib lebih murah daripada kemasan 200 gr.
 
 Hanya dua nilai yang diterima: `available` dan `out-of-stock`. Kesebelas baris wajib ada.
 
+**Lima baris opsional (sejak 30 November 2026).** Lima single origin baru dijual mulai tanggal itu. Baris mereka **boleh** ditambahkan ke tab `stok`, dan sebaiknya ditambahkan:
+
+| slug | status |
+|---|---|
+| gunung-tilu | available |
+| manglayang-honey | available |
+| yellow-bourbon | available |
+| solok-honey-wash | available |
+| blueberry-infused | available |
+
+Selama barisnya belum ada, situs menganggap kopinya **tersedia** dan sinkronisasi tetap berjalan. Akibatnya: untuk menandai salah satunya kosong, isi `out-of-stock` — **menghapus barisnya berarti kembali "tersedia"**, bukan kosong. Setelah kelima baris ada di sheet, pengembang bisa menjadikannya wajib (`REQUIRED_STOCK_SLUGS` di `web/scripts/sync-katalog.mjs`).
+
 ### Tidak ada tab ketiga
 
 Sampai 8 September 2026 ada tab ketiga bernama `katalog100`, berisi lini "Katalog Kopi 100 gram" dari poster cetak Anda: satu baris per kopi, dengan nama dan harga sendiri-sendiri.
@@ -139,7 +151,7 @@ Buka run yang merah di Actions dan baca pesannya. Semuanya ditulis lengkap, buka
 | `di luar batas wajar` | Jumlah nolnya salah. Sistem menolak di bawah Rp10.000 dan di atas Rp5.000.000 |
 | `tidak dikenali kode` | `kunci` salah ketik. Perbaiki, jangan tambah baris baru |
 | `hanya boleh available atau out-of-stock` | Kolom `status` di tab `stok` salah ketik |
-| `tidak dikenali kode` (di tab `stok`) | Ada baris `slug` yang bukan salah satu dari kesebelas produk |
+| `tidak dikenali kode` (di tab `stok`) | Ada baris `slug` yang bukan salah satu dari kesebelas produk wajib atau kelima produk opsional |
 | `menyimpang dari lembar Product` | Katalog bertambah atau berkurang produk, atau kemasan mini muncul pada biji yang tidak punya barisnya di lembar `Product`. Ini bukan sesuatu yang bisa disebabkan suntingan sheet — kabari yang memelihara situs |
 
 Betulkan sheet, lalu tekan Run workflow lagi.

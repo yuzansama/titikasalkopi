@@ -53,15 +53,14 @@ const diLuarKatalog: QrEntry[] = [
   { code: "peneli-mini1", name: "Peneli", label: "1 pack (100 gr)", tastingNotes: null, href: null },
   { code: "peneli-pack1", name: "Peneli", label: "1 pack (200 gr)", tastingNotes: null, href: null },
   // Single origin baru di aplikasi stok (owner, 26 Nov 2026), belum ada di katalog situs.
+  // 30 Nov 2026: gunung-tilu, solok-honey-wash, yellow-bourbon,
+  // manglayang-honey, dan blueberry-infused pindah ke katalog. Kode
+  // `<slug>-pack1` mereka kini datang dari `dariKatalog` dan menautkan
+  // halaman produknya; stiker yang sudah tercetak tetap berlaku.
   ...(
     [
       ["gn-tiom", "Gn. Tiom"],
-      ["solok-honey-wash", "Solok Honey dan Wash"],
       ["kersamanah-anaerob", "Kersamanah Anaerob"],
-      ["yellow-bourbon", "Yellow Bourbon"],
-      ["manglayang-honey", "Manglayang Honey"],
-      ["blueberry-infused", "Blueberry Infused"],
-      ["gunung-tilu", "Gunung Tilu"], // owner, 29 Nov 2026
     ] as const
   ).map(([slug, name]) => ({
     code: `${slug}-pack1`,

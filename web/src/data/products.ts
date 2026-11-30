@@ -33,6 +33,7 @@ import boldPhoto from "@/images/produk/bold.jpg";
 import brightPhoto from "@/images/produk/bright.jpg";
 import pondokBaruArtwork from "@/images/produk/pondok-baru.jpg";
 import sabinArtwork from "@/images/produk/sabin.jpg";
+import solokIlustrasi from "@/images/solok/solok-ilustrasi.jpg";
 import type {
   HouseblendLineSlug,
   PriceIDR,
@@ -270,8 +271,13 @@ export type SingleOriginBean = {
   tier: Tier;
   /** Desa / lokasi spesifik bila disebut brief, selain itu null. */
   origin: string | null;
-  /** Wilayah, mis. "Pegunungan Bintang". TANPA provinsi. */
-  region: string;
+  /**
+   * Wilayah, mis. "Pegunungan Bintang". TANPA provinsi.
+   * null bila owner hanya menyebut provinsi: wilayah tidak dikarang, dan
+   * provinsi tidak diulang di sini supaya tidak tercetak "Jawa Barat, Jawa
+   * Barat" (FR-07).
+   */
+  region: string | null;
   /** Provinsi, mis. "Papua". Dipisah supaya metadata SEO bisa merakit judul (FR-44). */
   province: string;
   /** Proses pasca panen bila disebut brief, selain itu null. */
@@ -506,6 +512,117 @@ export const singleOriginBeans: SingleOriginBean[] = [
       "kopi Jawa Tengah",
       "arabica Jawa Tengah",
     ],
+  },
+
+  /* --- Reguler, mulai dijual 30 November 2026 ---
+     Owner memindahkan kelima biji ini dari "segera hadir" ke katalog karena
+     stoknya sudah ada (hitungan stok owner 30 Nov 2026). Fakta yang diberikan
+     owner HANYA nama dan provinsi. Asal persis, proses, ketinggian, varietas,
+     dan catatan rasa tetap `null` sampai owner menyerahkannya (FR-07).
+     Slug wajib sama dengan kode QR yang sudah tercetak (`<slug>-pack1`, lihat
+     src/data/qr.ts dan stok/supabase/schema.sql). Tidak ada kemasan mini:
+     lembar "Product" tidak mendaftarnya. */
+  {
+    id: "gunung-tilu",
+    slug: "gunung-tilu",
+    name: "Gunung Tilu",
+    tier: "reguler",
+    origin: null,
+    // Nama tempat yang sudah ada di nama kopinya, seperti Sindoro memakai
+    // "Gunung Sindoro". Bukan klaim baru.
+    region: "Gunung Tilu",
+    province: "Jawa Barat", // owner, 30 Nov 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("gunung-tilu"),
+    searchTerms: ["kopi Gunung Tilu", "kopi Jawa Barat", "arabica Jawa Barat"],
+  },
+  {
+    id: "manglayang-honey",
+    slug: "manglayang-honey",
+    name: "Manglayang Honey",
+    tier: "reguler",
+    origin: null,
+    // "Manglayang" di nama kopinya adalah Gunung Manglayang; sama seperti
+    // Sindoro. "Honey" di nama TIDAK diturunkan menjadi `process`: owner belum
+    // menyebut prosesnya sebagai fakta lot.
+    region: "Gunung Manglayang",
+    province: "Jawa Barat", // owner, 30 Nov 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("manglayang-honey"),
+    searchTerms: ["kopi Manglayang", "kopi Jawa Barat", "arabica Jawa Barat"],
+  },
+  {
+    id: "yellow-bourbon",
+    slug: "yellow-bourbon",
+    name: "Yellow Bourbon",
+    tier: "reguler",
+    origin: null,
+    // Nama kopinya tidak memuat nama tempat dan owner hanya menyebut provinsi.
+    // null, bukan "Jawa Barat" lagi (tercetak dobel) dan bukan tebakan.
+    region: null,
+    province: "Jawa Barat", // owner, 30 Nov 2026
+    process: null,
+    altitudeMasl: null,
+    // "Yellow Bourbon" adalah nama produk dari owner; varietas lot tetap null
+    // sampai owner menyebutnya sebagai fakta.
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("yellow-bourbon"),
+    searchTerms: ["kopi Yellow Bourbon", "kopi Jawa Barat", "arabica Jawa Barat"],
+  },
+  {
+    id: "solok-honey-wash",
+    slug: "solok-honey-wash",
+    name: "Solok Honey & Wash",
+    tier: "reguler",
+    origin: null,
+    // Nama tempat dari nama kopinya. Fakta KAWASAN Solok yang dulu tampil di
+    // /segera-hadir/solok (ketinggian kawasan, tanah, iklim) sengaja TIDAK
+    // dibawa ke sini: itu gambaran kawasan, bukan data lot kita.
+    region: "Solok",
+    province: "Sumatera Barat", // owner, 30 Nov 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    // Ilustrasi yang sama dengan halaman segera hadir sebelumnya.
+    image: {
+      src: solokIlustrasi,
+      alt: "Ilustrasi gunung hijau di atas danau dan kebun berbaris, dengan rumah bergonjong di tepi danau dan dahan kopi berbuah merah di depan.",
+    },
+    hasMiniPack: false,
+    status: managedStatus("solok-honey-wash"),
+    searchTerms: ["kopi Solok", "kopi Sumatera Barat", "arabica Sumatera Barat"],
+  },
+  {
+    id: "blueberry-infused",
+    slug: "blueberry-infused",
+    name: "Blueberry Infused",
+    tier: "reguler",
+    origin: null,
+    // Sama seperti Yellow Bourbon: owner hanya menyebut provinsi.
+    region: null,
+    province: "Jawa Tengah", // owner, 30 Nov 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("blueberry-infused"),
+    searchTerms: ["kopi Blueberry Infused", "kopi Jawa Tengah", "arabica Jawa Tengah"],
   },
 ];
 

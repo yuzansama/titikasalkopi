@@ -64,7 +64,9 @@ import { check, summary } from "./_ts-load.mjs";
  */
 const BUDGETS = new Map([
   ["", 220],
-  ["katalog", 280],
+  // 280 -> 340 pada 30 Nov 2026 lewat docs/13-diet-tampilan.md D-11: lima
+  // kartu single origin baru (5 x ~12 kata), bukan teks baru.
+  ["katalog", 340],
   ["houseblend", 300],
   ["houseblend/bold", 300],
   ["houseblend/bright", 300],
@@ -77,6 +79,13 @@ const BUDGETS = new Map([
   ["produk/kerinci", 280],
   ["produk/pondok-baru", 280],
   ["produk/sindoro", 280],
+  // Lima single origin baru (30 Nov 2026): plafon sama dengan saudaranya,
+  // bukan angka baru.
+  ["produk/gunung-tilu", 280],
+  ["produk/manglayang-honey", 280],
+  ["produk/yellow-bourbon", 280],
+  ["produk/solok-honey-wash", 280],
+  ["produk/blueberry-infused", 280],
   ["cerita-kami", 260],
   ["kontak", 260],
 ]);

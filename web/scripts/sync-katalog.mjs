@@ -67,6 +67,33 @@ const REQUIRED_STOCK_SLUGS = [
 ];
 
 /**
+ * Slug yang DIKENAL tetapi BOLEH tidak ada di tab "stok".
+ *
+ * Lima single origin baru mulai dijual 30 November 2026. Kalau langsung
+ * dijadikan wajib, sinkronisasi malam (01.00 WIB) gagal sampai owner menambah
+ * lima baris di sheet; kalau tidak dikenal sama sekali, baris yang owner tambah
+ * justru ditolak sebagai "tidak dikenali kode". Jalan tengahnya: dikenal, tapi
+ * opsional.
+ * - Baris ada di sheet  -> statusnya divalidasi dan ditulis ke berkas hasil.
+ * - Baris tidak ada     -> tidak ditulis; `managedStatus()` memakai bawaannya,
+ *   "available". Itu benar untuk kelima biji ini: stoknya ada (hitungan owner
+ *   30 Nov 2026).
+ * Akibat yang harus diketahui owner: MENGHAPUS barisnya kembali berarti
+ * "tersedia", bukan "kosong". Untuk menandai kosong, isi `out-of-stock`.
+ * Begitu kelima baris sudah ada di sheet, pindahkan ke REQUIRED_STOCK_SLUGS.
+ */
+const OPTIONAL_STOCK_SLUGS = [
+  "gunung-tilu",
+  "manglayang-honey",
+  "yellow-bourbon",
+  "solok-honey-wash",
+  "blueberry-infused",
+];
+
+/** Seluruh slug yang dikenali tab "stok", wajib maupun opsional. */
+export const KNOWN_STOCK_SLUGS = [...REQUIRED_STOCK_SLUGS, ...OPTIONAL_STOCK_SLUGS];
+
+/**
  * Batas kewarasan harga, dalam rupiah.
  *
  * Bukan aturan bisnis melainkan jaring pengaman terhadap salah ketik: satu nol
@@ -135,7 +162,7 @@ export function validateCatalogPayload(payload) {
       }
     }
     for (const [slug, status] of Object.entries(stok)) {
-      if (!REQUIRED_STOCK_SLUGS.includes(slug)) {
+      if (!KNOWN_STOCK_SLUGS.includes(slug)) {
         fail(`Slug "${slug}" di tab "stok" tidak dikenali kode.`);
       }
       if (status !== "available" && status !== "out-of-stock") {
@@ -206,8 +233,11 @@ function todayWib() {
  * Menulis ulang HANYA badan datanya, dengan mempertahankan seluruh komentar
  * dan tipe di berkas hasil. Skrip yang mengarang ulang seluruh berkas akan
  * menghapus penjelasan yang justru dibaca orang berikutnya.
+ *
+ * Diekspor supaya check-sync-katalog.mjs bisa menguji penanganan slug opsional
+ * tanpa jaringan dan tanpa menulis berkas.
  */
-function render(harga, stok, previous) {
+export function render(harga, stok, previous) {
   const q = (value) => JSON.stringify(value);
   const body = [
     `export const managedCatalog: ManagedCatalog = {`,
@@ -218,7 +248,11 @@ function render(harga, stok, previous) {
     `  },`,
     ``,
     `  stok: {`,
-    ...REQUIRED_STOCK_SLUGS.map((slug) => `    ${q(slug)}: ${q(stok[slug])},`),
+    // Slug opsional yang tidak ada di sheet dilewati, bukan ditulis
+    // `undefined`: tanpa baris, `managedStatus()` memakai bawaannya.
+    ...KNOWN_STOCK_SLUGS.filter((slug) => stok[slug] !== undefined).map(
+      (slug) => `    ${q(slug)}: ${q(stok[slug])},`,
+    ),
     `  },`,
     `};`,
   ].join("\n");

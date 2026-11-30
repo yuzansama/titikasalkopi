@@ -119,9 +119,28 @@ const PUBLIC_ROUTES = [
   "produk/kerinci",
   "produk/pondok-baru",
   "produk/sindoro",
-  // Kopi yang segera hadir (src/data/segera-hadir.ts): terindeks, belum dijual.
-  "segera-hadir/solok",
+  // Lima single origin baru, dijual sejak 30 Nov 2026.
+  "produk/gunung-tilu",
+  "produk/manglayang-honey",
+  "produk/yellow-bourbon",
+  "produk/solok-honey-wash",
+  "produk/blueberry-infused",
+  // `segera-hadir/solok` BUKAN rute publik lagi sejak 30 Nov 2026: ia halaman
+  // pengalihan ber-noindex ke produk/solok-honey-wash (lihat REDIRECT_ROUTES).
 ];
+
+/**
+ * Halaman lama yang dialihkan karena isinya pindah. Wajib tetap dibangun
+ * (tautan lama tidak boleh 404), tetapi noindex, berkanonis ke TUJUAN, dan
+ * tidak masuk sitemap.
+ */
+const REDIRECT_ROUTES = {
+  "segera-hadir/solok": "produk/solok-honey-wash",
+};
+
+/** Teks seperti yang tertulis di HTML: React meng-escape `&`, `<`, `>`, `"`. */
+const asHtml = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const CART_ROUTE = "keranjang";
 
@@ -199,6 +218,11 @@ check("FR-44: judul halaman produk menyebut daerah asal", () => {
     "produk/kerinci": "Kerinci",
     "produk/pondok-baru": "Aceh",
     "produk/sindoro": "Jawa Tengah",
+    "produk/gunung-tilu": "Jawa Barat",
+    "produk/manglayang-honey": "Jawa Barat",
+    "produk/yellow-bourbon": "Jawa Barat",
+    "produk/solok-honey-wash": "Sumatera Barat",
+    "produk/blueberry-infused": "Jawa Tengah",
   };
   for (const [route, needle] of Object.entries(expectations)) {
     const title = titleOf(pages.get(route).html);
@@ -306,11 +330,12 @@ check("FR-49: beranda memuat Organization dengan jam balas 08:00–21:00", () =>
   assert.equal(hours?.dayOfWeek?.length, 7, "jam balas harus berlaku 7 hari");
 });
 
-check("FR-49: kesebelas halaman produk memuat Product + Offer + BreadcrumbList", () => {
+check("FR-49: keenam belas halaman produk memuat Product + Offer + BreadcrumbList", () => {
   const productRoutes = PUBLIC_ROUTES.filter(
     (route) => route.startsWith("produk/") || route.startsWith("houseblend/"),
   );
-  assert.equal(productRoutes.length, 11);
+  // 13 single origin (sejak 30 Nov 2026) + 3 lini houseblend.
+  assert.equal(productRoutes.length, 16);
   for (const route of productRoutes) {
     const blocks = jsonLdOf(pages.get(route).html).map((raw) => JSON.parse(raw));
     const product = blocks.find((block) => block["@type"] === "Product");
@@ -814,24 +839,25 @@ check(
 
 const catalog = catalogModule;
 
-check("BRD Bagian 12: katalog tayang berisi 11 produk dan 16 varian jual", () => {
+check("BRD Bagian 12: katalog tayang berisi 16 produk dan 21 varian jual", () => {
   const products = catalog.allProducts ?? catalog.products;
   assert.ok(Array.isArray(products), "daftar produk tidak ditemukan di catalog");
-  assert.equal(products.length, 11);
+  assert.equal(products.length, 16);
   const variantCount = products.reduce(
     (total, product) => total + product.variants.length,
     0,
   );
-  // 8 biji single origin x 1 kemasan 200 gr = 8 (sejak 26 Nov 2026), ditambah
-  // BOLD dan BRIGHT x 3 ukuran = 6, ditambah Full Robusta x 2 ukuran = 2.
-  assert.equal(variantCount, 16);
+  // 13 biji single origin x 1 kemasan 200 gr = 13 (sejak 30 Nov 2026; 26 Nov
+  // 2026 8), ditambah BOLD dan BRIGHT x 3 ukuran = 6, ditambah Full Robusta x
+  // 2 ukuran = 2.
+  assert.equal(variantCount, 21);
 });
 
-check("BRD Bagian 12: halaman katalog menampilkan kesebelas nama produk", () => {
+check("BRD Bagian 12: halaman katalog menampilkan seluruh nama produk", () => {
   const html = pages.get("katalog").html;
   const products = catalog.allProducts ?? catalog.products;
   for (const product of products) {
-    assert.ok(html.includes(product.name), `${product.name} tidak tayang`);
+    assert.ok(html.includes(asHtml(product.name)), `${product.name} tidak tayang`);
   }
 });
 
@@ -1168,7 +1194,7 @@ check("QR: halaman /q noindex, kanonis absolut, dan menawarkan pesan ulang", () 
       `${SITE_URL}/${route}`,
       `kanonis salah pada /${route}`,
     );
-    assert.ok(html.includes(name), `/${route} tidak menyebut ${name}`);
+    assert.ok(html.includes(asHtml(name)), `/${route} tidak menyebut ${name}`);
     assert.ok(html.includes("https://wa.me/"), `/${route} tanpa tautan WhatsApp`);
   }
 });
@@ -1186,27 +1212,59 @@ check("QR: kopi di luar katalog (Peneli) tetap punya halaman, tanpa tautan produ
   }
 });
 
-check("SEGERA HADIR: Solok tanpa harga, tanpa klaim lot, tanpa nama yang dilindungi", () => {
-  const html = pages.get("segera-hadir/solok").html;
-  const teks = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
-  assert.ok(/Segera hadir/i.test(teks), "label segera hadir hilang");
-  assert.ok(html.includes("https://wa.me/"), "tombol kabari lewat WhatsApp hilang");
-  assert.ok(!/Rp\s?\d/.test(teks), "halaman segera hadir menampilkan harga");
-  // docs riset owner: nama IG dan merek koperasi tidak boleh dipakai tanpa izin.
-  assert.ok(!/Minang Solok|Solok Radjo/i.test(teks), "nama IG atau Solok Radjo muncul di halaman");
-  // Data lot belum ada; yang ada di mockup kemasan belum terverifikasi.
-  for (const klaim of ["Washed", "1.200", "Citrusy", "Medium"]) {
-    assert.ok(!teks.includes(klaim), `klaim lot belum terverifikasi tampil: ${klaim}`);
+check("QR: kode -pack1 lima biji baru menautkan halaman produknya", () => {
+  // Stikernya tercetak sebelum kopinya masuk katalog (href: null). Sejak 30 Nov
+  // 2026 kode yang sama wajib membuka /q yang menautkan /produk/<slug>.
+  for (const slug of ["gunung-tilu", "manglayang-honey", "yellow-bourbon", "solok-honey-wash", "blueberry-infused"]) {
+    const html = pages.get(`q/${slug}-pack1`)?.html;
+    assert.ok(html, `/q/${slug}-pack1 tidak dibangun`);
+    assert.ok(html.includes("Tentang kopi ini"), `/q/${slug}-pack1 tidak menautkan halaman produk`);
+    assert.ok(
+      html.includes(`href="${SITE_BASE_PATH}/produk/${slug}`),
+      `/q/${slug}-pack1 tidak menautkan /produk/${slug}`,
+    );
   }
-  assert.ok(teks.includes("bukan data lot"), "fakta kawasan tidak ditandai sebagai fakta kawasan");
 });
 
-check("SEGERA HADIR: beranda dan katalog menautkan Solok", () => {
-  for (const route of ["", "katalog"]) {
-    assert.ok(
-      pages.get(route).html.includes(`${SITE_BASE_PATH}/segera-hadir/solok`),
-      `/${route} tidak menautkan halaman Solok`,
+check("PENGALIHAN: /segera-hadir/solok tetap ada, noindex, dan membawa ke produknya", () => {
+  for (const [from, to] of Object.entries(REDIRECT_ROUTES)) {
+    const html = pages.get(from)?.html;
+    assert.ok(html, `/${from} tidak dibangun; tautan lama jadi 404`);
+    const robots = robotsOf(html);
+    assert.ok(robots && robots.includes("noindex"), `/${from} harus noindex`);
+    assert.equal(
+      canonicalOf(html).replace(/\/$/, ""),
+      `${SITE_URL}/${to}`,
+      `kanonis /${from} harus menunjuk /${to}`,
     );
+    const refresh = attr(html, /<meta http-equiv="refresh" content="([^"]*)"/);
+    assert.ok(refresh, `/${from} tanpa meta refresh`);
+    assert.ok(
+      refresh.includes(`url=${SITE_BASE_PATH}/${to}`),
+      `meta refresh /${from} tidak menuju /${to}: ${refresh}`,
+    );
+    // Untuk peramban yang mematikan refresh: tautan biasa yang terlihat.
+    assert.ok(html.includes(`href="${SITE_BASE_PATH}/${to}`), `/${from} tanpa tautan ke /${to}`);
+    assert.ok(!readSitemap().includes(`/${from}`), `/${from} masih di sitemap`);
+  }
+});
+
+check("SEGERA HADIR: beranda dan katalog masih mendaftar kopi yang belum dijual, bukan yang sudah", () => {
+  for (const route of ["", "katalog"]) {
+    const html = pages.get(route).html;
+    for (const nama of ["Gn. Tiom", "Peneli", "Kersamanah Anaerob"]) {
+      assert.ok(html.includes(nama), `/${route} tidak lagi menyebut ${nama} sebagai segera hadir`);
+    }
+    assert.ok(
+      !html.includes(`${SITE_BASE_PATH}/segera-hadir/solok`),
+      `/${route} masih menautkan halaman segera hadir Solok`,
+    );
+  }
+  // Di beranda kelima biji baru tidak muncul sebagai "segera hadir". (Di
+  // katalog nama mereka memang tampil, sebagai kartu produk.)
+  const beranda = pages.get("").html;
+  for (const nama of ["Yellow Bourbon", "Manglayang Honey", "Blueberry Infused"]) {
+    assert.ok(!beranda.includes(nama), `beranda masih menyebut ${nama} sebagai segera hadir`);
   }
 });
 

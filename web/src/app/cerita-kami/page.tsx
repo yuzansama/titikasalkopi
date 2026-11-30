@@ -87,7 +87,7 @@ export default function CeritaKamiPage() {
                   <li key={product.slug}>
                     {product.name}
                     {product.origin
-                      ? ` — ${product.origin.region}, ${product.origin.province}`
+                      ? ` — ${[product.origin.region, product.origin.province].filter(Boolean).join(", ")}`
                       : ""}
                   </li>
                 ))}

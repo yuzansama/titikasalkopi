@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container, SectionHeading } from "@/components/ui/container";
 import { buttonClass, CARD, FOCUS_RING } from "@/components/ui/styles";
 import { featuredHouseblend } from "@/data/catalog";
-import { segeraHadir } from "@/data/segera-hadir";
+import { segeraHadir, segeraHadirLainnya } from "@/data/segera-hadir";
 import { ProductGrid } from "@/features/catalog/product-grid";
 import { SegeraHadirCard, SegeraHadirLainnya } from "@/features/catalog/segera-hadir-card";
 import { ShopeeLink } from "@/features/contact/shopee-link";
@@ -83,7 +83,9 @@ export default function HomePage() {
       </Container>
 
       {/* Segera hadir — kopi yang sudah diumumkan, belum dijual (src/data/segera-hadir.ts). */}
-      {segeraHadir.length > 0 ? (
+      {/* Blok tetap tampil walau tidak ada kartu berhalaman (sejak 30 Nov 2026
+          Solok pindah ke katalog): daftar ringkas masih berisi kopi lain. */}
+      {segeraHadir.length > 0 || segeraHadirLainnya.length > 0 ? (
         <Container className="pb-4">
           <div className="max-w-2xl space-y-3">
             {segeraHadir.map((kopi) => (
