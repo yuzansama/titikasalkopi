@@ -13,7 +13,7 @@ const TAB = [
   ["talangan", "Talangan"],
   ["kiloan", "Kiloan"],
 ];
-const JENIS_KG = [["opname", "Opname (hasil hitung)"], ["masuk", "Masuk"], ["keluar", "Keluar"]];
+const JENIS_KG = [["opname", "Opname"], ["masuk", "Masuk"], ["keluar", "Keluar"]];
 const kg = (gram) => `${angkaID(gram / 1000)} kg`;
 
 const hariIni = () => {
@@ -85,7 +85,7 @@ function tabRingkasan(d, k) {
       <tbody>${k.po
         .map(
           (p) => `<tr><td>Batch ${esc(p.batch)}</td><td class="r">${p.kg == null ? "–" : `${angkaID(p.kg)} kg`}</td><td class="r">${rupiah(p.belanja)}</td>
-          <td style="padding-left:8px"><select class="input" style="min-height:44px;padding:0 6px;font-size:14px" data-po="${esc(p.batch)}" aria-label="Status batch ${esc(p.batch)}">${opsi(STATUS_PO, p.status)}</select></td></tr>
+          <td style="padding-left:8px"><select class="input" style="min-height:44px;padding:0 26px 0 6px;font-size:14px" data-po="${esc(p.batch)}" aria-label="Status batch ${esc(p.batch)}">${opsi(STATUS_PO, p.status)}</select></td></tr>
           ${d.poItem
             .filter((i) => i.batch === p.batch)
             .map(
