@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { bertanda, hitungKas, stokKiloan } from "../src/lib.js";
+import { bertanda, gramUkuran, hitungKas, stokKiloan, varianKemasBawaan } from "../src/lib.js";
 
 const data = {
   pemodal: [{ nama: "A", modal: 500000 }, { nama: "B", modal: 500000 }],
@@ -56,4 +56,18 @@ test("stokKiloan: opname terakhir + masuk − keluar sesudahnya", () => {
     { beans: "50:50", gram: 1900, opname: "2026-11-30" },
     { beans: "Full Arabika", gram: 2560, opname: "2026-11-30" },
   ]);
+});
+
+test("kemas: gram per bungkus dan varian bawaan", () => {
+  assert.equal(gramUkuran("200 gr"), 200);
+  assert.equal(gramUkuran("100 gr"), 100);
+  assert.equal(gramUkuran(""), null);
+  const v = [
+    { kode: "bold-100g", jenis: "BOLD", ukuran: "100 gr", aktif: true },
+    { kode: "bold-200g", jenis: "BOLD", ukuran: "200 gr", aktif: true },
+    { kode: "bright-200g", jenis: "BRIGHT", ukuran: "200 gr", aktif: true },
+  ];
+  assert.equal(varianKemasBawaan("Full Arabika", v), "bright-200g");
+  assert.equal(varianKemasBawaan("Bold 80:20", v), "bold-200g");
+  assert.equal(varianKemasBawaan("Bold 50:50", v), "bold-200g");
 });

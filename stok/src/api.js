@@ -110,7 +110,7 @@ export const api = {
 
   /** Semua data untuk layar Kas (hanya owner; RLS menolak peran lain). */
   async kas() {
-    const [penjualan, belanja, setoran, pengembalian, pemodal, po, poItem, stokKg] = await Promise.all([
+    const [penjualan, belanja, setoran, pengembalian, pemodal, po, poItem, stokKg, varian] = await Promise.all([
       sb.from("penjualan").select("id,uang_diterima,waktu,catatan,impor").order("waktu", { ascending: false }).limit(5000),
       sb.from("belanja").select("*").order("id", { ascending: false }),
       sb.from("setoran").select("*").order("id", { ascending: false }),
@@ -119,15 +119,20 @@ export const api = {
       sb.from("po").select("*").order("urutan"),
       sb.from("po_item").select("*").order("urutan"),
       sb.from("stok_kg").select("*").order("tanggal", { ascending: false }).order("id", { ascending: false }),
+      sb.from("varian").select("kode,jenis,ukuran,aktif,urutan").order("urutan"),
     ]);
     return {
       penjualan: ok(penjualan), belanja: ok(belanja), setoran: ok(setoran),
-      pengembalian: ok(pengembalian), pemodal: ok(pemodal), po: ok(po), poItem: ok(poItem), stokKg: ok(stokKg),
+      pengembalian: ok(pengembalian), pemodal: ok(pemodal), po: ok(po), poItem: ok(poItem), stokKg: ok(stokKg), varian: ok(varian),
     };
   },
   /** Kopi kiloan dijual: stok keluar + uang masuk, satu transaksi (hanya owner). */
   async jualKiloan({ beans, gram, uang, catatan, tanggal }) {
     return ok(await sb.rpc("jual_kiloan", { p_beans: beans, p_gram: gram, p_uang: uang, p_catatan: catatan, p_tanggal: tanggal }));
+  },
+  /** Kiloan dikemas jadi bungkus: gram keluar + bungkus masuk, satu transaksi (hanya owner). Mengembalikan gram. */
+  async kemasKiloan({ beans, kode, jumlah, catatan, tanggal }) {
+    return ok(await sb.rpc("kemas_kiloan", { p_beans: beans, p_kode: kode, p_jumlah: jumlah, p_catatan: catatan, p_tanggal: tanggal }));
   },
   async tambah(tabel, baris) {
     return ok(await sb.from(tabel).insert(baris).select());

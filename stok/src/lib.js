@@ -247,3 +247,19 @@ export function stokKiloan(rows) {
   }
   return [...per.values()].sort((a, b) => a.beans.localeCompare(b.beans, "id"));
 }
+
+/** Gram per bungkus dari teks ukuran varian ("200 gr" -> 200), atau null. */
+export function gramUkuran(ukuran) {
+  const n = Number(String(ukuran ?? "").replace(/[^\d]/g, ""));
+  return n > 0 ? n : null;
+}
+
+/**
+ * Varian bungkus bawaan saat beans kiloan dikemas (owner, 30 Nov 2026): Full Arabika = BRIGHT,
+ * blend lain (50:50, 70:30, 80:20) = BOLD; 200 gr dulu. Pilihan tetap bisa diganti di form.
+ */
+export function varianKemasBawaan(beans, varian) {
+  const jenis = /arabi[kc]a|bright/i.test(beans) ? "BRIGHT" : "BOLD";
+  const bisa = varian.filter((v) => v.aktif && gramUkuran(v.ukuran) && v.jenis.toUpperCase() === jenis);
+  return (bisa.find((v) => gramUkuran(v.ukuran) === 200) ?? bisa[0])?.kode ?? null;
+}

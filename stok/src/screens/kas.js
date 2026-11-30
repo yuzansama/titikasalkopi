@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { bertanda, esc, hitungKas, parseRupiah, pesanGalat, rupiah, stokKiloan } from "../lib.js";
+import { bertanda, esc, gramUkuran, hitungKas, parseRupiah, pesanGalat, rupiah, stokKiloan, varianKemasBawaan } from "../lib.js";
 import { nav, toast, topbar } from "../ui.js";
 
 const KATEGORI = ["Kopi", "Peralatan & kemasan", "Lainnya"];
@@ -13,7 +13,7 @@ const TAB = [
   ["talangan", "Talangan"],
   ["kiloan", "Kiloan"],
 ];
-const JENIS_KG = [["opname", "Opname"], ["masuk", "Masuk"], ["keluar", "Keluar"]];
+const JENIS_KG = [["opname", "Opname"], ["masuk", "Masuk"], ["keluar", "Keluar"], ["kemas", "Dikemas jadi bungkus"]];
 const kg = (gram) => `${angkaID(gram / 1000)} kg`;
 
 const hariIni = () => {
@@ -246,11 +246,18 @@ function tabKiloan(d) {
         }</div>
         <div class="field"><label class="lbl" for="g-jenis">Jenis</label><select class="input" id="g-jenis" name="jenis">${JENIS_KG.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></div>
       </div>
+      <div class="grid2" id="g-kemas" hidden>
+        <div class="field"><label class="lbl" for="g-varian">Jadi bungkus</label><select class="input" id="g-varian" name="kode">${d.varian
+          .filter((v) => v.aktif && gramUkuran(v.ukuran) && /^(BOLD|BRIGHT|FULL ARABIKA)$/i.test(v.jenis))
+          .map((v) => `<option value="${esc(v.kode)}"${v.kode === varianKemasBawaan(stok[0]?.beans ?? "", d.varian) ? " selected" : ""}>${esc(`${v.jenis} · ${v.ukuran}`)}</option>`)
+          .join("")}</select></div>
+        <div class="field"><label class="lbl" for="g-jml">Jumlah bungkus</label><input class="input" id="g-jml" name="jumlah" inputmode="numeric" placeholder="mis. 6"></div>
+      </div>
       <div class="grid2">
-        <div class="field"><label class="lbl" for="g-gram">Berat (gram)</label><input class="input" id="g-gram" name="gram" inputmode="numeric" placeholder="mis. 3300"></div>
+        <div class="field" id="g-gram-field"><label class="lbl" for="g-gram">Berat (gram)</label><input class="input" id="g-gram" name="gram" inputmode="numeric" placeholder="mis. 3300"></div>
         <div class="field"><label class="lbl" for="g-tgl">Tanggal</label><input class="input" id="g-tgl" name="tanggal" type="date" value="${hariIni()}"></div>
       </div>
-      <div class="field"><label class="lbl" for="g-uang">Uang diterima <span style="font-weight:400;color:var(--muted)">(hanya kalau keluar karena dijual)</span></label><input class="input" id="g-uang" name="uang" inputmode="numeric" placeholder="Rp0"></div>
+      <div class="field" id="g-uang-field"><label class="lbl" for="g-uang">Uang diterima <span style="font-weight:400;color:var(--muted)">(hanya kalau keluar karena dijual)</span></label><input class="input" id="g-uang" name="uang" inputmode="numeric" placeholder="Rp0"></div>
       <div class="field"><label class="lbl" for="g-cat">Catatan <span style="font-weight:400;color:var(--muted)">(opsional)</span></label><input class="input" id="g-cat" name="catatan" maxlength="200" placeholder="mis. dikemas 200 gr, kopi pribadi"></div>
       <p class="small" style="margin:0">Uang diterima diisi: tercatat juga sebagai penjualan di Kas.</p>
       <button class="btn" type="submit">Simpan</button>
@@ -320,6 +327,16 @@ export function layarKas(ctx) {
         if (e.target.id === "g-beans") {
           const baru = root.querySelector("#g-beans-baru");
           if (baru) baru.hidden = e.target.value !== "";
+          const kode = varianKemasBawaan(e.target.value, data.varian);
+          if (kode) root.querySelector("#g-varian").value = kode;
+          return;
+        }
+        if (e.target.id === "g-jenis") {
+          // Dikemas: berat dihitung dari jumlah bungkus x ukuran, tanpa uang.
+          const kemas = e.target.value === "kemas";
+          root.querySelector("#g-kemas").hidden = !kemas;
+          root.querySelector("#g-gram-field").hidden = kemas;
+          root.querySelector("#g-uang-field").hidden = kemas;
           return;
         }
         try {
@@ -388,7 +405,14 @@ export function layarKas(ctx) {
             });
             pesan = `${teks(f.beans.value)} masuk PO batch ${f.batch.value}.`;
           }
-          if (f.id === "f-kg") {
+          if (f.id === "f-kg" && f.jenis.value === "kemas") {
+            const beans = teks(f.beans.value) ?? teks(f.beansBaru?.value);
+            const jumlah = parseRupiah(f.jumlah.value);
+            if (!beans || !jumlah || !f.kode.value) throw new Error("Isi beans, varian bungkus, dan jumlah bungkus.");
+            const gram = await api.kemasKiloan({ beans, kode: f.kode.value, jumlah, catatan: teks(f.catatan.value), tanggal: f.tanggal.value || null });
+            const v = data.varian.find((x) => x.kode === f.kode.value);
+            pesan = `${beans}: ${kg(gram)} dikemas jadi ${jumlah} × ${v.jenis} · ${v.ukuran}.`;
+          } else if (f.id === "f-kg") {
             const gram = parseRupiah(f.gram.value);
             const uang = parseRupiah(f.uang.value);
             const beans = teks(f.beans.value) ?? teks(f.beansBaru?.value);
