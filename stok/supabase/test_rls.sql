@@ -165,6 +165,10 @@ do $$ begin
     perform public.jual_kiloan('Nyusup', 100, 1, null, null);
     raise exception 'GAGAL: sales bisa mencatat penjualan kiloan';
   exception when insufficient_privilege then null; end;
+  begin
+    perform public.kemas_kiloan('Nyusup', 'bold-200g', 1, null, null);
+    raise exception 'GAGAL: sales bisa mencatat pengemasan';
+  exception when insufficient_privilege then null; end;
 end $$;
 reset role;
 
@@ -179,6 +183,9 @@ do $$ begin
   perform public.jual_kiloan('Beans Uji', 250, 50000, 'uji', null);
   if (select count(*) from public.stok_kg where beans = 'Beans Uji') <> 2 then raise exception 'GAGAL: owner tidak bisa mencatat stok kiloan'; end if;
   if not exists (select 1 from public.penjualan where uang_diterima = 50000 and catatan = 'uji') then raise exception 'GAGAL: jual_kiloan tidak mencatat uangnya'; end if;
+  if public.kemas_kiloan('Beans Uji', 'bold-200g', 3, null, null) <> 600 then raise exception 'GAGAL: kemas_kiloan salah menghitung gram'; end if;
+  if not exists (select 1 from public.stok_kg where beans = 'Beans Uji' and jenis = 'keluar' and gram = 600) then raise exception 'GAGAL: kemas_kiloan tidak mengurangi kiloan'; end if;
+  if not exists (select 1 from public.barang_masuk where kode_varian = 'bold-200g' and jumlah = 3 and catatan = 'dikemas dari kiloan Beans Uji') then raise exception 'GAGAL: kemas_kiloan tidak menambah bungkus'; end if;
   insert into public.setoran (nama, jumlah) values ('Pemodal Uji', 500000);
   insert into public.belanja (item, kategori, qty, harga, dibayar_oleh) values ('Uji', 'Kopi', 3, 110000, 'Pemodal Uji');
   if (select jumlah from public.belanja where item = 'Uji') <> 330000 then raise exception 'GAGAL: jumlah belanja bukan qty x harga'; end if;

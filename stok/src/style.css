@@ -37,6 +37,7 @@ button { cursor: pointer; }
 input, select { font-size: 16px; } /* cegah zoom otomatis iOS */
 a { color: var(--rust); }
 :focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; }
+[hidden] { display: none !important; } /* .grid2/.field punya display sendiri yang menimpa atribut hidden */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .num { font-variant-numeric: tabular-nums; }
 
