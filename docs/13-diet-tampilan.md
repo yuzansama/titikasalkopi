@@ -68,7 +68,7 @@ Diukur dari build bersih kode sebelum pemangkasan (`web/out/**/*.html`, seluruh 
 | `/cerita-kami` | 344 | 241 | 260 |
 | `/produk/pondok-baru` | 339 | 267 | 280 |
 | `/produk/sabin` | 333 | 255 | 280 |
-| `/katalog` | 331 | 227 | 280 |
+| `/katalog` | 331 | 227 | 340 (280 sampai 30 Nov 2026, lihat D-11) |
 | `/produk/abmisibil` | 329 | 252 | 280 |
 | `/produk/oelbiteno` | 306 | 223 | 280 |
 | `/produk/pyramid` | 305 | 222 | 280 |
