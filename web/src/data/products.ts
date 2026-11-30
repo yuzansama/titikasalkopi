@@ -28,7 +28,11 @@ import kerinciArtwork from "@/images/produk/kerinci.jpg";
 import oelbitenoArtwork from "@/images/produk/oelbiteno.jpg";
 import palimpingArtwork from "@/images/produk/palimping.jpg";
 import pyramidArtwork from "@/images/produk/pyramid.jpg";
-import { managedPrice, managedStatus } from "./managed.generated";
+import {
+  managedOptionalPrice,
+  managedPrice,
+  managedStatus,
+} from "./managed.generated";
 import boldPhoto from "@/images/produk/bold.jpg";
 import brightPhoto from "@/images/produk/bright.jpg";
 import pondokBaruArtwork from "@/images/produk/pondok-baru.jpg";
@@ -244,7 +248,8 @@ export type TierPricing = {
 };
 
 /**
- * Harga single origin ditentukan oleh tier, bukan oleh biji (BR-09).
+ * Harga single origin ditentukan oleh tier, bukan oleh biji (BR-09) — kecuali
+ * biji yang diberi harga 200 gr sendiri, lihat `singleOriginPack1Price()`.
  * Signature = Kupang / Papua. Reguler = Sumatera / Jawa.
  */
 export const singleOriginPricing: Record<Tier, TierPricing> = {
@@ -259,6 +264,32 @@ export const singleOriginPricing: Record<Tier, TierPricing> = {
     mini1: managedPrice("single.reguler.mini1"),
   },
 };
+
+/** Kunci harga 200 gr khusus satu biji, mis. `single.blueberry-infused.pack1`. */
+export function singleOriginPack1Key(slug: string): string {
+  return `single.${slug}.pack1`;
+}
+
+/**
+ * Harga satu pack 200 gr untuk satu biji: harga khususnya bila owner mengisi
+ * `single.<slug>.pack1` di tab "harga", selain itu harga tier.
+ *
+ * Owner, 30 Nov 2026: Blueberry Infused Rp170.000 per 200 gr, biji lain tetap
+ * harga tier. Harga khusus hanya untuk kemasan 200 gr; kemasan 100 gr dan
+ * paket 3 pack (keduanya tidak dijual sejak 26 Nov 2026) tetap per tier.
+ * Ini SATU-SATUNYA tempat keputusan "khusus atau tier" diambil.
+ */
+export function singleOriginPack1Price(bean: SingleOriginBean): PriceIDR {
+  return (
+    managedOptionalPrice(singleOriginPack1Key(bean.slug)) ??
+    singleOriginPricing[bean.tier].pack1
+  );
+}
+
+/** Apakah biji ini punya harga 200 gr sendiri (dikecualikan dari V-11). */
+export function hasOwnPack1Price(bean: SingleOriginBean): boolean {
+  return managedOptionalPrice(singleOriginPack1Key(bean.slug)) !== undefined;
+}
 
 export type SingleOriginBean = {
   id: string;

@@ -16,8 +16,16 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { check, summary } from "./_ts-load.mjs";
-import { KNOWN_STOCK_SLUGS, render, validateCatalogPayload } from "./sync-katalog.mjs";
+import { check, loadTs, summary } from "./_ts-load.mjs";
+import {
+  KNOWN_STOCK_SLUGS,
+  OPTIONAL_PRICE_KEYS,
+  SINGLE_ORIGIN_SLUGS,
+  render,
+  validateCatalogPayload,
+} from "./sync-katalog.mjs";
+
+const catalogModule = await loadTs("src/data/catalog.ts");
 
 const HARGA = {
   "single.signature.pack1": 140_000,
@@ -197,7 +205,10 @@ check("Stok opsional: baris yang tidak ada TIDAK ditulis sebagai undefined", () 
     "utf8",
   );
   const tanpa = render(HARGA, STOK, previous);
-  assert.ok(!/undefined/.test(tanpa.slice(tanpa.indexOf("stok: {"))), "slug opsional tertulis undefined");
+  // Hanya blok stok: di bawah blok data ada helper yang sah menyebut `undefined`.
+  const stokMulai = tanpa.indexOf("stok: {");
+  const stokBlok = tanpa.slice(stokMulai, tanpa.indexOf("\n};", stokMulai));
+  assert.ok(!/undefined/.test(stokBlok), "slug opsional tertulis undefined");
   for (const slug of BARU) {
     assert.ok(!tanpa.includes(`"${slug}":`), `${slug} tertulis padahal tidak ada di sheet`);
   }
@@ -220,6 +231,80 @@ check("Stok: setiap managedStatus() di products.ts dikenali sinkronisasi", () =>
   assert.ok(used.length >= 16, `hanya ${used.length} managedStatus ditemukan`);
   const missing = used.filter((slug) => !KNOWN_STOCK_SLUGS.includes(slug));
   assert.deepEqual(missing, [], `slug dipakai products.ts tapi tidak dikenal sync: ${missing.join(", ")}`);
+});
+
+/* ------------------------------------------------------------------ */
+/* Harga 200 gr per biji, opsional (owner, 30 Nov 2026)                */
+/* ------------------------------------------------------------------ */
+
+const BLUEBERRY = "single.blueberry-infused.pack1";
+
+check("Harga per biji: sheet TANPA baris harga khusus tetap diterima", () => {
+  // Keadaan sheet saat PR ini digabung: sinkronisasi malam tidak boleh merah.
+  assert.deepEqual(validateCatalogPayload(good()), []);
+});
+
+check("Harga per biji: sheet DENGAN baris harga khusus diterima", () => {
+  assert.deepEqual(
+    validateCatalogPayload(good({ harga: { ...HARGA, [BLUEBERRY]: 170_000 } })),
+    [],
+  );
+  // Setiap single origin boleh diberi harga khusus, bukan hanya Blueberry.
+  const semua = Object.fromEntries(OPTIONAL_PRICE_KEYS.map((key) => [key, 160_000]));
+  assert.deepEqual(validateCatalogPayload(good({ harga: { ...HARGA, ...semua } })), []);
+});
+
+check("Harga per biji: batas wajar yang sama berlaku", () => {
+  for (const price of [17_000_000, 1_700, 0, -170_000, 170_000.5]) {
+    failsWith(
+      good({ harga: { ...HARGA, [BLUEBERRY]: price } }),
+      /"single\.blueberry-infused\.pack1" bernilai .* di luar batas wajar/,
+    );
+  }
+});
+
+check("Harga per biji: slug asing, lini houseblend, dan ukuran lain ditolak", () => {
+  for (const key of [
+    "single.blueberry-infusedd.pack1", // salah ketik slug
+    "single.bold.pack1", // houseblend bukan single origin
+    "single.blueberry-infused.pack3", // hanya 200 gr yang boleh per biji
+    "single.blueberry-infused.mini1",
+  ]) {
+    failsWith(
+      good({ harga: { ...HARGA, [key]: 170_000 } }),
+      new RegExp(`Kunci harga "${key.replaceAll(".", "\\.")}" tidak dikenali kode`),
+    );
+  }
+});
+
+check("Harga per biji: ditulis bila ada di sheet, dilewati bila tidak", () => {
+  const previous = readFileSync(
+    join(import.meta.dirname, "..", "src", "data", "managed.generated.ts"),
+    "utf8",
+  ).replace(/\r\n/g, "\n");
+  const tanpa = render(HARGA, STOK, previous);
+  const hargaBlok = (text) => text.slice(text.indexOf("harga: {"), text.indexOf("stok: {"));
+  assert.ok(!/undefined/.test(hargaBlok(tanpa)), "harga opsional tertulis undefined");
+  for (const key of OPTIONAL_PRICE_KEYS) {
+    assert.ok(!tanpa.includes(`"${key}":`), `${key} tertulis padahal tidak ada di sheet`);
+  }
+
+  const dengan = render({ ...HARGA, [BLUEBERRY]: 170_000 }, STOK, previous);
+  assert.ok(
+    hargaBlok(dengan).includes(`"${BLUEBERRY}": 170000,`),
+    "harga khusus dari sheet tidak ditulis ke blok harga",
+  );
+});
+
+check("Harga per biji: slug single origin sinkronisasi = single origin di katalog", () => {
+  // Biji baru di products.ts yang tidak dikenal sync tidak bisa diberi harga
+  // khusus: barisnya di sheet akan ditolak. Biji yang dikenal sync tetapi
+  // tidak ada di katalog berarti daftar ini basi.
+  const { singleOriginProducts } = catalogModule;
+  assert.deepEqual(
+    [...SINGLE_ORIGIN_SLUGS].sort(),
+    singleOriginProducts.map((product) => product.slug).sort(),
+  );
 });
 
 check("KD-08: setiap managedPrice() di products.ts punya kunci wajib", () => {

@@ -29,6 +29,7 @@ Semua yang berupa **angka dan status** — yaitu hampir semua suntingan rutin:
 | Bisa Anda ubah sendiri | Tetap lewat developer |
 |---|---|
 | Harga 100 gr, 1 pack, dan 3 pack, tier Signature dan Reguler | Asal desa, wilayah, provinsi |
+| Harga 1 pack 200 gr khusus untuk satu biji (opsional, sejak 30 November 2026) | |
 | Kesembilan harga houseblend, per kg maupun per 0,5 kg | Proses, ketinggian, varietas |
 | Status jual 11 produk (ada / kosong) | Catatan rasa |
 | | Foto produk |
@@ -68,6 +69,17 @@ Dua kolom. `kunci` tidak boleh diubah — itu nama yang dikenali kode. Yang Anda
 | houseblend.full-robusta.half | Full Robusta per 0,5 kg | 100000 |
 
 Kolom `keterangan` untuk Anda sendiri; isinya diabaikan sistem. Keenam belas baris **wajib ada** — satu saja hilang, sinkronisasi membatalkan diri.
+
+**Harga 200 gr khusus per biji — baris opsional (sejak 30 November 2026).** Harga single origin pada dasarnya mengikuti tier: semua biji Reguler memakai `single.reguler.pack1`, semua biji Signature memakai `single.signature.pack1`. Bila satu biji dijual dengan harga lain, tambahkan satu baris dengan kunci `single.<slug>.pack1`, memakai slug dari tab `stok`:
+
+| kunci | keterangan | harga |
+|---|---|---|
+| single.blueberry-infused.pack1 | Blueberry Infused, 1 pack 200 gr | 170000 |
+
+- Baris ada → biji itu memakai harga ini di halaman produk, kartu katalog, keranjang, dan pesan WhatsApp. Batas wajarnya sama dengan harga lain (Rp10.000 sampai Rp5.000.000).
+- Baris tidak ada → biji itu memakai harga tiernya. Sinkronisasi tetap berjalan. Akibatnya: **menghapus barisnya berarti biji itu kembali ke harga tier.**
+- Hanya kemasan 200 gr (`.pack1`) yang bisa diberi harga per biji. Slug yang salah ketik, atau `.pack3`/`.mini1` per biji, ditolak sebagai "tidak dikenali kode".
+- Owner, 30 November 2026: **Blueberry Infused Rp170.000 per 200 gr**; single origin lain tetap harga tier. Baris di atas wajib ada di sheet — tanpa itu sinkronisasi malam mengembalikan Blueberry ke Rp150.000.
 
 > **Perubahan 11 November 2026.** BOLD dan BRIGHT sekarang dijual sebagai satu blend dalam kemasan 100 gr, 200 gr, dan 1 kg. Kunci rasio BOLD (`houseblend.bold-70-30` dan seterusnya) serta `houseblend.bright-signature`/`houseblend.bright-reguler` **dihapus**; ganti delapan baris itu di tab `harga` dengan delapan kunci baru di atas. Kemasan 1 kg punya dua harga: `.kg` tampil dicoret, `.kg.promo` yang ditagih. Isi keduanya sama bila tidak sedang promo — harga coret hilang dengan sendirinya. Di tab `stok`, single origin dan `full-robusta` ditandai `out-of-stock`.
 
