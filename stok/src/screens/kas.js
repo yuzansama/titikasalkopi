@@ -237,8 +237,13 @@ function tabKiloan(d) {
     <form class="card stack" id="f-kg" style="gap:10px" novalidate>
       <span class="eyebrow">Catat stok kiloan</span>
       <div class="grid2">
-        <div class="field"><label class="lbl" for="g-beans">Beans</label><input class="input" id="g-beans" name="beans" maxlength="60" list="g-beans-list" placeholder="mis. Full Arabika">
-          <datalist id="g-beans-list">${stok.map((s) => `<option value="${esc(s.beans)}">`).join("")}</datalist></div>
+        <div class="field"><label class="lbl" for="g-beans">Beans</label>${
+          // Pilih dari beans kiloan yang sudah ada; "Beans baru" membuka kolom nama (owner, 30 Nov 2026).
+          stok.length
+            ? `<select class="input" id="g-beans" name="beans">${stok.map((s) => `<option value="${esc(s.beans)}">${esc(s.beans)}</option>`).join("")}<option value="">+ Beans baru…</option></select>
+          <input class="input" id="g-beans-baru" name="beansBaru" maxlength="60" placeholder="Nama beans baru" aria-label="Nama beans baru" hidden>`
+            : '<input class="input" id="g-beans" name="beans" maxlength="60" placeholder="mis. Full Arabika">'
+        }</div>
         <div class="field"><label class="lbl" for="g-jenis">Jenis</label><select class="input" id="g-jenis" name="jenis">${JENIS_KG.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></div>
       </div>
       <div class="grid2">
@@ -312,6 +317,11 @@ export function layarKas(ctx) {
       });
 
       root.addEventListener("change", async (e) => {
+        if (e.target.id === "g-beans") {
+          const baru = root.querySelector("#g-beans-baru");
+          if (baru) baru.hidden = e.target.value !== "";
+          return;
+        }
         try {
           if (e.target.dataset.po) {
             await api.ubah("po", "batch", e.target.dataset.po, { status: e.target.value });
@@ -381,7 +391,7 @@ export function layarKas(ctx) {
           if (f.id === "f-kg") {
             const gram = parseRupiah(f.gram.value);
             const uang = parseRupiah(f.uang.value);
-            const beans = teks(f.beans.value);
+            const beans = teks(f.beans.value) ?? teks(f.beansBaru?.value);
             const jenis = f.jenis.value;
             if (!beans || gram === null || (jenis !== "opname" && !gram)) throw new Error("Isi beans dan berat (gram).");
             if (uang && jenis !== "keluar") throw new Error("Uang diterima hanya untuk kopi yang keluar karena dijual.");
