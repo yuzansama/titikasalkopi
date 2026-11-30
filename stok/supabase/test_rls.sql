@@ -154,12 +154,16 @@ set local role authenticated;
 do $$ begin
   if (select count(*) from public.belanja) + (select count(*) from public.setoran)
    + (select count(*) from public.pengembalian) + (select count(*) from public.pemodal) + (select count(*) from public.po)
-   + (select count(*) from public.po_item) <> 0 then
+   + (select count(*) from public.po_item) + (select count(*) from public.stok_kg) <> 0 then
     raise exception 'GAGAL: sales melihat data kas';
   end if;
   begin
     insert into public.belanja (item, kategori, harga, dibayar_oleh) values ('Nyusup', 'Kopi', 1, 'Kas');
     raise exception 'GAGAL: sales bisa mencatat belanja';
+  exception when insufficient_privilege then null; end;
+  begin
+    perform public.jual_kiloan('Nyusup', 100, 1, null, null);
+    raise exception 'GAGAL: sales bisa mencatat penjualan kiloan';
   exception when insufficient_privilege then null; end;
 end $$;
 reset role;
@@ -171,6 +175,10 @@ do $$ begin
   insert into public.po (batch, kg, status) values ('Uji', null, 'Dalam proses');
   insert into public.po_item (batch, beans, qty, satuan) values ('Uji', 'Beans Uji', 2, 'pcs');
   if (select count(*) from public.po_item where batch = 'Uji') <> 1 then raise exception 'GAGAL: owner tidak bisa mencatat beans PO'; end if;
+  insert into public.stok_kg (beans, jenis, gram) values ('Beans Uji', 'opname', 1000);
+  perform public.jual_kiloan('Beans Uji', 250, 50000, 'uji', null);
+  if (select count(*) from public.stok_kg where beans = 'Beans Uji') <> 2 then raise exception 'GAGAL: owner tidak bisa mencatat stok kiloan'; end if;
+  if not exists (select 1 from public.penjualan where uang_diterima = 50000 and catatan = 'uji') then raise exception 'GAGAL: jual_kiloan tidak mencatat uangnya'; end if;
   insert into public.setoran (nama, jumlah) values ('Pemodal Uji', 500000);
   insert into public.belanja (item, kategori, qty, harga, dibayar_oleh) values ('Uji', 'Kopi', 3, 110000, 'Pemodal Uji');
   if (select jumlah from public.belanja where item = 'Uji') <> 330000 then raise exception 'GAGAL: jumlah belanja bukan qty x harga'; end if;

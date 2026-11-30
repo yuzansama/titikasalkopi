@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { bertanda, esc, hitungKas, parseRupiah, pesanGalat, rupiah } from "../lib.js";
+import { bertanda, esc, hitungKas, parseRupiah, pesanGalat, rupiah, stokKiloan } from "../lib.js";
 import { nav, toast, topbar } from "../ui.js";
 
 const KATEGORI = ["Kopi", "Peralatan & kemasan", "Lainnya"];
@@ -11,7 +11,10 @@ const TAB = [
   ["belanja", "Belanja"],
   ["setoran", "Setoran"],
   ["talangan", "Talangan"],
+  ["kiloan", "Kiloan"],
 ];
+const JENIS_KG = [["opname", "Opname (hasil hitung)"], ["masuk", "Masuk"], ["keluar", "Keluar"]];
+const kg = (gram) => `${angkaID(gram / 1000)} kg`;
 
 const hariIni = () => {
   const d = new Date();
@@ -222,6 +225,40 @@ function tabTalangan(d, k) {
         .join("")}</div></section>`;
 }
 
+function tabKiloan(d) {
+  const stok = stokKiloan(d.stokKg);
+  return `
+    <section class="stack"><span class="eyebrow">Stok kiloan sekarang</span>
+      ${stok.length ? `<div class="box"><table><thead><tr><th scope="col">Beans</th><th scope="col" class="r">Stok</th><th scope="col" style="padding-left:8px">Opname</th></tr></thead>
+        <tbody>${stok.map((s) => `<tr><td>${esc(s.beans)}</td><td class="r num">${kg(s.gram)}</td><td class="small" style="padding-left:8px">${s.opname ? tgl(s.opname) : "belum"}</td></tr>`).join("")}</tbody></table></div>`
+        : '<p class="small" style="margin:0">Belum ada catatan. Mulai dengan opname: isi berat yang ada sekarang.</p>'}
+      <p class="small" style="margin:0">Stok = opname terakhir + masuk − keluar sesudahnya. Bungkus 100/200 gr tetap dihitung di Ringkasan.</p>
+    </section>
+    <form class="card stack" id="f-kg" style="gap:10px" novalidate>
+      <span class="eyebrow">Catat stok kiloan</span>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="g-beans">Beans</label><input class="input" id="g-beans" name="beans" maxlength="60" list="g-beans-list" placeholder="mis. Full Arabika">
+          <datalist id="g-beans-list">${stok.map((s) => `<option value="${esc(s.beans)}">`).join("")}</datalist></div>
+        <div class="field"><label class="lbl" for="g-jenis">Jenis</label><select class="input" id="g-jenis" name="jenis">${JENIS_KG.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("")}</select></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="g-gram">Berat (gram)</label><input class="input" id="g-gram" name="gram" inputmode="numeric" placeholder="mis. 3300"></div>
+        <div class="field"><label class="lbl" for="g-tgl">Tanggal</label><input class="input" id="g-tgl" name="tanggal" type="date" value="${hariIni()}"></div>
+      </div>
+      <div class="field"><label class="lbl" for="g-uang">Uang diterima <span style="font-weight:400;color:var(--muted)">(hanya kalau keluar karena dijual)</span></label><input class="input" id="g-uang" name="uang" inputmode="numeric" placeholder="Rp0"></div>
+      <div class="field"><label class="lbl" for="g-cat">Catatan <span style="font-weight:400;color:var(--muted)">(opsional)</span></label><input class="input" id="g-cat" name="catatan" maxlength="200" placeholder="mis. dikemas 200 gr, kopi pribadi"></div>
+      <p class="small" style="margin:0">Uang diterima diisi: tercatat juga sebagai penjualan di Kas.</p>
+      <button class="btn" type="submit">Simpan</button>
+    </form>
+    <section class="stack"><span class="eyebrow">Semua catatan kiloan (${d.stokKg.length})</span>
+      <div class="list">${d.stokKg
+        .map(
+          (r) => `<div class="entry"><span><b>${esc(r.beans)}</b> · ${r.jenis === "opname" ? "opname" : r.jenis === "masuk" ? "+" : "−"}${r.jenis === "opname" ? " " : ""}${kg(r.gram)}</span>${hapusBtn("stok_kg", r.id, `catatan kiloan ${r.beans}`)}
+            <span class="small">${esc(r.catatan ?? "")}${r.catatan ? " · " : ""}${tgl(r.tanggal)}</span></div>`,
+        )
+        .join("")}</div></section>`;
+}
+
 export function layarKas(ctx) {
   let tab = "ringkasan";
   let data = null;
@@ -244,6 +281,7 @@ export function layarKas(ctx) {
           tab === "ringkasan" ? tabRingkasan(data, k)
           : tab === "belanja" ? tabBelanja(data, k)
           : tab === "setoran" ? tabSetoran(data)
+          : tab === "kiloan" ? tabKiloan(data)
           : tabTalangan(data, k);
       };
       const muat = async () => {
@@ -339,6 +377,18 @@ export function layarKas(ctx) {
               urutan: data.poItem.filter((i) => i.batch === f.batch.value).length,
             });
             pesan = `${teks(f.beans.value)} masuk PO batch ${f.batch.value}.`;
+          }
+          if (f.id === "f-kg") {
+            const gram = parseRupiah(f.gram.value);
+            const uang = parseRupiah(f.uang.value);
+            const beans = teks(f.beans.value);
+            const jenis = f.jenis.value;
+            if (!beans || gram === null || (jenis !== "opname" && !gram)) throw new Error("Isi beans dan berat (gram).");
+            if (uang && jenis !== "keluar") throw new Error("Uang diterima hanya untuk kopi yang keluar karena dijual.");
+            const baris = { beans, gram, catatan: teks(f.catatan.value), tanggal: f.tanggal.value || null };
+            if (uang) await api.jualKiloan({ ...baris, uang });
+            else await api.tambah("stok_kg", { ...baris, jenis, tanggal: baris.tanggal ?? hariIni() });
+            pesan = `${beans}: ${jenis === "opname" ? "opname" : jenis} ${kg(gram)} disimpan${uang ? `, penjualan ${rupiah(uang)}` : ""}.`;
           }
           // Muat ulang dulu, baru beri tahu: angka di layar sudah yang baru saat pesan muncul.
           await muat();

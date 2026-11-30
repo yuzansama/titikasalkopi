@@ -229,3 +229,21 @@ export function hitungKas({ penjualan, belanja, setoran, pengembalian, pemodal, 
 export function bertanda(n) {
   return (n > 0 ? "+" : n < 0 ? "−" : "") + rupiah(Math.abs(n));
 }
+
+/**
+ * Stok kiloan per beans dalam gram: opname terakhir (angka mutlak) ditambah
+ * masuk dan dikurangi keluar sesudahnya. Urutan = tanggal, lalu id (urutan dicatat).
+ */
+export function stokKiloan(rows) {
+  const per = new Map();
+  const urut = [...rows].sort((a, b) => String(a.tanggal).localeCompare(String(b.tanggal)) || a.id - b.id);
+  for (const r of urut) {
+    const s = per.get(r.beans) ?? { beans: r.beans, gram: 0, opname: null };
+    if (r.jenis === "opname") {
+      s.gram = r.gram;
+      s.opname = r.tanggal;
+    } else s.gram += r.jenis === "masuk" ? r.gram : -r.gram;
+    per.set(r.beans, s);
+  }
+  return [...per.values()].sort((a, b) => a.beans.localeCompare(b.beans, "id"));
+}
