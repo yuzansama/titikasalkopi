@@ -210,7 +210,7 @@ export function layarAtur(ctx) {
             ${
               diriSendiri
                 ? `<span class="pill owner">Owner</span>`
-                : `<select class="input" style="width:128px;min-height:44px;padding:0 8px;font-size:15px" data-peran-untuk="${esc(a.user_id)}" aria-label="Peran ${esc(a.nama)}">
+                : `<select class="input" style="width:128px;min-height:44px;padding:0 28px 0 8px;font-size:15px" data-peran-untuk="${esc(a.user_id)}" aria-label="Peran ${esc(a.nama)}">
                     ${["gudang", "sales", "owner"].map((p) => `<option value="${p}"${p === a.peran ? " selected" : ""}>${PERAN_LABEL[p]}</option>`).join("")}</select>
                   <button type="button" class="btn small ${a.aktif ? "danger" : "outline"}" data-aktif-untuk="${esc(a.user_id)}" data-aktif="${a.aktif ? "0" : "1"}">${a.aktif ? "Nonaktifkan" : "Aktifkan"}</button>`
             }</div>`;
@@ -228,7 +228,7 @@ export function layarAtur(ctx) {
         <span class="lbl">Undang anggota</span>
         <div class="row" style="gap:8px">
           <input class="input grow" name="nama" maxlength="60" placeholder="Nama" aria-label="Nama anggota baru">
-          <select class="input" name="peran" style="width:128px;padding:0 8px;font-size:15px" aria-label="Peran">
+          <select class="input" name="peran" style="width:128px;padding:0 28px 0 8px;font-size:15px" aria-label="Peran">
             <option value="gudang">PIC Gudang</option><option value="sales">PIC Sales</option><option value="owner">Owner</option></select></div>
         <button class="btn" type="submit">Buat kode undangan</button>
       </form>
