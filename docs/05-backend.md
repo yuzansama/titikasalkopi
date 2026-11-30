@@ -307,7 +307,7 @@ Kuantitas houseblend disimpan sebagai bilangan bulat `halfKgUnits`. Konversi ke 
 | V-08 | `line` hanya pada houseblend; houseblend tidak boleh punya `origin` | BR-15 |
 | V-09 | `tier` dan `category` bernilai yang dikenal | FR-43 |
 | V-10 | Setiap single origin punya tepat satu varian `pack` (`packsPerUnit` 1) dan satu `paket` (`packsPerUnit` 3) | BR-08, D-01 |
-| V-11 | Harga single origin seragam untuk seluruh biji ber-tier sama | BR-09 |
+| V-11 | Harga single origin seragam untuk seluruh biji ber-tier sama, kecuali kemasan 200 gr biji yang punya kunci `single.<slug>.pack1` | BR-09 |
 | V-12 | `bundleSaving()` positif untuk setiap single origin | BR-10 |
 | V-13 | `id` varian unik dalam satu produk | FR-43 |
 | V-14 | Bila `image !== null`, `alt` tidak kosong dan bukan sekadar nama produk | NFR-07 |
@@ -343,7 +343,7 @@ Semua perubahan dilakukan di **satu berkas**: `web/src/data/products.ts`.
 
 **Mengubah harga houseblend.** Harga tidak lagi ditulis di `products.ts`; ia dibaca dari Google Sheet owner lewat `managed.generated.ts` (KD-08, lihat `docs/09-kelola-katalog.md`). Setiap varian punya **dua** kunci: yang polos untuk harga per kg, dan yang berakhiran `.half` untuk harga satu kemasan 0,5 kg. Keduanya wajib ada. Harga per kg wajib kelipatan Rp1.000 (V-05), dan harga 0,5 kg wajib berada di antara separuh harga per kg dan harga per kg penuh (V-06).
 
-**Mengubah harga single origin.** Harga ditentukan **tier**, bukan biji. Kuncinya `single.<tier>.pack1`, `single.<tier>.pack3`, dan `single.<tier>.mini1` untuk kemasan 100 gr. Satu perubahan berlaku untuk semua biji di tier itu. Harga `pack3` wajib lebih murah dari 3 × `pack1` (V-12), dan `mini1` wajib lebih murah dari `pack1` (V-10).
+**Mengubah harga single origin.** Harga ditentukan **tier**, bukan biji. Kuncinya `single.<tier>.pack1`, `single.<tier>.pack3`, dan `single.<tier>.mini1` untuk kemasan 100 gr. Satu perubahan berlaku untuk semua biji di tier itu, kecuali biji yang diberi harga 200 gr sendiri lewat kunci opsional `single.<slug>.pack1` (sejak 30 November 2026; saat ini Blueberry Infused). Lihat `docs/09-kelola-katalog.md` tab `harga`. Harga `pack3` wajib lebih murah dari 3 × `pack1` (V-12), dan `mini1` wajib lebih murah dari `pack1` (V-10).
 
 **Menambah single origin baru.** Salin satu blok di `singleOriginBeans`, lalu isi: `id` dan `slug` (huruf kecil dan tanda hubung saja), `name`, `tier`, `origin` (desa/lokasi atau `null`), `region` (tanpa provinsi), `province`, `process`, `altitudeMasl`, `varietals`, `tastingNotes`, `image: null`, `hasMiniPack` (apakah biji ini juga dijual dalam kemasan 100 gr), `status: "available"`, `searchTerms`. **Isi `null` untuk apa pun yang tidak Anda ketahui pasti — jangan menebak** (FR-07). Lalu naikkan `EXPECTED_SINGLE_ORIGIN_COUNT` di `src/data/validate.ts`, kalau tidak build gagal dengan pesan V-15. Tambahkan juga slug-nya ke tab `stok` di sheet dan ke `REQUIRED_STOCK_SLUGS` pada `scripts/sync-katalog.mjs`. Pagar itu memang disengaja: ia menangkap penghapusan produk yang tidak sengaja.
 

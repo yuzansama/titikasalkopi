@@ -93,6 +93,37 @@ const OPTIONAL_STOCK_SLUGS = [
 /** Seluruh slug yang dikenali tab "stok", wajib maupun opsional. */
 export const KNOWN_STOCK_SLUGS = [...REQUIRED_STOCK_SLUGS, ...OPTIONAL_STOCK_SLUGS];
 
+/** Lini houseblend di tab "stok". Sisanya single origin. */
+const HOUSEBLEND_STOCK_SLUGS = ["bold", "bright", "full-robusta"];
+
+/** Seluruh slug single origin yang dikenali kode. Diuji terhadap products.ts. */
+export const SINGLE_ORIGIN_SLUGS = KNOWN_STOCK_SLUGS.filter(
+  (slug) => !HOUSEBLEND_STOCK_SLUGS.includes(slug),
+);
+
+/**
+ * Kunci harga yang DIKENAL tetapi BOLEH tidak ada di tab "harga": harga satu
+ * pack 200 gr khusus untuk satu biji, `single.<slug>.pack1`.
+ *
+ * Owner, 30 Nov 2026: Blueberry Infused Rp170.000 per 200 gr, biji lain tetap
+ * harga tier. Dibuat opsional dengan alasan yang sama seperti slug stok baru:
+ * baris yang belum ditambahkan owner tidak boleh menggagalkan sinkronisasi
+ * malam.
+ * - Baris ada di sheet  -> harganya divalidasi (batas wajar yang sama) dan
+ *   ditulis ke berkas hasil; biji itu memakai harga ini.
+ * - Baris tidak ada     -> tidak ditulis; biji memakai harga tiernya
+ *   (`single.<tier>.pack1`).
+ * Akibat yang harus diketahui owner: MENGHAPUS barisnya berarti biji itu
+ * kembali ke harga tier.
+ * Slug yang tidak dikenal (mis. salah ketik) tetap ditolak.
+ */
+export const OPTIONAL_PRICE_KEYS = SINGLE_ORIGIN_SLUGS.map(
+  (slug) => `single.${slug}.pack1`,
+);
+
+/** Seluruh kunci yang dikenali tab "harga", wajib maupun opsional. */
+const KNOWN_PRICE_KEYS = [...REQUIRED_PRICE_KEYS, ...OPTIONAL_PRICE_KEYS];
+
 /**
  * Batas kewarasan harga, dalam rupiah.
  *
@@ -131,20 +162,27 @@ export function validateCatalogPayload(payload) {
     // tahu mana yang harus dibetulkan.
     fail('Tab "harga" tidak ditemukan di spreadsheet.');
   } else {
+    const failInsane = (key, value) =>
+      fail(
+        `Harga "${key}" bernilai ${value} — di luar batas wajar ` +
+          `Rp${MIN_PRICE.toLocaleString("id-ID")} sampai ` +
+          `Rp${MAX_PRICE.toLocaleString("id-ID")}. Periksa jumlah nolnya.`,
+      );
     for (const key of REQUIRED_PRICE_KEYS) {
       const value = harga[key];
       if (value === undefined) {
         fail(`Harga "${key}" tidak ada di tab "harga".`);
       } else if (!isSanePrice(value)) {
-        fail(
-          `Harga "${key}" bernilai ${value} — di luar batas wajar ` +
-            `Rp${MIN_PRICE.toLocaleString("id-ID")} sampai ` +
-            `Rp${MAX_PRICE.toLocaleString("id-ID")}. Periksa jumlah nolnya.`,
-        );
+        failInsane(key, value);
       }
     }
+    // Opsional: boleh absen, tetapi bila ada diperiksa sama ketatnya.
+    for (const key of OPTIONAL_PRICE_KEYS) {
+      const value = harga[key];
+      if (value !== undefined && !isSanePrice(value)) failInsane(key, value);
+    }
     for (const key of Object.keys(harga)) {
-      if (!REQUIRED_PRICE_KEYS.includes(key)) {
+      if (!KNOWN_PRICE_KEYS.includes(key)) {
         fail(`Kunci harga "${key}" tidak dikenali kode. Salah ketik?`);
       }
     }
@@ -245,6 +283,11 @@ export function render(harga, stok, previous) {
     ``,
     `  harga: {`,
     ...REQUIRED_PRICE_KEYS.map((key) => `    ${q(key)}: ${harga[key]},`),
+    // Harga khusus per biji hanya ditulis bila ada di sheet; tanpa baris,
+    // biji memakai harga tiernya.
+    ...OPTIONAL_PRICE_KEYS.filter((key) => harga[key] !== undefined).map(
+      (key) => `    ${q(key)}: ${harga[key]},`,
+    ),
     `  },`,
     ``,
     `  stok: {`,

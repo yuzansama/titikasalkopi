@@ -15,6 +15,7 @@ const reducer = await loadTs("src/features/cart/cart-reducer.ts");
 const storage = await loadTs("src/features/cart/cart-storage.ts");
 const selectors = await loadTs("src/features/cart/cart-selectors.ts");
 const catalog = await loadTs("src/data/catalog.ts");
+const validate = await loadTs("src/data/validate.ts");
 const { managedCatalog } = await loadTs("src/data/managed.generated.ts");
 
 const { cartReducer, EMPTY_CART, lineKey, MAX_NOTE_LENGTH, MAX_QTY_PER_LINE } =
@@ -152,6 +153,60 @@ check("BR-10: paket 3 pack, bila dijual, selalu lebih murah daripada 3 x harga s
     if (saving === null) continue; // sejak 26 Nov 2026 single origin tanpa paket 3 pack
     assert.ok(saving > 0, `${product.slug}: penghematan paket ${saving}`);
   }
+});
+
+/* ---------------------------------------------------------------- */
+/* Harga 200 gr per biji (owner, 30 Nov 2026)                         */
+/*                                                                    */
+/* Invarian, bukan angka: lolos dengan maupun tanpa baris             */
+/* `single.<slug>.pack1` di sheet, dan tetap lolos ketika owner        */
+/* mengubah angkanya.                                                 */
+/* ---------------------------------------------------------------- */
+
+const tierPack1 = {
+  signature: managedCatalog.harga["single.signature.pack1"],
+  reguler: managedCatalog.harga["single.reguler.pack1"],
+};
+
+check("harga 200 gr single origin = harga khusus bila ada, selain itu harga tier", () => {
+  for (const product of catalog.singleOriginProducts) {
+    const own = managedCatalog.harga[`single.${product.slug}.pack1`];
+    const expected = own ?? tierPack1[product.tier];
+    const pack = product.variants.find((variant) => variant.unit === "pack");
+    assert.equal(
+      pack.unitPrice,
+      expected,
+      `${product.slug}: 200 gr Rp${pack.unitPrice}, seharusnya Rp${expected} ` +
+        (own === undefined ? "(harga tier)" : "(harga khusus dari sheet)"),
+    );
+    // Harga yang sampai ke keranjang (dan dari sana ke pesan WhatsApp) sama.
+    const inCart = catalog.cartCatalogIndex[product.slug].variants.find(
+      (variant) => variant.id === pack.id,
+    );
+    assert.equal(inCart.unitPrice, expected, `${product.slug}: harga keranjang berbeda`);
+  }
+});
+
+check("V-11: biji tanpa harga khusus tetap wajib seragam dengan tiernya", () => {
+  // Salinan sintetis, tidak bergantung pada baris harga khusus di sheet hari
+  // itu: seluruh 200 gr disamakan dulu ke harga tiernya, lalu satu biji
+  // dimundurkan Rp1.000 supaya pasti menyimpang. Katalog asli tidak disentuh.
+  const copy = structuredClone(catalog.products);
+  const singles = copy.filter((product) => product.category === "single-origin");
+  for (const product of singles) {
+    product.variants.find((variant) => variant.unit === "pack").unitPrice =
+      tierPack1[product.tier];
+  }
+  const target = singles.find(
+    (product) => singles.filter((other) => other.tier === product.tier).length > 1,
+  );
+  target.variants.find((variant) => variant.unit === "pack").unitPrice -= 1_000;
+
+  assert.throws(() => validate.assertCatalogValid(copy), /\[V-11\]/, "V-11 tidak menolak");
+  // Dengan pengecualian yang sah, V-11 diam (pemeriksaan lain tidak dipicu).
+  assert.doesNotThrow(() =>
+    validate.assertCatalogValid(copy, { ownPack1PriceSlugs: new Set([target.slug]) }),
+  );
 });
 
 check("single origin hanya dijual 200 gr (owner, 26 Nov 2026)", () => {

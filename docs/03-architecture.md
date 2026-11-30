@@ -853,7 +853,7 @@ Daftar pemeriksaan yang wajib ada. Setiap pelanggaran melempar `Error` berbahasa
 | V-08 | `line` hanya boleh ada pada `category === "houseblend"` | BR-15 |
 | V-09 | `tier` bernilai salah satu dari `"signature" \| "reguler"` | FR-43 |
 | V-10 | Setiap single origin punya tepat satu varian `pack` dan satu `paket`, dengan `packsPerUnit` 1 dan 3 | BR-08, BR-09, D-01 |
-| V-11 | Harga single origin sama untuk seluruh biji ber-tier sama | BR-09 |
+| V-11 | Harga single origin sama untuk seluruh biji ber-tier sama, kecuali kemasan 200 gr biji yang punya kunci `single.<slug>.pack1` (sejak 30 Nov 2026) | BR-09 |
 | V-12 | `bundleSaving()` bernilai positif untuk setiap single origin | BR-10 |
 | V-13 | `id` varian unik dalam satu produk | FR-43 |
 | V-14 | Bila `image !== null`, `alt` tidak kosong dan bukan sekadar nama produk | NFR-07 |

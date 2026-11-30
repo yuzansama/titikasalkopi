@@ -22,9 +22,10 @@ import {
   houseblendBold,
   houseblendBright,
   houseblendFullRobusta,
+  hasOwnPack1Price,
   houseblendLines as houseblendLineSource,
   singleOriginBeans,
-  singleOriginPricing,
+  singleOriginPack1Price,
   type HouseblendLine,
   type HouseblendSizedLine,
   type SingleOriginBean,
@@ -136,16 +137,17 @@ export function lineTotal(variant: Variant, qty: number): PriceIDR {
 /* ------------------------------------------------------------------ */
 
 function singleOriginVariants(bean: SingleOriginBean): Variant[] {
-  // Owner, 26 Nov 2026: single origin hanya dijual 200 gr, satu harga untuk semua
-  // tier. Kemasan 100 gr dan paket 3 pack disembunyikan; harganya tetap ada di
-  // sheet/managed.generated.ts supaya bisa dihidupkan lagi tanpa sinkron ulang.
-  const pricing = singleOriginPricing[bean.tier];
+  // Owner, 26 Nov 2026: single origin hanya dijual 200 gr. Kemasan 100 gr dan
+  // paket 3 pack disembunyikan; harganya tetap ada di sheet/managed.generated.ts
+  // supaya bisa dihidupkan lagi tanpa sinkron ulang.
+  // Owner, 30 Nov 2026: harga 200 gr boleh berbeda per biji (Blueberry
+  // Infused); tanpa harga khusus, biji memakai harga tiernya.
   return [
     {
       id: `${bean.slug}-pack1`,
       label: `1 pack (${SINGLE_ORIGIN_PACK_GRAMS} gr)`,
       unit: "pack",
-      unitPrice: pricing.pack1,
+      unitPrice: singleOriginPack1Price(bean),
       packsPerUnit: 1,
       minQty: 1,
       step: 1,
@@ -394,7 +396,13 @@ export const products: Product[] = [
 /* GERBANG BUILD (ADR-09, FR-43).
    Dievaluasi saat modul dimuat. Setiap rute statis mengimpor berkas ini, jadi
    `next build` pasti menjalankannya dan data rusak menghentikan build. */
-assertCatalogValid(products);
+assertCatalogValid(products, {
+  // Biji berharga 200 gr sendiri dikecualikan dari V-11 (harga seragam per
+  // tier); biji lain di tier yang sama tetap wajib seragam.
+  ownPack1PriceSlugs: new Set(
+    singleOriginBeans.filter(hasOwnPack1Price).map((bean) => bean.slug),
+  ),
+});
 
 /* ------------------------------------------------------------------ */
 /* Query / lookup                                                      */

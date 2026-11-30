@@ -22,7 +22,10 @@ import type { ProductStatus } from "./types";
 export type ManagedCatalog = {
   /** Tanggal sinkronisasi terakhir, YYYY-MM-DD WIB. Hanya untuk jejak. */
   syncedAt: string;
-  /** Seluruh harga situs, dalam rupiah bulat. Kunci dijelaskan di doc. */
+  /**
+   * Seluruh harga situs, dalam rupiah bulat. Kunci dijelaskan di doc.
+   * Kunci `single.<slug>.pack1` opsional: hanya ada bila sheet memuatnya.
+   */
   harga: Readonly<Record<string, number>>;
   /** Status jual per slug single origin dan lini houseblend. */
   stok: Readonly<Record<string, ProductStatus>>;
@@ -48,6 +51,7 @@ export const managedCatalog: ManagedCatalog = {
     "houseblend.bright.kg.promo": 380000,
     "houseblend.full-robusta": 180000,
     "houseblend.full-robusta.half": 100000,
+    "single.blueberry-infused.pack1": 170000,
   },
 
   stok: {
@@ -86,6 +90,18 @@ export function managedPrice(key: string): number {
     );
   }
   return value;
+}
+
+/**
+ * Harga opsional: `undefined` bila kuncinya tidak ada, alih-alih melempar.
+ *
+ * Hanya untuk kunci yang memang boleh absen, yaitu harga khusus per biji
+ * `single.<slug>.pack1`. Bila absen, pemanggil WAJIB jatuh ke harga tier —
+ * bukan ke nol. Harga wajib tetap lewat `managedPrice()`.
+ */
+export function managedOptionalPrice(key: string): number | undefined {
+  const value = managedCatalog.harga[key];
+  return typeof value === "number" ? value : undefined;
 }
 
 /** Status jual. Default "available" bila slug belum pernah dicantumkan. */

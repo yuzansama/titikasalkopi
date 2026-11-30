@@ -35,12 +35,25 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
+export type CatalogValidationOptions = {
+  /**
+   * Slug single origin yang diberi harga 200 gr sendiri lewat kunci
+   * `single.<slug>.pack1` (owner, 30 Nov 2026). Varian `pack` biji ini
+   * dikecualikan dari V-11; satuan lain dan biji lain tetap diperiksa.
+   */
+  ownPack1PriceSlugs?: ReadonlySet<string>;
+};
+
 /**
  * Memeriksa seluruh katalog dan melempar satu Error berisi SELURUH pelanggaran
  * yang ditemukan, bukan hanya yang pertama. Owner jadi bisa memperbaiki semua
  * kesalahan dalam satu kali sunting, bukan satu build per kesalahan.
  */
-export function assertCatalogValid(products: Product[]): void {
+export function assertCatalogValid(
+  products: Product[],
+  options: CatalogValidationOptions = {},
+): void {
+  const ownPack1PriceSlugs = options.ownPack1PriceSlugs ?? new Set<string>();
   const errors: string[] = [];
   const report = (slug: string, message: string, rule: string) => {
     errors.push(`[${rule}] ${slug}: ${message}`);
@@ -394,11 +407,15 @@ export function assertCatalogValid(products: Product[]): void {
     }
   }
 
-  /* ---------------- V-11 harga single origin seragam per tier ---------------- */
+  /* ---------------- V-11 harga single origin seragam per tier ----------------
+     Pengecualian sejak 30 Nov 2026: biji yang diberi harga 200 gr sendiri
+     (`single.<slug>.pack1` di sheet) tidak ikut dibandingkan pada satuan
+     `pack`. Biji lain di tier yang sama tetap wajib seragam. */
   const tierPriceIndex = new Map<string, { slug: string; price: number }>();
   for (const product of products) {
     if (product.category !== "single-origin" || product.tier === undefined) continue;
     for (const variant of product.variants) {
+      if (variant.unit === "pack" && ownPack1PriceSlugs.has(product.slug)) continue;
       const key = `${product.tier}:${variant.unit}`;
       const seen = tierPriceIndex.get(key);
       if (!seen) {
@@ -406,7 +423,7 @@ export function assertCatalogValid(products: Product[]): void {
       } else if (seen.price !== variant.unitPrice) {
         report(
           product.slug,
-          `harga ${variant.unit} = ${variant.unitPrice} berbeda dari "${seen.slug}" yang bertier sama (${product.tier}) dengan harga ${seen.price}. Harga single origin ditentukan tier, bukan biji (BR-09).`,
+          `harga ${variant.unit} = ${variant.unitPrice} berbeda dari "${seen.slug}" yang bertier sama (${product.tier}) dengan harga ${seen.price}. Harga single origin ditentukan tier, bukan biji (BR-09), kecuali biji yang diberi kunci "single.<slug>.pack1" di tab "harga".`,
           "V-11",
         );
       }
