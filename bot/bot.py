@@ -195,8 +195,10 @@ def menu(chat, edit=None):
     for vid in order.on_sale(cat):
         lines.setdefault(order.VARIANTS[vid][1], order.VARIANTS[vid][0])
     rows = [[{"text": name, "callback_data": f"p:{slug}"}] for slug, name in lines.items() if slug not in order.BEANS]
-    po = [{"text": f"{name} (PO)", "callback_data": f"p:{slug}"} for slug, name in lines.items() if slug in order.BEANS]
-    rows += [po[i:i + 2] for i in range(0, len(po), 2)]
+    so = [s for s in lines if s in order.BEANS]
+    ready = [{"text": lines[s], "callback_data": f"p:{s}"} for s in so if not order.is_po(cat, s)]
+    po = [{"text": f"{lines[s]} (PO)", "callback_data": f"p:{s}"} for s in so if order.is_po(cat, s)]
+    rows += [ready[i:i + 2] for i in range(0, len(ready), 2)] + [po[i:i + 2] for i in range(0, len(po), 2)]
     if cart(chat)["items"]:
         rows.append([{"text": "🧺 Lihat keranjang", "callback_data": "c"}])
     rows.append([{"text": "💬 Rasio khusus / tanya dulu: chat admin", "url": order.WA_LINK}])
@@ -216,13 +218,13 @@ def sizes(chat, slug, edit=None):
             name, price = product, order.idr(cat["harga"][key])
             if strike and cat["harga"][strike] > cat["harga"][key]:
                 price += f" (promo, normal {order.idr(cat['harga'][strike])})"
-            rows.append([{"text": f"{label.replace('Kemasan ', '').replace(order.PO, '')} · {price}",
-                          "callback_data": f"a:{vid}"}])
+            rows.append([{"text": f"{label.replace('Kemasan ', '')} · {price}", "callback_data": f"a:{vid}"}])
     if not rows:
         return menu(chat, edit)
     rows.append([{"text": "⬅️ Kembali", "callback_data": "o:b"}])
     if slug in order.BEANS:
-        head = f"{name} · single origin {order.BEANS[slug][2]}\nPre-order: {PO_NOTE}"
+        head = f"{name} · single origin {order.BEANS[slug][2]}\n" + (
+            f"Pre-order: {PO_NOTE}" if order.is_po(cat, slug) else "Ready stock.")
     else:
         head = name
     if slug in NOTES:
@@ -247,7 +249,8 @@ def cart_view(chat, edit=None, info=""):
             + (f"\nCatatan: {c['note']}" if c["note"] else ""))
     rows = [[{"text": "➖", "callback_data": f"m:{v}"},
              {"text": f"{order.VARIANTS[v][0].replace('Houseblend ', '')} "
-                      f"{order.VARIANTS[v][2].replace('Kemasan ', '').replace(order.PO, ' PO')} ×{q}",
+                      f"{order.VARIANTS[v][2].replace('Kemasan ', '')}"
+                      f"{' PO' if order.is_po(cat, order.VARIANTS[v][1]) else ''} ×{q}",
               "callback_data": "c"},
              {"text": "➕", "callback_data": f"a:{v}"}] for v, q in c["items"].items()]
     rows += [[{"text": "➕ Tambah kopi lain", "callback_data": "o:b"}, {"text": "📝 Catatan", "callback_data": "n"}],
@@ -910,7 +913,7 @@ def _order_flow_check():
                               '"houseblend.bright.mini1": 55_000,\n"houseblend.bright.pack1": 95_000,\n'
                               '"houseblend.bright.kg": 400_000,\n"houseblend.bright.kg.promo": 380_000,\n'
                               '"single.signature.pack1": 150_000,\n"single.reguler.pack1": 150_000,\n'
-                              'bold: "available",\nbright: "available",\nsabin: "out-of-stock",\n')
+                              'bold: "available",\nbright: "available",\nsabin: "out-of-stock",\nsolok-honey-wash: "available",\n')
     tg = lambda method, body: sent.append((method, body))
     order.catalog, order.record = (lambda: cat), (lambda *a: recorded.append(a))
     try:
@@ -962,6 +965,13 @@ def _order_flow_check():
         assert [b["text"] for r in last()["reply_markup"]["inline_keyboard"] for b in r][0] == "200 gr · Rp150.000"
         tap("a:sabin-200g")
         assert "Sabin 200 gr (pre-order): 1 pack x Rp150.000" in last()["text"], last()["text"]
+        tap("o")   # a single origin the catalog lists as available: ready, no PO mark
+        kb = [b for r in last()["reply_markup"]["inline_keyboard"] for b in r]
+        assert {"text": "Solok Honey & Wash", "callback_data": "p:solok-honey-wash"} in kb
+        tap("p:solok-honey-wash")
+        assert "Ready stock." in last()["text"] and "Pre-order" not in last()["text"]
+        tap("a:solok-honey-wash-200g")
+        assert "Solok Honey & Wash 200 gr: 1 pack x Rp150.000" in last()["text"], last()["text"]
     finally:
         stats.FILE, checkout.ready = None, ready
         tg, (order.catalog, order.record) = real[0], real[1:]
