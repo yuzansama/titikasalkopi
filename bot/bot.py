@@ -400,6 +400,28 @@ def quote(chat):
                              [{"text": "⬅️ Keranjang", "callback_data": "c"}]]})
 
 
+# myBCA refuses the static sticker with an amount added (tag 54) but pays the sticker itself (owner, 9 Dec 2026):
+# a fallback button sends the sticker as it is, and the buyer types the exact total, unique code included.
+STATIC_KB = {"inline_keyboard": [[{"text": "QR ditolak (misal myBCA)? Pakai QR tanpa nominal", "callback_data": "qs"}]]}
+STATIC_TIP = "Kalau aplikasi bank pembeli menolak QR ini (misal myBCA), pakai stiker QRIS asli dan ketik nominal"
+
+
+def static_qr(chat):
+    """The plain sticker QR for this chat's unpaid order, with the exact amount to type."""
+    o = checkout.open_order(chat)
+    if not o:
+        return say(chat, "Nggak ada pesanan yang nunggu pembayaran.")
+    try:
+        send_photo(_api["url"], chat, qris.png(checkout.QRIS_FILE.read_text(encoding="utf-8").strip()),
+                   f"QR tanpa nominal, atas nama {checkout.MERCHANT}.\n\nSetelah scan, ketik nominal persis "
+                   f"{order.idr(o['total'])} (termasuk {o['unique']} rupiah kode unik di belakang), biar pembayaran "
+                   f"kamu langsung cocok dengan pesanan {o['code']}. Habis bayar, kirim screenshot buktinya di sini.")
+    except (OSError, ValueError) as e:
+        print("static qr send failed:", type(e).__name__, flush=True)
+        return say(chat, "Maaf, QR-nya gagal dikirim. Coba tekan tombolnya sekali lagi ya.")
+    stats.count("qr_static")
+
+
 def pay(chat, user):
     """A new order code, the fixed-amount QRIS to the buyer, one record to the order book, a heads-up to the admins."""
     c, cat = cart(chat), order.catalog()
@@ -421,7 +443,7 @@ def pay(chat, user):
         payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), o["total"])
         send_photo(_api["url"], chat, qris.png(payload),
                    f"{checkout.summary(o)}\n\nScan QR ini pakai e-wallet atau m-banking. Nominal "
-                   f"{order.idr(o['total'])} sudah terisi, atas nama {checkout.MERCHANT}.")
+                   f"{order.idr(o['total'])} sudah terisi, atas nama {checkout.MERCHANT}.", STATIC_KB)
     except (OSError, ValueError) as e:
         del checkout._orders[o["code"]]
         print("qr send failed:", type(e).__name__, flush=True)
@@ -517,7 +539,7 @@ def manual_qr(who, amount, note):
     payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), amount)
     send_photo(_api["admin"], who, qris.png(payload),
                f"QRIS {checkout.MERCHANT} · {order.idr(amount)}\nTunjukkan ke pembeli atau teruskan. Cek uangnya "
-               "masuk di QRIS Interactive.")
+               f"masuk di QRIS Interactive.\n\n{STATIC_TIP} {order.idr(amount)}.")
     stats.count("manual_qr")
 
 
@@ -591,7 +613,8 @@ def wa_make(who, note):
     try:   # the QR first: if it never arrives, nothing is kept and the draft stays
         payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), o["total"])
         send_photo(_api["admin"], who, qris.png(payload), f"{checkout.summary(o, True)}\n\nTeruskan QR ini ke pembeli. "
-                   "Kalau uangnya sudah masuk di QRIS Interactive, tekan Sudah masuk.", kb)
+                   "Kalau uangnya sudah masuk di QRIS Interactive, tekan Sudah masuk.\n\n"
+                   f"{STATIC_TIP} persis {order.idr(o['total'])}.", kb)
     except (OSError, ValueError) as e:
         del checkout._orders[o["code"]]
         _drafts[who] = d
@@ -759,6 +782,8 @@ def on_callback(q):
         say(chat, "Tulis nama penerima dan alamat lengkap (jalan, nomor rumah, RT/RW, patokan), maks 200 huruf.")
     elif cmd == "q":
         pay(chat, user)
+    elif cmd == "qs":
+        static_qr(chat)
     elif cmd == "k":
         if not c["items"]:
             return cart_view(chat, mid)
@@ -1060,6 +1085,10 @@ def _checkout_flow_check():
         assert admin[-1]["chat_id"] == 1 and "Pesanan baru" in admin[-1]["text"] and "Jl. Tebet Raya" in admin[-1]["text"]
         assert 7 not in _carts and json.loads(checkout.ORDERS_FILE.read_text(encoding="utf-8"))[code]["status"] == "unpaid"
         tap("q"); assert len(checkout._orders) == 1   # a second tap mints nothing
+        assert photos[-1][4] == STATIC_KB   # the amount QR carries the plain-sticker fallback button
+        tap("qs")   # myBCA fallback: the sticker as it is, and the exact total to type
+        assert photos[-1][2].decode() == (d / "qris").read_text(encoding="utf-8") and "54" not in qris.tags(body + "0000")
+        assert order.idr(o["total"]) in photos[-1][3] and o["code"] in photos[-1][3] and len(checkout._orders) == 1
         checkout.vision_text = lambda img, tok, proj: "Berhasil | TITIK ASAL KOPI | Rp " + order.idr(o["total"])[2:]
         msg(photo=[{"file_id": "f", "file_size": 1000}])
         assert "Cocok" in last()["text"] and photos[-1][0] == "ADMIN" and photos[-1][4]["inline_keyboard"][0][0][
