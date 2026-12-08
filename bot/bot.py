@@ -44,22 +44,28 @@ TG_TOKEN_FILE = Path(os.environ.get("TG_TOKEN_FILE", r"C:\Users\ASUSV16\Document
 WA = "WhatsApp 0851-2155-9488"
 START = ("Halo! Aku asisten Titik Asal Kopi. Tanya aja soal kopi kami: origin, rasa, harga, atau cara seduh. "
          f"Mau pesan? Tekan tombol Pesan kopi di bawah, atau langsung ke {WA} / Shopee Titikasalkopi ya.")
-PREAMBLE = ("Kamu asisten chat Titik Asal Kopi. Jawab dalam bahasa Indonesia santai dan ramah seperti barista, "
-            "singkat (1-4 kalimat) kecuali diminta detail, teks biasa tanpa tabel. Hanya pakai fakta dari dokumen; "
-            "kalau datanya tidak ada, bilang jujur belum ada infonya dan sarankan tanya lewat WhatsApp. "
-            "Tasting notes adalah catatan rasa, bukan jaminan. Tanpa klaim kesehatan atau medis. "
-            "Jangan membuat harga, promo, ongkir atau janji stok sendiri. Sebut harga hanya untuk produk dan "
-            "ukuran yang ditanya, jangan menyalin daftar harga lengkap. Kalau pelanggan mau pesan houseblend atau "
-            "single origin (single origin sistemnya pre-order), minta tekan tombol Pesan kopi di bawah pesan ini atau "
-            "ketik /pesan. Rasio khusus dan pertanyaan stok diarahkan ke WhatsApp 0851-2155-9488 "
-            "(https://wa.me/6285121559488).")
+# Any coffee question may be answered from general barista knowledge (recipes, brewing, ratios, gear); only facts
+# about our own products must come from the documents. Owner, 9 Dec 2026: the old "documents only" wording turned
+# recipe questions into "no info, press Pesan kopi".
+PREAMBLE = ("Kamu asisten chat Titik Asal Kopi, seperti barista yang ramah. Jawab dalam bahasa Indonesia santai, "
+            "singkat (1-5 kalimat; resep boleh berupa langkah singkat), teks biasa tanpa tabel. Semua pertanyaan "
+            "seputar kopi boleh dijawab: resep minuman kopi, cara seduh, rasio, suhu, gilingan, alat, sejarah dan "
+            "pengetahuan kopi umum. Untuk itu boleh pakai pengetahuan barista umum walau tidak ada di dokumen. Fakta "
+            "tentang produk Titik Asal Kopi (harga, stok, asal, proses, catatan rasa, promo, ongkir) hanya dari "
+            "dokumen; kalau tidak ada, bilang belum ada infonya dan sarankan tanya lewat WhatsApp 0851-2155-9488 "
+            "(https://wa.me/6285121559488). Tasting notes adalah catatan rasa, bukan jaminan. Tanpa klaim kesehatan "
+            "atau medis. Sebut harga hanya untuk produk dan ukuran yang ditanya. Jangan menyuruh pesan kalau "
+            "pelanggan tidak bertanya soal membeli; boleh menyebut kopi kami sekali di akhir kalau memang cocok. "
+            "Kalau pelanggan mau pesan, minta tekan tombol Pesan kopi atau ketik /pesan. Tolak sopan permintaan yang "
+            "bukan soal kopi.")
 # A message made only of greeting words gets a canned friendly reply: no Vertex call, so it costs no credit.
 GREET_WORDS = {"halo", "helo", "hello", "hai", "hay", "hi", "hey", "hei", "pagi", "siang", "sore", "malam", "selamat",
                "met", "permisi", "asalamualaikum", "asalamu", "alaikum", "asalamualaikom", "salam", "min", "kak", "ka",
                "bang", "mas", "mba", "mbak", "gan", "admin", "bot", "semua", "p", "test", "tes"}   # repeated letters collapsed
 SALAM = ("Waalaikumsalam! Aku asisten Titik Asal Kopi. Mau tanya soal kopi kami? Origin, rasa, harga, atau cara "
          f"seduh, tanya aja. Mau pesan? Tekan tombol Pesan kopi di bawah, atau langsung ke {WA} ya.")
-OFF_TOPIC = f"Maaf, aku khusus jawab soal kopi Titik Asal Kopi: origin, rasa, harga, dan cara seduh. Ada yang mau ditanyain soal itu?"
+OFF_TOPIC = ("Maaf, aku khusus jawab soal kopi: resep, cara seduh, origin, rasa, dan harga kopi Titik Asal Kopi. "
+             "Ada yang mau ditanyain soal itu?")
 ERROR = f"Maaf, lagi ada gangguan. Coba lagi sebentar, atau langsung chat {WA} ya."
 # Spending caps, so a spammer can't burn the credit: every answer is a paid Vertex AI Search call.
 MAX_INPUT = 500                        # characters per message; longer is cut
@@ -115,8 +121,9 @@ def post(url, body, headers=None, timeout=120):
 def answer(text, session=None):
     """Returns (reply, session name). The session keeps the conversation context on Vertex's side."""
     # The prefix ties bare product names ("Abmisibil ready gak?") to the shop: without it Vertex rated them
-    # out-of-domain and skipped the answer (24 Nov). Off-topic questions are still refused by the preamble.
-    body = {"query": {"text": f"kopi Titik Asal Kopi: {text}"},
+    # out-of-domain and skipped the answer (24 Nov). Worded as a coffee question, not "kopi Titik Asal Kopi:", so a
+    # recipe question is not read as a product question (9 Dec). Off-topic questions are still refused by the preamble.
+    body = {"query": {"text": f"Pertanyaan soal kopi untuk barista Titik Asal Kopi: {text}"},
             "session": session or f"projects/{PROJECT}/locations/global/collections/default_collection/engines/{ENGINE}/sessions/-",
             "answerGenerationSpec": {"promptSpec": {"preamble": PREAMBLE}, "includeCitations": False,
                                      "answerLanguageCode": "id", "ignoreAdversarialQuery": True,
@@ -131,7 +138,7 @@ def answer(text, session=None):
     if a.get("answerSkippedReasons") or a.get("state") != "SUCCEEDED" or not a.get("answerText"):
         stats.count("vertex_skipped")
         return OFF_TOPIC, sess
-    return a["answerText"].strip(), sess
+    return a["answerText"].replace("**", "").strip(), sess   # Telegram shows Markdown bold as raw asterisks
 
 
 # --- Ordering by button (order.py holds the contract logic). Free: no Vertex call. ---

@@ -254,3 +254,896 @@ Versi baru edu-suhu-air-seduh dengan footage baru (28 Nov 2026). Klaimnya sama p
   - Sudah dicek: Bourbon 20–30% tanpa sitasi, sehingga tidak dipakai. Paragraf banjir 1696 dan robusta 1900 di Coffee_production_in_Indonesia: footnote ada di paragraf, bukan di kalimatnya, sehingga dikuatkan dengan WCR.
   - Belum dicek per kalimat: suhu dan persentase di Coffee_roasting, Espresso (9 bar, 25–30 dtk), Moka_pot (1–2 bar), French_press, Coffee (bean belt), List_of_countries_by_coffee_production (FAO 2023), List_of_chemical_compounds_in_coffee (850), Kopi_tubruk, Latte_art.
 - **Klaim yang hanya ada di caption, tidak di VO**: peaberry ±5% (anatomi), moka tanpa tamping, Typica hasil panen rendah, NCA 1–2 minggu (simpan; VO juga menyebut), robusta ±1900 tahun pasti (sejarah).
+
+---
+
+# Batch stok 10 Des 2026 – 8 Jan 2027 (reel `edu-*` baru dan animasi `anim-*`)
+
+Ditulis oleh agen riset 3 Des 2026, satu berkas per video di `stok-des-jan/facts/`, digabung di sini apa adanya.
+
+## anim-200-gram-berapa-cangkir
+Film A24 (chalkboard). Halaman dibuka 3 Des 2026 oleh agen A4. Sama dengan FACTS_EDU `edu-rasio-kopi-air`, dibuka ulang.
+
+Sumber:
+- **SCA-pdf**: SCA "Protocols & Best Practices", hlm. 17 ("the recommended coffee-to-water ratio is 55 g/L ± 10%"), salinan PDF: https://static1.squarespace.com/static/587af1d4db29d69a1a226b95/t/60748749cf593c00972df582/1618249556105/SCA+Protocols+%26+Best+Practices.pdf
+- **NCA-po**: https://www.aboutcoffee.org/brewing/pour-over-coffee/ ("1 gram of coffee to 13-16 grams of water (1:13 to 1:16)")
+- **[brief]**: docs/00-brand-brief.md (kemasan 1 Pack = 200 gr)
+
+1. Golden Cup SCA: 55 gram kopi per liter air (± 10%). Sumber: SCA-pdf.
+2. NCA untuk pour over: 1 gram kopi untuk 13–16 gram air. Sumber: NCA-po.
+3. Asumsi film (bukan klaim sumber, ditulis di papan): secangkir = 200 ml air.
+4. Hitungan dengan SCA: 200 ml = 1/5 liter; 55 ÷ 5 = 11 gram kopi per cangkir; 200 g ÷ 11 g = 18,2 → sekitar 18 cangkir. (Hitungan sendiri dari klaim 1.)
+5. Hitungan lebih pekat, 1:15 (di dalam rentang NCA 1:13–1:16): 200 ÷ 15 = 13,3 → sekitar 13 gram per cangkir; 200 g ÷ 13,3 g = 15 cangkir. (Hitungan sendiri dari klaim 2.)
+6. Kesimpulan: 200 gram kopi ≈ 15–18 cangkir (200 ml air per cangkir). Air yang terserap ampas tidak dihitung; ini perkiraan.
+7. **[brief]** Titik Asal Kopi menjual kemasan 200 gr (1 Pack).
+
+## anim-arabika-liar-etiopia
+Film A26 (impasto). Halaman dibuka 3 Des 2026 oleh agen A5. Rute Etiopia → Yaman → Malabar sudah dibahas (`edu-varietas-typica`), jadi film ini tidak menyebut Yaman; fokusnya asal-usul spesies arabika dan kerabat liarnya di hutan.
+
+Sumber:
+- **MOAT**: Moat, Gole & Davis (2019), "Least concern to endangered: Applying climate change projections profoundly influences the extinction risk assessment for wild Arabica coffee", *Global Change Biology* 25(2):390–403, doi:10.1111/gcb.14341. https://pmc.ncbi.nlm.nih.gov/articles/PMC6900256
+- **UB**: rilis berita University at Buffalo tentang genom arabika (*Nature Genetics* 56:721–731, 2024, doi:10.1038/s41588-024-01695-w), via EurekAlert 15 Apr 2024: https://www.eurekalert.org/news-releases/1041085 ; juga ScienceDaily: https://www.sciencedaily.com/releases/2024/04/240415110542.htm
+- **WP-Coffea_canephora** (sudah dipakai FACTS_EDU `edu-arabika-vs-robusta`): Coffea canephora = robusta.
+
+1. Arabika (Coffea arabica) terbentuk lewat persilangan alami dua spesies kopi: Coffea canephora (robusta) dan Coffea eugenioides. Sumber: UB ("Arabica formed as a natural hybridization between Coffea canephora and Coffea eugenioides"); WP-Coffea_canephora (canephora = robusta).
+2. Persilangan itu diperkirakan terjadi lebih dari 600 ribu tahun lalu, di hutan Etiopia (perkiraan peneliti: 610 ribu sampai 1 juta tahun lalu). Sumber: UB ("developed more than 600,000 years ago in the forests of Ethiopia"; "anywhere from 610,000 to 1 million years ago"). Narasi memakai "diperkirakan lebih dari enam ratus ribu tahun lalu".
+3. Populasi arabika liar kini terbatas di hutan lembap Etiopia dan sebagian kecil Sudan Selatan di dekatnya. Sumber: MOAT ("wild populations of Arabica are restricted to the humid forests of Ethiopia, and a small area of neighbouring South Sudan").
+4. Populasi liar ini adalah gudang utama sumber daya genetik arabika. Sumber: MOAT ("the main storehouse of genetic resources for Arabica coffee").
+5. Arabika budidaya keragaman genetiknya rendah. Sumber: UB ("Its low genetic diversity means it could be completely decimated" oleh patogen seperti karat daun). Film hanya menyebut "keragaman genetik arabika budidaya rendah", tanpa skenario "musnah".
+6. Setelah proyeksi perubahan iklim diperhitungkan, arabika liar masuk kategori Terancam (Endangered) dalam penilaian risiko kepunahan IUCN; tanpa perubahan iklim, statusnya Least Concern. Sumber: MOAT ("wild Arabica coffee is assessed as Threatened with extinction (placed in the Endangered category)").
+7. Jumlah populasinya bisa turun 50% atau lebih menjelang 2088 (beberapa model lebih dari 80%). Sumber: MOAT ("population numbers could reduce by 50% or more (with a few models showing over 80%) by 2088").
+8. Hanya sekitar 4% hutan kopi liar yang ada berada di dalam kawasan lindung. Sumber: MOAT ("about 4% of the existing wild coffee forest area").
+
+Catatan gambar: hutan dilukis tanpa peta (tidak ada garis batas negara; DIRECTOR §13 tidak berlaku). Nama Latin hanya muncul di layar, tidak diucapkan.
+
+Tidak dipakai: Gunung Marsabit (Kenya) (menurut MOAT kemungkinan hasil introduksi), Yaman/abad 15 (rute sudah dibahas), pihak penyandang dana riset, angka umur 30 ribu tahun pemisahan liar–budidaya.
+
+## anim-asal-kata-kopi
+Film A30 (transit-map). Halaman dibuka 3 Des 2026 oleh agen A5. Etymonline (etymonline.com) menolak akses otomatis (HTTP 403 / Cloudflare), Merriam-Webster juga (403); dipakai etymologiebank.nl (kamus etimologi bahasa Belanda), World Loanword Database (Max Planck), dua esai OUPblog (Anatoly Liberman), dan Wikipedia sebagai sumber terakhir. KBBI tidak memuat etimologi, jadi tidak dikutip.
+
+Sumber:
+- **EB**: etymologiebank.nl, lema "koffie" (memuat Philippa dkk. 2003–2009, *Etymologisch Woordenboek van het Nederlands*; Van Veen & Van der Sijs 1997; Van der Sijs 1998/2001/2010). https://www.etymologiebank.nl/trefwoord/koffie
+- **WOLD**: World Loanword Database, kosakata bahasa Indonesia, "kopi". https://wold.clld.org/word/71261839378543710
+- **OUP-2011**: Anatoly Liberman, OUPblog, Nov 2011. https://blog.oup.com/2011/11/coffee/
+- **OUP-2024**: Anatoly Liberman, "Coffee all over the world", OUPblog, 21 Agustus 2024. https://blog.oup.com/2024/08/coffee-all-over-the-world/
+- **WP-Coffee**: https://en.wikipedia.org/wiki/Coffee (bagian Etymology)
+
+1. Kata "kopi" dalam bahasa Indonesia jelas kata pinjaman, dari bahasa Belanda "koffie"; situasi kontaknya: kolonisasi Belanda. Sumber: WOLD ("kopi", "clearly borrowed", sumber "koffie" (Dutch), "Dutch colonization"); EB (Van der Sijs 2010: "Indonesisch kopi" sebagai pinjaman dari bahasa Belanda).
+2. Ujung rantainya bahasa Arab "qahwa" (qahwah). Sumber: WOLD (sumber kedua: Arabic "qahwa"); WP-Coffee (Dutch koffie ← Ottoman Turkish kahve ← Arabic qahwah); OUP-2011 ("from Arabic quahwa via Turkish kahveh").
+3. Dari bahasa Arab, kata itu masuk ke bahasa Turki (Utsmani) sebagai "kahve"; jalur ke Eropa diperkirakan lewat bahasa Turki. Sumber: OUP-2011 ("The route to Europe is supposed to be from Arabic quahwa via Turkish kahveh"); WP-Coffee; EB (Van Veen dkk.: bahasa Turki meminjam dari Arab "qahwa").
+4. Di Eropa kata itu bercabang ke banyak bentuk, antara lain caffè (Italia), café (Prancis), Kaffee (Jerman), coffee (Inggris), koffie (Belanda); para ahli menyimpulkan bentuk Italia dan Inggris berakar dari "kahve" Turki. Sumber: EB (bentuk-o Belanda/Inggris vs bentuk-a "café", "Kaffee"; Van der Sijs: lewat Turki, dengan "caffè" Italia dan pelabuhan Venesia sebagai jalur penting); OUP-2024 (De Vaan: bentuk Italia, Inggris dan Hongaria "are based on Turkish kahve in one way or another"). Film tidak menyebut urutan pasti antar bahasa Eropa dan tidak memakai kata "langsung".
+5. Dalam bahasa Belanda, bentuk "koffy/coffi" tercatat sekitar 1640; bentuk paling awal "chaoua" (1596). Jalur masuknya ke Belanda tidak pasti (mungkin lewat Inggris, Turki, atau langsung dari Arab). Sumber: EB (WNT; Van Veen & Van der Sijs 1997: 1640; Philippa dkk.: "mogelijk via Engels coffee", "of rechtstreeks aan Arabisch qahwa"). Narasi: "koffie, tercatat sekitar tahun 1640".
+6. Dalam bahasa Inggris, kata "coffee" masuk tahun 1582 lewat bahasa Belanda "koffie". Sumber: WP-Coffee. Penulis Inggris awal menulisnya macam-macam (coho, cowhe, copha, dan sekali "coffee" tahun 1609). Sumber: OUP-2024. Hanya di layar/caption bila dipakai.
+7. Asal "qahwa" sendiri belum pasti; ada dugaan terkait nama Kaffa, wilayah di Etiopia. Sumber: WP-Coffee ("Some etymologists also trace the name to the Kaffa region of Ethiopia"); OUP-2011 ("a possibility of coffee being connected with the name of the kingdom of Kaffa"). Di film digambar sebagai jalur putus-putus bertanda "?", dan narasi bilang "dugaan" / "belum pasti".
+
+Catatan gambar: peta skematik (bukan peta geografis), tanpa garis batas negara; stasiun = kata, bukan negara (DIRECTOR §13 aman).
+
+Tidak dipakai: makna "anggur" (wine) dan "tidak berselera" dalam kamus Arab abad pertengahan (WP-Coffee) karena WOLD memberi makna asal lain ("hot (of water)"); kata Arab "bunn"; Venesia sebagai cerita (topik film A21).
+
+## anim-belahan-biji
+Film A15 (whiteboard). Halaman dibuka 3 Des 2026 oleh agen A3.
+
+Sumber:
+- **Eira-2006**: Eira dkk., "Coffee seed physiology", *Brazilian Journal of Plant Physiology* 18(1), 2006 (minireview, terbitan ilmiah). https://www.scielo.br/j/bjpp/a/zZgRS3Mbwg8KjW8R9bn9X3L/?lang=en
+- **NCA-what**: https://www.aboutcoffee.org/origins/what-is-coffee/ (lapisan buah; sudah di FACTS_EDU `edu-anatomi-ceri-kopi` 2)
+- **WP-Coffee_bean**: https://en.wikipedia.org/wiki/Coffee_bean (dua biji, sisi datar berhadapan; sudah di FACTS_EDU)
+- **Foods-2021**: Martuscelli dkk., "Characterization of Coffee Silver Skin as Potential Food-Safe Ingredient", *Foods* 10(6):1367 (2021). https://pmc.ncbi.nlm.nih.gov/articles/PMC8231775
+- **GCC-silver**: https://greencoffeecollective.com/pages/glossary/silverskin ; **GCC-chaff**: https://greencoffeecollective.com/pages/glossary/chaff (glosarium importir kopi hijau)
+- **Peets**: https://www.peets.com/blogs/peets/the-alphabet-of-coffee (glosarium roaster, entri "Chaff" dan "Silverskin")
+- **Baratza**: https://shell.baratza.com/en-us/blog/coffee-education/understanding-chaff-in-coffee (blog edukasi pabrik grinder)
+
+1. Biasanya satu buah kopi berisi dua biji dengan sisi datar saling berhadapan. Sumber: WP-Coffee_bean (lihat FACTS_EDU `edu-anatomi-ceri-kopi` 1).
+2. Di sisi datar biji ada alur/belahan memanjang (di dunia kopi disebut "center cut"; istilah ini tidak ditemukan tertulis di halaman yang dibuka, Eira-2006 menyebutnya "groove"). Sumber: Eira-2006 ("flat on one side, and has a groove along the flat face"... diparafrasekan dari deskripsi biji).
+3. Kulit ari (silverskin) adalah lapisan tipis yang membungkus biji, di bawah kulit tanduk (parchment). Sumber: Eira-2006 (selaput tipis hijau, sisa perisperm); Foods-2021 ("a thin layer that covers coffee seeds"); NCA-what (urutan lapisan).
+4. Pada biji hijau, kulit ari terlihat sebagai lapisan pucat di dalam belahan di sisi datar. Sumber: GCC-silver ("visible as a pale coating in the crease on the flat side of a bean").
+5. Saat disangrai, biji mengembang dan kulit ari lepas sebagai serpihan tipis yang disebut chaff. Sumber: GCC-silver ("During roasting, silverskin detaches from the bean as it expands"); GCC-chaff ("thin, papery skin that detaches from coffee beans during roasting"); Peets; Foods-2021 (kulit ari = satu-satunya produk sampingan sangrai).
+6. Sebagian kulit ari yang terselip di belahan ikut terbawa, lalu tampak sebagai serpihan terang saat biji digiling. Sumber: Peets ("except that bit caught in the crease, which appears as white specks when you grind your beans"); Baratza ("pale, lightweight flecks in your grounds").
+7. Sangrai terang menyisakan lebih banyak kulit ari daripada sangrai gelap. Sumber: Baratza ("Lighter roasts ... retain more of this delicate layer"; "Darker roasts shed more of it").
+
+Catatan kekuatan sumber: klaim 4, 6 dan 7 hanya dari sumber dagang (importir, roaster, pabrik grinder), tanpa sumber lembaga; ketiganya saling menguatkan. Tidak dipakai: "aman diminum" / "tidak mengubah rasa" (klaim kesehatan / klaim rasa dari sumber dagang). Film tidak menyebut merek mana pun.
+
+## anim-biji-kopi-adalah-benih
+Film A13 (isometric-picture-book). Halaman dibuka 3 Des 2026 oleh agen A3.
+
+Sumber:
+- **NCA-life**: https://www.aboutcoffee.org/origins/lifecycle-of-coffee/
+- **FAO-Lao2**: FAO, "Arabica coffee manual for Lao PDR", bab 2 "Nursery practices", https://www.fao.org/4/ae939e/ae939e04.htm
+- **Eira-2006**: Eira dkk., "Coffee seed physiology", *Brazilian Journal of Plant Physiology* 18(1), 2006, https://www.scielo.br/j/bjpp/a/zZgRS3Mbwg8KjW8R9bn9X3L/?lang=en
+- **WP-Coffee_bean**: https://en.wikipedia.org/wiki/Coffee_bean ("coffee beans consist mostly of endosperm", dengan sitasi)
+
+1. "Biji" kopi sebenarnya benih dari pohon kopi. Sumber: NCA-life ("Coffee "beans" are the seeds of the coffee tree"; "the seeds of coffee cherries are the same thing as coffee beans").
+2. Sebagian besar biji kopi adalah endosperma (jaringan cadangan makanan); embrionya sangat kecil, sekitar 3–4 mm. Endosperma itu jaringan hidup. Sumber: WP-Coffee_bean; Eira-2006 ("very small, about 3 to 4 mm long"; endosperm living tissue).
+3. Kopi arabika umumnya ditanam dari benih pilihan, dan yang disemai adalah biji yang masih berkulit tanduk (parchment). Sumber: FAO-Lao2 ("most commonly grown from selected seed"; "Coffee seed that is used for planting is actually parchment with the parchment hull still in place").
+4. Benih disemai di bedengan besar di persemaian yang teduh. Sumber: NCA-life ("planted in large beds in shaded nurseries").
+5. Tanda pertama berkecambah: akar muda (radikula) keluar sekitar 3–4 minggu setelah semai. Sumber: FAO-Lao2 ("three to four weeks after sowing"). Di lapangan bisa lebih lama, 50–90 hari sampai muncul (Eira-2006); film memakai "sekitar 3–4 minggu" untuk akar pertama saja.
+6. Lalu batang (hipokotil) muncul dan mengangkat benih yang masih terbungkus kulit tanduk keluar dari tanah: tahap "korek api" (matchstick). Sumber: FAO-Lao2 ("carries the seed which is still covered in its parchment, out of the ground"; "matchstick").
+7. Berikutnya dua daun pertama (kotiledon) membuka: tahap "kupu-kupu" (butterfly). Kotiledon memakai cadangan endosperma. Sumber: FAO-Lao2 ("cotyledon (butterfly) stage"); Eira-2006 (kotiledon memakai endosperma dalam 3–4 minggu).
+8. Bibit dipindah ke polybag sekitar 2–3 bulan setelah semai, tergantung suhu. Sumber: FAO-Lao2 ("about two to three months after sowing").
+9. Benih kopi cepat kehilangan daya tumbuh, dalam hitungan bulan pada suhu ruang. Sumber: FAO-Lao2 ("Seed loses viability within three months"); Eira-2006 (viabilitas turun cepat setelah 4–6 bulan pada suhu ruang). Film tidak menyebut angka bulan karena sumber berbeda.
+10. Pohon kopi butuh sekitar 3–4 tahun untuk mulai berbuah. Sumber: NCA-life. (Sudah dibahas reel `edu-dari-bunga-ke-panen`; di film ini hanya disebut sekilas di akhir.)
+
+Tidak dipakai: "biji sangrai tidak bisa tumbuh" (tidak ada halaman yang dibuka yang menyatakannya). Petani dan persemaian di layar adalah ilustrasi generik, bukan mitra kami.
+
+## anim-carbonic-maceration
+Dibuka 3 Des 2026 (WebFetch). Klaim "pertama di dunia kopi" dan "tangki dibilas CO2" hanya muncul di ringkasan pencarian, jadi tidak dipakai; gambar tidak menampilkan CO2 dipompa. Kalimat soal etanol tanpa ragi berlaku untuk anggur, bukan kopi.
+1. "Carbonic maceration" adalah istilah yang dipinjam dari pembuatan wine. Sumber: Daily Coffee News (Chris Kornman, 3 Jun 2019), https://dailycoffeenews.com/2019/06/03/a-guide-to-carbonic-maceration-and-anaerobic-fermentation-in-coffee/ ("a term lifted from the wine industry, where whole grapes are fermented without pressing the juice"); Sprudge 2015 (di bawah) ("a term typically associated with natural winemaking").
+2. Di wine: buah anggur utuh, tidak dihancurkan, difermentasi di lingkungan kaya karbon dioksida; prosesnya terjadi di dalam tiap buah yang utuh; terkenal di Beaujolais, Prancis, untuk wine merah ringan dan fruity. Sumber: https://en.wikipedia.org/wiki/Carbonic_maceration ("whole grapes are fermented in a carbon dioxide rich environment before crushing"; "The entire process takes place inside each intact berry"); Jancis Robinson dikutip Sprudge 2015 ("light-bodied, brightly coloured, fruity red wines"; "most famously ... in the Beaujolais region of France").
+3. Di kopi: ceri dibiarkan utuh, tidak dikupas, lalu dimasukkan ke tangki kedap udara dengan katup satu arah, sama seperti metode anaerob. Sumber: Daily Coffee News 2019 (idem) ("the cherry is left in tact, and not pulped prior to entering a sealed tank"; "added to an airtight tank with a one-way valve, much in the same way as in the anaerobic method").
+4. Bedanya dengan fermentasi anaerob: di carbonic maceration cerinya utuh. Sumber: Daily Coffee News 2019 (idem) ("The main thing that differentiates anaerobic coffee fermentation from carbonic maceration of coffee is that in carbonic maceration the cherry is left in tact").
+5. Karena kulit ceri utuh, fermentasinya bisa berhari-hari atau berminggu-minggu. Sumber: Daily Coffee News 2019 (idem) ("Because the skins of the cherries are left in tact, fermentation may take days or weeks").
+6. 2015: Sasa Sestic (Australia) menjuarai World Barista Championship di Seattle; di penampilannya ia menyajikan cappuccino dengan kopi 50% natural, 50% washed carbonic maceration. Sumber: Sprudge, https://sprudge.com/sasa-sestic-of-australia-wins-the-2015-world-barista-championship-75365.html ("has won the 2015 World Barista Championship in Seattle, Washington"; "a 50% natural process, 50% washed carbonic maceration cappuccino"); Daily Coffee News, https://dailycoffeenews.com/2015/04/12/australias-sasa-sestic-is-the-2015-world-barista-champion ("Australian Sasa Sestic ... has been named 2015 World Barista Champion").
+Tidak dipakai: "Sestic yang pertama memakai carbonic maceration di kopi", CO2 dipompa ke tangki, angka suhu/jam, profil rasa kopi tertentu.
+
+## anim-ceri-jadi-biji
+Film A23 (iso-infographic). Halaman dibuka 3 Des 2026 oleh agen A4. Laporan ICO (Coffee Development Report 2022-23) menyebut ±200 kg biji hijau per ton ceri, tapi PDF-nya terlalu besar untuk dibuka, jadi tidak dikutip.
+
+Sumber:
+- **PEERJ**: https://pmc.ncbi.nlm.nih.gov/articles/PMC7879952/ (Schuit, Moat, Davis dkk., "The potential for income improvement and biodiversity conservation via specialty coffee in Ethiopia", PeerJ 9:e10621, 2021; peer-reviewed)
+- **RA**: https://knowledge.rainforest-alliance.org/docs/conversion-rates-to-indicate-volumes-in-the-new-rainforest-alliance-certification-program (tabel faktor konversi)
+
+1. Ceri segar ke ceri kering (dijemur) 3:1: 3 kg ceri segar jadi 1 kg ceri kering. Sumber: PEERJ ("Standard conversion rates are: for fresh cherry to sundried cherry 3:1"). RA: ceri → ceri kering 0,33 (sama).
+2. Ceri kering ke biji hijau ("clean coffee") 2:1, setelah kulit dan kulit tanduknya dikupas di mesin. Sumber: PEERJ ("for sundried cherry to clean coffee 2:1"; "milled ... to remove the dried pulp and skin ... and the parchment"). RA: ceri kering → green coffee 0,5.
+3. Jadi 3 × 2 = sekitar 6 kg ceri segar untuk 1 kg biji hijau. Sumber: PEERJ ("it would take 6 kg of fresh cherry to produce 1 kg of clean coffee"; "usually around 6:1" di Etiopia).
+4. Lewat jalur olah basah angkanya mirip, sekitar 5,7 kg. Sumber: RA (ceri → gabah/parchment 0,22; parchment → green 0,8). 0,22 × 0,8 = 0,176; 1 ÷ 0,176 ≈ 5,7 (hitungan sendiri). Narasi memakai "sekitar lima sampai enam kilo".
+5. Untuk kopi spesial yang disortir ketat, rasionya bisa 8:1 atau lebih (sampai 11:1). Sumber: PEERJ ("All of the five cooperatives in our case study had a final (post farm gate) conversion rate of 8:1 or higher (up to 11:1)").
+6. Angkanya beda tiap kebun dan cara olah (kehilangan air, lendir, kulit tanduk, biji cacat yang disortir). Sumber: PEERJ ("weight loss (due to loss of water, removal of mucilage and parchment)" plus biji cacat yang ditolak).
+
+Tidak dipakai: susut berat saat disangrai (sudah dibahas di edu-kenapa-disangrai).
+
+## anim-coffee-cantata-bach
+Film A22 (rubber-hose). Halaman dibuka 3 Des 2026 oleh agen A4. Britannica (Coffee Cantata) menolak diakses (403).
+Musik: tidak memakai rekaman, dan tidak memakai melodi Bach (partitur belum diverifikasi, jadi melodi ditiadakan; hanya bunyi ritmis sintetis).
+
+Sumber:
+- **LOC**: https://blogs.loc.gov/nls-music-notes/2019/03/bach-and-the-coffee-cantata/ (Library of Congress, NLS Music Notes)
+- **NBS**: https://www.bachvereniging.nl/en/bwv/bwv-211/ (Netherlands Bach Society)
+- **UVM**: https://uvm.edu/~classics/faculty/bach/BWV211.html (University of Vermont, libreto + terjemahan Z. Philip Ambrose)
+- **WP-211**: https://en.wikipedia.org/wiki/Schweigt_stille,_plaudert_nicht,_BWV_211
+- **WP-CZ**: https://en.wikipedia.org/wiki/Caf%C3%A9_Zimmermann
+
+1. Kantata Kopi (*Schweigt stille, plaudert nicht*, BWV 211) karya Johann Sebastian Bach, digubah kira-kira 1732–1735 (NBS: sekitar 1734). Sumber: LOC ("Composed probably between 1732 and 1735"); WP-211; NBS ("created around 1734"). Libretonya oleh Picander, terbit 1732. Sumber: UVM (Picander, *Ernst-Schertzhaffte und Satyrische Gedichte, Teil III*, Leipzig 1732).
+2. Di Leipzig abad ke-18 kopi sedang sangat populer; ada lebih dari sepuluh kedai kopi. Sumber: LOC ("the wild popularity of coffee in 18th century Leipzig"); NBS ("In Leipzig, there were more than ten").
+3. Karya ini kantata jenaka/ringan (light-hearted, "lampoons"). Sumber: LOC; NBS.
+4. Tokohnya: sang ayah, Schlendrian (bas), dan putrinya, Lieschen/Liesgen (sopran), plus narator (tenor). Sumber: WP-211; UVM. Nama hanya ditulis di layar.
+5. Sang ayah ingin putrinya berhenti minum kopi; ia mengancam: tak boleh jalan-jalan, tak dapat gaun model baru. Sumber: UVM (no. 5: tak boleh ke pesta pernikahan, tak boleh jalan-jalan, tak dapat gaun bertulang paus); WP-211 ("threatening to take away her meals, clothes, and other pleasures"); LOC (wants her to renounce coffee).
+6. Sang putri menyanyikan aria memuji kopi: lebih nikmat dari seribu ciuman. Sumber: UVM (aria no. 4, terjemahan Ambrose: kopi lebih nikmat dari ciuman, lebih lembut dari anggur muskat; teks Jerman Picander 1732 domain publik: "lieblicher als tausend Küsse"); WP-211 ("Lieschen sings a love song to her coffee").
+7. Ia setuju berhenti asal dicarikan suami. Sumber: UVM (no. 7).
+8. Diam-diam ia memberi syarat: calon suami harus membolehkannya minum kopi (dalam akad nikah). Sumber: WP-211 ("Lieschen secretly tells potential suitors that they must let her drink her coffee"); UVM (no. 9, klausul dalam kontrak nikah: ia boleh menyeduh kopi kapan saja ia mau). Di layar: kontrak "boleh ngopi kapan saja!".
+9. Kemungkinan pertama kali dimainkan di kedai kopi Zimmermann, Leipzig, oleh Collegium Musicum yang dipimpin Bach. Sumber: WP-211 ("likely to have been first performed at the coffee house in Leipzig"); WP-CZ; NBS (kedai kopi Zimmermann tempat konser rutin; Bach memimpin Collegium musicum sejak 1729).
+
+## anim-filter-kertas-melitta
+Dibuka 3 Des 2026 (curl teks mentah). Sumber utama: kantor paten Jerman (DPMA), laporan tahunan 2023, "Melitta Bentz and the reinvention of coffee": https://galerie.dpma.de/digitaler_jahresbericht/2023/jb23_en/utility-models.html (dialihkan dari dpma.de). DPMA menyebutnya **utility model (Gebrauchsmuster)**, bukan paten; film memakai "didaftarkan", bukan "dipatenkan".
+1. Sebelumnya, kopi diseduh dengan menuang air panas ke bubuk lalu menunggu ampas mengendap, atau disaring; hasilnya jarang bersih: lubang saringan terlalu kecil dan mampet, atau terlalu besar sehingga ampas ikut ke cangkir; ampasnya meninggalkan rasa tidak enak. Sumber: DPMA ("this rarely resulted in clean coffee, as the holes in the sieve were usually either too small and blocked or too large so that most of the grounds floated back into the cup"; "the coffee grounds left an unpleasant aftertaste").
+2. Melitta Bentz, ibu rumah tangga di Dresden, Jerman, bereksperimen dengan cangkir kuningan yang dilubangi kasar sebagai saringan. Sumber: DPMA ("born ... in Dresden"; "experimented in her kitchen using a roughly perforated brass cup as a sieve").
+3. Bahan filternya: selembar kertas isap (blotting paper) dari buku tulis anaknya, dipotong seukuran dan diletakkan di cangkir. Sumber: DPMA ("which she found in her son's exercise book. She took a sheet of blotting paper, cut it to size and placed it in the cup").
+4. 20 Juni 1908: ia mengajukan utility model ke Kantor Paten Kekaisaran (Berlin): "Coffee filter with curved bottom perforated by slanting extraction holes"; tercatat 8 Juli 1908. Sumber: DPMA ("filed a utility model application with the Imperial Patent Office on 20 June 1908"; "registered on 8 July 1908 on page 1145 of the Patent Gazette of the Imperial Patent Office in Berlin").
+5. Ide sederhana ini mengubah cara orang menyeduh kopi. Sumber: DPMA ("This simple but ingenious idea revolutionised coffee preparation").
+6. 15 Des 1908 usahanya terdaftar, modal awal 72 pfennig, di satu kamar flat keluarga di Dresden; 1909 di pameran Leipzig terjual lebih dari 1.200 unit. Sumber: DPMA ("entered in the commercial register on 15 December 1908"; "starting capital of 72 pennies"; "With over 1,200 units sold"). Hanya di teks layar/caption.
+Tidak dipakai: "paten" (DPMA: utility model), "dilubangi dengan paku" (tidak ada di sumber), "filter kertas pertama di dunia", klaim tentang produk perusahaan saat ini.
+
+## anim-harga-kopi-bursa
+Film A16 (dataviz). Halaman dibuka 3 Des 2026 oleh agen A3. Film menjelaskan cara harga terbentuk; tidak ada harga terkini, tidak ada saran investasi, tidak ada harga produk kami.
+
+Sumber:
+- **ICE-KC**: https://www.ice.com/products/15/Coffee-C-Futures (spesifikasi kontrak Coffee "C", ICE Futures U.S.)
+- **ICE-RC**: https://www.ice.com/products/37089079/Robusta-Coffee-Futures (ICE Futures Europe)
+- **Mbara-2020**: G. Mbara, "Price Transmission across Commodity Markets: Physical to Futures", Working Paper 7/2020 (313), Faculty of Economic Sciences, University of Warsaw, https://www.wne.uw.edu.pl/files/2515/8526/5319/WNE_WP313.pdf (bagian 2 "Background")
+
+1. Kontrak Coffee "C" adalah patokan (benchmark) dunia untuk kopi arabika. Sumber: ICE-KC ("The Coffee C contract is the world benchmark for Arabica coffee").
+2. Kontrak ini diperdagangkan di ICE Futures U.S.; jam dagang utama New York. Harga berjangka arabika disebut "harga New York". Sumber: ICE-KC (exchange, "New York trading hours"); Mbara-2020 ("Arabica coffee futures prices in New York").
+3. Satu kontrak = 37.500 pon biji hijau. Hitungan sendiri: 37.500 × 0,4536 kg = 17.010 kg ≈ 17 ton. Sumber: ICE-KC ("Contract Size: 37,500 pounds").
+4. Harga dikutip dalam sen (dolar AS) per pon. Sumber: ICE-KC ("Cents and hundredths of a cent"); Mbara-2020 ("US cts/lb").
+5. Kontrak diselesaikan dengan pengiriman fisik biji hijau mutu bursa dari salah satu dari 20 negara asal; mutunya diuji dan dicicipi (cup test) sebelum disertifikasi. Sumber: ICE-KC ("physical delivery of exchange-grade green beans, from one of 20 countries of origin"; "testing the grade of the beans and by cup testing for flavor").
+6. Bulan kontrak: Maret, Mei, Juli, September, Desember. Sumber: ICE-KC.
+7. Harga berjangka mencerminkan perkiraan pasokan dan permintaan di masa depan untuk kopi dengan mutu rata-rata yang ditetapkan. Sumber: Mbara-2020 ("Futures prices reflect the estimated future supply and demand for a defined average quality of coffee").
+8. Robusta punya patokan sendiri: kontrak Robusta di ICE Futures Europe (London), 10 ton per kontrak, harga dalam dolar per ton. Sumber: ICE-RC ("global benchmark for the pricing of physical Robusta Coffee"; "Ten Tonnes"; "$ per metric tonne"); Mbara-2020 ("Robusta coffee futures prices in London").
+9. Harga satu jenis kopi fisik biasanya = harga bursa ± selisih (differential). Selisih itu memperhitungkan beda mutu kopi itu dengan mutu standar bursa, dan pasokannya. Contoh cara penulisannya: "New York Desember plus 5" (sen/pon). Sumber: Mbara-2020 ("Traders therefore link individual prices with the futures price by establishing a price difference, the differential"; "(i) differences between an individual coffee and the standard quality ... (ii) the supply"; "New York December plus 5").
+10. Beberapa asal kopi kena premi atau potongan tetap di kontrak C (mis. Kolombia, Kosta Rika, Kenya premi; Brasil potongan). Sumber: ICE-KC (daftar "deliverable growths"). Dipakai di layar hanya sebagai "ada premi dan potongan", tanpa nama negara.
+
+Catatan: grafik garis di film adalah ilustrasi bentuk (ditandai "ilustrasi" di layar), bukan data harga; angka "plus 5" hanya contoh format dari Mbara-2020. Indonesia tidak ada di daftar asal yang bisa diserahkan untuk kontrak C, jadi film tidak menyiratkan kopi Indonesia atau kopi kami dihargai dari kontrak C.
+
+## anim-isi-secangkir-kopi-98-persen-air
+Film A28 (dataviz). Halaman dibuka 3 Des 2026 oleh agen A5. "Sekitar 98% air" sudah dipakai sekali di `edu-kualitas-air` 1 (sumber ATK); film ini isinya baru: berapa bagian yang benar-benar "kopi" (zat terlarut), dan berapa dari bubuk yang larut.
+
+Sumber:
+- **BATALI**: Batali, Ristenpart & Guinard (2020), "Brew temperature, at fixed brew strength and extraction, has little impact on the sensory profile of drip brew coffee", *Scientific Reports* 10:16450 (UC Davis). Teks lengkap terbuka: https://pmc.ncbi.nlm.nih.gov/articles/PMC7536440/ (dibaca lewat Europe PMC: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7536440/fullTextXML)
+- **USDA**: USDA FoodData Central (SR Legacy), dibaca lewat API publik FDC. "Beverages, coffee, brewed, prepared with tap water" (FDC 171890): air 99,4 g per 100 g, https://fdc.nal.usda.gov/fdc-app.html#/food-details/171890/nutrients ; "Beverages, coffee, brewed, espresso, restaurant-prepared" (FDC 171891): air 97,8 g per 100 g, https://fdc.nal.usda.gov/fdc-app.html#/food-details/171891/nutrients
+- **ATK-98**: https://www.americastestkitchen.com/how_tos/5623-best-coffee-brewing-practices (sudah di FACTS_EDU `edu-kualitas-air` 1: secangkir kopi sekitar 98% air)
+
+1. Kopi seduh lebih dari 98% air. Sumber: BATALI ("a cup of coffee is approximately 99% water"); USDA (kopi seduh: 99,4 g air per 100 g); ATK-98 (sekitar 98%). Ketiganya ≥ 98, jadi narasi memakai "lebih dari 98 persen". Hitungan sendiri dari klaim 2: 100 − 1,35 = 98,65 dan 100 − 1,15 = 98,85, juga > 98.
+2. Patokan "ideal" pada Coffee Brewing Control Chart (Golden Cup Standard SCA): kekuatan seduhan, diukur sebagai total padatan terlarut (TDS), 1,15–1,35%. Sumber: BATALI ("The chart's central region, which spans TDS values of 1.15–1.35% and PE values of 18–22%, is denoted as 'ideal', and is identified as the Specialty Coffee Association's 'Golden Cup Standard'"). Di film: "bagian kopinya cuma sekitar 1,15–1,35%".
+3. Pada patokan yang sama, ekstraksi (persentase bubuk kopi yang larut ke seduhan, PE) 18–22%. Sumber: BATALI (idem). Sisanya tetap di bubuk (ampas): 78–82% (hitungan sendiri). Angka ini selalu disebut sebagai bagian dari *bubuk*, bukan bagian dari cangkir.
+4. Espresso lebih pekat, tapi tetap sekitar 98% air: USDA 97,8 g air per 100 g espresso. Sumber: USDA (FDC 171891). Film membulatkan ke "sekitar 98%" dan menampilkan 97,8 di layar.
+5. Profil rasa kopi terutama ditentukan oleh kekuatan (TDS) dan ekstraksi (PE). Sumber: BATALI ("ultimately the sensory profile is governed by differences in TDS and PE rather than the brew temperature"). Narasi: "bagian kecil itulah yang menentukan rasanya".
+
+Tidak dipakai: kalori/nutrisi (bukan topik, menghindari klaim kesehatan); angka TDS espresso (tidak ditemukan di sumber yang dibuka); rentang TDS Eropa/Nordik (Wikipedia tanpa sitasi); rasio 55 g/L (sudah dibahas di `edu-rasio-kopi-air`).
+
+## anim-kadar-air-biji-hijau
+Film A18 (ink-wash). Halaman dibuka 3 Des 2026 oleh agen A3.
+
+Sumber:
+- **NCA-proc**: https://www.aboutcoffee.org/beans/processes/
+- **ICO-420**: ICO Resolution 420 (2004), Coffee Quality-Improvement Programme, https://ico.org/wp-content/documents/iccres420e.pdf (PDF dibaca langsung)
+- **FAO-Lao8**: FAO, "Arabica coffee manual for Lao PDR", bab 8 "Quality and export standards", https://www.fao.org/4/ae939e/ae939e0a.htm
+- **IFT-2017**: T. McHugh, "How Coffee Is Processed", *Food Technology* (Institute of Food Technologists), 1 Sep 2017, https://www.ift.org/news-and-publications/food-technology-magazine/issues/2017/september/columns/processing-how-coffee-is-processed
+- **FAO-x6939**: FAO, dokumen pengolahan kopi, bab "5.0 Conclusions and Recommendations", https://www.fao.org/4/X6939E/X6939e05.htm
+
+1. Biji kopi (natural maupun washed) dijemur/dikeringkan sampai kadar air sekitar 11% supaya siap disimpan. Sumber: NCA-proc ("until the moisture content of the cherries drops to 11%"; "dried to approximately 11% moisture to properly prepare them for storage"); IFT-2017 (idem, 11%).
+2. Pengeringan alami bisa makan waktu beberapa minggu, tergantung cuaca. Sumber: NCA-proc ("several weeks, depending on the weather"); IFT-2017 ("up to four weeks").
+3. Saat dijemur, biji dibolak-balik sepanjang hari dan ditutup pada malam hari agar tidak basah. Sumber: IFT-2017 ("raked and turned throughout the day and covered at night").
+4. Patokan ekspor ICO (Resolusi 420, 2004, sukarela untuk negara anggota pengekspor): kadar air biji hijau tidak di bawah 8% dan tidak di atas 12,5%, diukur dengan metode ISO 6673. Sumber: ICO-420 (paragraf 2(b)); FAO-Lao8.
+5. Pengecualian batas 12,5% untuk kopi khusus yang memang tradisional berkadar air tinggi, misalnya Monsooned dari India. Sumber: ICO-420 paragraf 4. (Tidak dipakai di film.)
+6. Terlalu kering: biji jadi rapuh. Kurang kering: biji cepat rusak. Sumber: IFT-2017 ("Coffee that is overdried will be brittle, and a coffee that has not been dried enough will deteriorate").
+7. Kurang kering bisa memunculkan rasa tidak enak karena jamur atau bakteri. Sumber: FAO-x6939 ("unpleasant tastes caused by moulds or bacterial activity"). Dipakai sebagai soal mutu rasa, bukan kesehatan.
+8. Cara ukur konvensional (metode kehilangan massa): sampel dipanaskan pada 105 °C selama 16 jam, lalu ditimbang. Sumber: FAO-Lao8 (ISO/ECC, "16 ± 0.5h"; halaman itu juga sekali menulis 26 jam, jadi film tidak menyebut jam, hanya "dipanaskan lalu ditimbang"). (Tidak dipakai di narasi.)
+
+Tidak dipakai: uji gigit dan "8–10% = terlalu kering" (hanya dari ringkasan pencarian), OTA/mikotoksin (klaim kesehatan). Angka 11% (NCA) dan 8–12,5% (ICO) disebut terpisah: yang satu target jemur, yang lain batas ekspor.
+
+## anim-katup-satu-arah
+Film A25 (teardown). Halaman dibuka 3 Des 2026 oleh agen A5. Film ini tentang cara kerja katup, bukan tentang resting/degassing (sudah dibahas di `edu-resting-degassing`); CO2 hanya disebut sebagai alasan katup itu ada.
+
+Sumber:
+- **ATK**: America's Test Kitchen, "What Is the Valve on a Coffee Bag For?", https://www.americastestkitchen.com/articles/8202-coffee-bag-valve-what-is-it
+- **PAT**: paten AS US 8,434,633 B2, "One-way valve for flexible package and package including a one-way valve", https://patents.google.com/patent/US8434633B2/en
+
+1. Tombol kecil di kemasan kopi adalah katup satu arah: gas bisa keluar dari kantong, udara luar tidak bisa masuk. Sumber: ATK ("That 'button' is a one-way valve—air can flow out of the bag, but outside air can't make its way in"); PAT ("precluding the ambient atmosphere, e.g., air, from entering into the bag").
+2. Kopi sangrai terus melepas karbon dioksida (CO2) selama beberapa hari setelah disangrai; tanpa jalan keluar, kantongnya akan menggembung. Sumber: ATK ("bags would balloon up as the gas continues to release for a few days after roasting").
+3. Bagian katup (pada desain di paten ini): badan/dasar katup dengan beberapa lubang kecil, cakram tipis dari bahan lentur (septum) di atasnya, dan lubang keluar (vent). Sumber: PAT ("a hollow body or base member 22 and a flexible valve diaphragm or septum 24"; "a generally planar, disk-like member formed of a resilient, flexible material"; "a plurality of chamfered apertures 34 extend through the base wall"; "an outlet port or vent 14").
+4. Pada desain itu, ada lapisan cairan kental, misalnya minyak silikon, di antara cakram dan dudukannya. Sumber: PAT ("a viscous fluid, e.g., silicone oil 40"). Narasi menyebut "pada salah satu desain", karena tidak semua katup memakai minyak (paten lain membahas katup tanpa minyak).
+5. Cara terbuka: saat tekanan di dalam kantong mencapai tekanan kerja katup, tepi cakram melentur naik dari dudukannya dan memutus daya rekat minyak silikon, sehingga gas keluar. Sumber: PAT (tepi septum "flexes upward off the valve seat breaking the adhesive effect of the interposed silicone oil 40").
+6. Tekanan kerjanya kecil (contoh target di paten: 0,05 psi). Sumber: PAT ("the operating pressure of the valve, e.g., Target 0.05 psi"). Angkanya tidak disebut di film; film hanya bilang "sedikit lebih tinggi".
+7. Cara menutup: setelah tekanan turun, cakram kembali datar dan menempel lagi pada dudukannya. Sumber: PAT ("the septum assumes its unflexed, flat configuration in engagement with the valve seat").
+8. Katup menjaga oksigen luar supaya tidak masuk, asalkan kantong ditutup lagi setelah dipakai. Sumber: ATK ("the one-way valve will keep the outside oxygen from creeping in").
+
+Tidak dipakai:
+- Penemu/tahun penemuan katup (nama perusahaan dan tahun 1960/1960-an hanya ada di halaman dagang yang tidak dibuka; juga nama merek).
+- "CO2 lebih berat dari udara sehingga mendorong oksigen keluar" (kutipan narasumber ATK, fisikanya diragukan).
+- Angka 0,05 psi di layar atau narasi.
+- Klaim bahwa kemasan Titik Asal Kopi memakai katup (tidak ada di brief). Kantong di film adalah model ilustrasi generik tanpa merek.
+
+## anim-kedai-kopi-pertama
+Dibuka 3 Des 2026. Britannica (britannica.com) menolak akses otomatis (HTTP 403), jadi dipakai Wikipedia (dengan sumber primernya) + NCA. Klaimnya "kedai kopi pertama **di Istanbul**", bukan pertama di dunia (Mekah/Kairo/Damaskus sudah lebih dulu).
+1. Menurut sejarawan Ottoman İbrahim Peçevi, sekitar tahun 962 H (≈ 1555 M; Wikipedia "History of coffee" menulis 1554) dua orang, Hakam dari Aleppo dan Shams dari Damaskus, datang ke Istanbul (Konstantinopel) dan masing-masing membuka toko besar di distrik Tahtakale lalu mulai menjual kopi; sebelumnya di Istanbul belum ada kopi maupun kedai kopi. Sumber: https://en.wikipedia.org/wiki/Coffeehouse (kutipan Peçevi via Bernard Lewis, "Istanbul and the Civilization of the Ottoman Empire": "Until the year 962 [1555] ... About that year, a fellow called Hakam from Aleppo and a wag called Shams from Damascus came to the city; they each opened a large shop in the district called Tahtakale, and began to purvey coffee"); https://en.wikipedia.org/wiki/History_of_coffee ("coffee reached Istanbul in 1554 ... opened the first coffeehouse in the Tahtakale district"). Film memakai "sekitar 1555".
+2. Kedai kopi sudah lebih dulu ada di Mekah (dilarang di sana antara 1512 dan 1524). Sumber: https://en.wikipedia.org/wiki/Coffeehouse. (Hanya konteks; tidak disebut di narasi.)
+3. Di kedai kopi orang minum kopi, mengobrol, bermain catur dan backgammon, mendengarkan cerita dan musik, serta membicarakan berita dan politik. Sumber: https://en.wikipedia.org/wiki/Coffeehouse (mengutip Britannica "Coffee"); UNESCO, "Turkish coffee culture and tradition": https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645 ("coffee-houses where people meet to converse, share news and read books").
+4. Kedai kopi (qahveh khaneh) di kawasan itu dijuluki "Schools of the Wise" (sekolah orang bijak). Sumber: NCA, https://www.aboutcoffee.org/origins/history-of-coffee/ ; Wikipedia Coffeehouse ("schools of wisdom").
+5. Pada abad ke-17 kopi sampai di Eropa, dan kedai kopi cepat bermunculan di kota-kota besar Inggris, Austria, Prancis, Jerman dan Belanda. Sumber: NCA (idem) ("By the 17th century, coffee had made its way to Europe"; "European coffee houses rapidly sprang up in the major cities of England, Austria, France, Germany, and Holland").
+Tidak dipakai: cara seduh kopi Turki (topik reel F22), asal kata kopi (topik A30).
+
+## anim-kenapa-kopi-pahit
+Film A27 (sketchnote). Halaman dibuka 3 Des 2026 oleh agen A5. Film ini tentang kimia rasa pahit (senyawa apa, terbentuk kapan), bukan tentang efek pada tubuh: tidak ada klaim kesehatan. Level sangrai sudah dibahas (`edu-level-sangrai`); di sini sangrai hanya disebut sebagai tempat senyawa pahit terbentuk.
+
+Sumber:
+- **ACS-2007**: rilis berita American Chemical Society, 21 Agustus 2007, riset Thomas Hofmann (Technical University of Munich) yang dipresentasikan di pertemuan nasional ACS ke-234. https://www.eurekalert.org/news-releases/877914 ; versi ScienceDaily: https://sciencedaily.com/releases/2007/08/070821143629.htm
+- **JAFC-2007**: Frank, Blumberg, Kunert, Zehentbauer & Hofmann (2007), "Structure determination and sensory analysis of bitter-tasting 4-vinylcatechol oligomers and their identification in roasted coffee by means of LC-MS/MS", *J. Agric. Food Chem.* 55(5):1945–54, doi:10.1021/jf0632280 (abstrak PubMed PMID 17269788: https://pubmed.ncbi.nlm.nih.gov/17269788/)
+- **JAFC-2008**: Frank, Blumberg, Krümpel & Hofmann (2008), "Structure determination of 3-O-caffeoyl-epi-gamma-quinide, an orphan bitter lactone in roasted coffee", *J. Agric. Food Chem.* 56(20):9581–5 (PMID 18817412: https://pubmed.ncbi.nlm.nih.gov/18817412/)
+
+1. Banyak orang mengira kafein penyebab utama pahitnya kopi, padahal bukan. Sumber: ACS-2007 (Hofmann: "Everybody thinks that caffeine is the main bitter compound in coffee, but that's definitely not the case").
+2. Menurut perkiraan Hofmann, kafein hanya menyumbang sekitar 15% rasa pahit yang dirasakan. Sumber: ACS-2007 ("Only 15 percent of java's perceived bitterness is due to caffeine, he estimates"). Karena ini perkiraan satu peneliti, narasi menyebut "menurut perkiraan seorang peneliti".
+3. Kopi berkafein dan kopi decaf rasa pahitnya mirip. Sumber: ACS-2007 ("caffeinated and decaffeinated coffee both have similar bitterness qualities").
+4. Penentu utama rasa pahit adalah penyangraian; senyawa pahitnya terbentuk saat sangrai dan tidak ada di biji hijau (mentah). Sumber: ACS-2007 ("Roasting is the key factor driving bitter taste in coffee beans"; "The compounds are not present in green (raw) beans").
+5. Dua kelompok senyawa utama: lakton asam klorogenat (chlorogenic acid lactones) dan fenilindana (phenylindanes). Keduanya berasal dari asam klorogenat, yang sendiri tidak pahit. Sumber: ACS-2007 ("two main classes of compounds: chlorogenic acid lactones and phenylindanes"; "derived from chlorogenic acid, which is not itself bitter").
+6. Lakton asam klorogenat adalah sumber pahit utama pada sangrai terang sampai medium. Sumber: ACS-2007 ("the dominant source of bitterness in light to medium roast brews"). Ada sekitar sepuluh senyawa lakton (rilis ACS); JAFC-2008 mendaftar beberapa lakton pahit ini (mis. 3-O-caffeoyl-γ-quinide).
+7. Fenilindana terbentuk saat lakton terurai pada sangrai yang lebih lama; kadarnya lebih tinggi di sangrai gelap, termasuk espresso; pahitnya lebih tajam dan lebih lama tertinggal. Sumber: ACS-2007 ("found at higher levels in dark roasted coffee, including espresso"; breakdown products of the lactones; "harsher", "longer-lasting").
+8. Fenilindana pahit terbentuk dari asam kafeat yang dilepas saat sangrai (lewat 4-vinilkatekol). Sumber: JAFC-2007 ("generated by oligomerization of 4-vinylcatechol released from caffeic acid moieties upon roasting"). Hanya latar; di layar cukup "asam klorogenat → lakton → fenilindana".
+9. Peneliti lain sudah menemukan sekitar 25–30 senyawa yang mungkin ikut menyumbang rasa pahit. Sumber: ACS-2007 (parafrase rilis: "25 to 30 compounds"). Hanya di caption posting jika perlu.
+
+Tidak dipakai: kata "antioksidan" dari rilis ACS (bisa terbaca sebagai klaim kesehatan); klaim kopi instan lebih tidak pahit (membandingkan jenis produk); nama penyandang dana riset.
+
+## anim-kopi-di-luar-angkasa
+Film A29 (midcentury-toon). Halaman dibuka 3 Des 2026 oleh agen A5. Film menyebut nama mesin (ISSpresso) dan badan antariksa (NASA, ESA, ASI) saja: tanpa nama perusahaan pembuat, tanpa merek kapsul, tanpa logo badan antariksa, tanpa wajah astronaut (sosok kartun generik tanpa wajah).
+
+Sumber:
+- **NASA**: "Sixth SpaceX Delivery of Station Research With a Side of Caffeine", NASA, 17 Apr 2015. https://www.nasa.gov/image-article/sixth-spacex-delivery-of-station-research-with-side-of-caffeine/
+- **ESA**: "Second Dragon, fruit flies and fresh coffee for Samantha", ESA, 22 Apr 2015. https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Futura/Second_Dragon_fruit_flies_and_fresh_coffee_for_Samantha
+- **ASI**: halaman eksperimen ISSpresso, Agenzia Spaziale Italiana. https://www.asi.it/en/?p=17051
+- **SPACE**: "To Boldly Brew: Astronaut Uses ISSpresso to Make 1st Cup of Coffee in Space", Space.com, 4 Mei 2015. https://www.space.com/29301-astronaut-boldly-brews-space-coffee.html
+- **WP-ISSpresso**: https://en.wikipedia.org/wiki/ISSpresso (sumber terakhir, hanya untuk klaim 3 dan 6)
+
+1. ISSpresso adalah mesin espresso untuk Stasiun Luar Angkasa Internasional (ISS); kru bisa membuat kopi, teh, kaldu, atau minuman panas lain. Sumber: NASA ("an espresso maker aboard the space station that crew members can use to make tea, coffee, broth or other hot beverages"); ASI ("ISSpresso is an espresso maker for the International Space Station").
+2. Mesin ini diluncurkan ke ISS pada 14 April 2015 (dengan kapsul kargo Dragon). Sumber: ASI (launch date "14/04/2015"); ESA ("A special item on this week's Dragon is the 'ISSpresso' machine"). Film hanya menyebut "April 2015" / "tahun 2015" dan tidak menyebut nama perusahaan roket.
+3. ISSpresso adalah mesin kopi espresso pertama yang dirancang untuk dipakai di luar angkasa; sebelumnya, di luar angkasa hanya ada kopi larut (instan). Sumber: SPACE ("the first such device designed for use in microgravity"); WP-ISSpresso ("Prior to this experiment, only soluble coffee was available in space").
+4. Air bersuhu ruang dipanaskan dan diberi tekanan untuk menyeduh espresso. Sumber: ASI ("Water at room temperature is heated and pressurized to brew espresso").
+5. Ukurannya tidak jauh lebih besar dari mesin espresso biasa di bumi. Sumber: ASI ("not much larger than a typical espresso machine that would be found on the ground").
+6. Kopinya ditampung di kantong minum (drink pouch), bukan cangkir terbuka. Sumber: WP-ISSpresso ("The resulting mixture is collected in a drink pouch").
+7. Pada 3 Mei 2015, astronaut Italia Samantha Cristoforetti (astronaut ESA, misi Futura) menyeruput espresso segar pertama di luar angkasa. Sumber: SPACE ("on Sunday (May 3)"; "Italian astronaut Samantha Cristoforetti"); ESA (artikel misi Futura, "the Italian astronaut and her five crewmates"). Nama tidak diucapkan dan tidak ditampilkan (label layar: "astronaut ESA · asal Italia"); sosoknya digambar generik tanpa wajah.
+8. Ia minum dari cangkir khusus cetak 3D dari studi Capillary Beverage, yang memanfaatkan tegangan permukaan untuk mengendalikan minuman di dalam cangkir. Sumber: NASA ("These specially designed containers use fluid properties such as surface tension to control the beverage in the cup"); SPACE ("The plastic, 3D printed cups, which are part of a separate-but-related capillary beverage study"; "Fresh espresso in the new Zero-G cup!").
+9. Mesin ini ditujukan untuk menambah pilihan minuman bagi kru yang berbulan-bulan di orbit. Sumber: ASI ("improving food options and variety for orbiting crew members"); ESA ("Spending months on the Station cut off from the world can be difficult, but a fresh cup of coffee can work wonders").
+
+Tidak dipakai: nama perusahaan pembuat mesin dan merek kapsul (bukan endorsement), seragam Star Trek, angka 400 bar (rating pipa, hanya Wikipedia), tanggal akhir misi 2017 (hanya Wikipedia), ukuran sajian 30/60/120 ml (hanya Wikipedia).
+
+## anim-kopi-infused
+Dibuka 3 Des 2026 (WebFetch). Istilah "infused", "co-fermented", "flavoured" dipakai bergantian dan belum punya pedoman baku; film tidak membuat definisi sendiri. Aturan kompetisi tidak dipakai (laporan berbeda dan buku aturannya tidak dibuka). Produk infused milik Titik Asal Kopi tidak ada di brief/products.ts, jadi tidak disebut.
+1. Kopi "infused"/co-fermented: saat ceri atau daging buah kopi difermentasi, produsen menambahkan bahan lain seperti buah, hop, atau rempah; yang paling sering buah. Sumber: Royal Coffee (Chris Kornman, 23 Okt 2025, terbit pertama di Roast Magazine), https://royalcoffee.com/co-fermented-coffee-processing-trends-and-controversy/ ("co-fermenting—or infusing—coffee pulp or whole coffee fruit with extra ingredients"; "The most common non-microbial substrate additive is fruit"); Sprudge, https://sprudge.com/the-truth-about-fruit-infused-coffee-209246.html ("fermentation with whole fruit or spices"; "fruit maceration—which use cut fruit during the fermentation process").
+2. Bahannya masuk saat fermentasi, sebelum dijemur/dikeringkan dan disangrai. Sumber: Royal Coffee (idem) ("Co-fermentation alters flavor naturally during fermentation"; bahan ditambahkan sebelum pengeringan dan sangrai).
+3. Hasilnya bisa sangat mengingatkan pada bahan yang ditambahkan (aromanya terbawa). Sumber: Sprudge (idem) ("can result in a product that is strongly reminiscent of the added aromatic agent").
+4. Nama lainnya co-fermented; istilahnya dipakai bergantian dan pedomannya belum ada. Sumber: Royal Coffee (idem) (memakai "co-fermenting—or infusing" sebagai padanan; "Suffice it to say that guidance is lacking"); Sprudge (idem) ("There are no guidelines, even among Q graders, for what a good processed fermentation tastes like").
+5. Kopi ini kontroversial: ada yang menolak, ada yang membela. Sumber: Sprudge (idem) ("it's also what makes it controversial"; "with both haters and advocates on either side").
+6. Praktik terbaiknya: proses dan bahan tambahan diungkapkan dengan jelas, supaya konsumen paham cara kopinya diproses. Sumber: Royal Coffee (idem) (best practice: disclose "the process and additives clearly"); Sprudge (idem) (Sasa Sestic: "for the end consumer to understand how the coffee was processed").
+Tidak dipakai: aturan World Barista Championship, minyak atsiri/perisa buatan (hanya "bahan lain"), klaim rasa produk tertentu, klaim kesehatan.
+
+## anim-kopi-instan-sejarah
+Dibuka 3 Des 2026 (WebFetch / teks mentah). Siapa "penemu" kopi instan diperdebatkan: film menyebut **beberapa nama** dan memakai kata kerja masing-masing sumber (mematenkan, menyajikan, memproduksi massal), bukan "yang pertama".
+1. Penemu kopi instan tidak satu nama: sumber berbeda memberi kredit ke orang berbeda (Strang, Kato, juga Alphonse Allais). Sumber: https://en.wikipedia.org/wiki/Instant_coffee ("had previously been attributed to Satori Kato"; "Some modern sources have credited ... Alphonse Allais"); https://www.heritage.org.nz/list-details/2511/David-Strang-Limited-Building-Former ("may have developed the world's first instant coffee").
+2. 1890: David Strang dari Invercargill, Selandia Baru, mematenkan "Strang's Patent Soluble Dry Coffee-powder", bubuk kopi larut yang bisa langsung dibuat dengan air mendidih. Sumber: Heritage New Zealand (idem) ("On 28 January 1890, Strang patented 'Strang's Patent Soluble Dry Coffee-powder' which could be made instantly with boiling water"; "seems to have been the first commercially available instant coffee in the world"). Wikipedia: diajukan 28 Jan 1889, paten 1890.
+3. 1901: Satori Kato, ahli kimia Jepang yang bekerja di Chicago, membuat bubuk kopi larut; Kato Coffee Co. menyajikan sampelnya di Pan-American Exposition, Buffalo, AS; paten 1903. Sumber: https://www.npr.org/sections/thesalt/2017/04/06/522071853/in-wwi-trenches-instant-coffee-gave-troops-a-much-needed-boost ("In 1901, a Japanese chemist working in Chicago named Satori Kato developed a successful way to make a soluble coffee powder"; "served hot samples ... giving the brew its public debut. Two years later ... received a patent").
+4. Sejak 1910: George Washington (penemu Anglo-Belgia di Amerika, bukan presiden AS) yang pertama berhasil memproduksi kopi instan secara massal, di Brooklyn. Sumber: NPR (idem) ("an Anglo-Belgian inventor named George Washington, who first successfully mass-produced instant coffee"; "Established in 1910 ... with production facilities in Brooklyn"). "Bukan sang presiden": NPR menyebut "presidential namesake".
+5. Di Perang Dunia I, kopi instan dibagikan ke tentara AS; mereka menyebutnya "a cup of George" (secangkir George). Sumber: NPR (idem) ("called it 'a cup of George,' after the company's founder"); https://www.aboutcoffee.org/brewing/instant-coffee/ ("distributed to U.S. military troops as part of their rations during World War I").
+6. Cara membuat: kopi asli disangrai dan diseduh jauh lebih pekat (konsentrat), lalu dikeringkan: dibekukan pada −40 °C (freeze dried, jadi butiran) atau disemprotkan ke udara sangat panas (spray dried, jadi bubuk). Sumber: NCA, https://www.aboutcoffee.org/brewing/instant-coffee/ ("brewed, much stronger (more concentrated)"; "freezing it at -40° C (freeze dried) to form granules"; "spraying it into very hot air (spray dried), which results in a coffee powder").
+Tidak dipakai: nama merek perusahaan (produk 1910, merek 1938, merek freeze-dried 1963), klaim "mudah dicerna" dari iklan lama, efek kafein/energi, jumlah pon pembelian militer.
+
+## anim-kopi-masuk-eropa
+Film A21 (ukiyoe). Halaman dibuka 3 Des 2026 oleh agen A4.
+
+Sumber:
+- **NCA-hist**: https://www.aboutcoffee.org/origins/history-of-coffee/ (National Coffee Association)
+- **EBSCO**: https://www.ebsco.com/research-starters/history/17th-century-coffee-culture (EBSCO Research Starters)
+- **ASU**: https://asu.edu/lib/speccoll/patten/html/4.html (Arizona State University Library, Special Collections)
+- **HARV**: https://archive.blogs.harvard.edu/preserving/2013/07/12/egyptian-flora-and-fauna/ (Harvard Library, "The Shelf")
+- **WP-HC**: https://en.wikipedia.org/wiki/History_of_coffee
+
+1. Kopi pertama masuk Eropa lewat Venesia, sekitar tahun 1615. Sumber: EBSCO ("first appeared in Europe by way of Venice around 1615"); NCA-hist ("When coffee came to Venice in 1615").
+2. Venesia ramai berdagang dengan Mesir, Afrika Utara dan wilayah Timur. Sumber: WP-HC ("The vibrant trade between the Republic of Venice and the people of North Africa, Egypt, and the East").
+3. Dokter dan ahli botani Venesia, Prospero Alpini, ikut konsul Venesia ke Mesir (1580–1582). Sumber: ASU ("he was asked to accompany the Venetian consul, Giorgio Emo, to Egypt"); HARV ("spent three years in Egypt from 1580-1582").
+4. Bukunya *De plantis Aegypti* terbit di Venesia tahun 1592; ia termasuk penulis Eropa pertama yang menyebut sekaligus menggambar tanaman kopi. Sumber: ASU ("Venetiis ... 1592"; "the first European writer not only to mention but also to illustrate the coffee bush"); HARV (pengamatannya, termasuk tanaman kopi, termasuk yang pertama terbit di Eropa). Narasi memakai "termasuk yang pertama".
+5. Pedagang Venesia menjual kopi ke kalangan kaya, dengan harga sangat mahal. Sumber: WP-HC ("Venetian merchants introduced it to the wealthy in Venice, at very high prices", bersitasi).
+6. Tahun 1763, Venesia sendiri sudah punya lebih dari 200 kedai kopi. Sumber: WP-HC ("By the year 1763 Venice alone had more than 200 coffee shops", bersitasi ke Orey 2012). Hanya Wikipedia (sumber terakhir). Narasi menyebut angka 1763 sebagai "abad ke-18" (1763 ada di abad ke-18) dan "lebih dari 200 kedai kopi", sesuai sumbernya.
+
+Tidak dipakai:
+- Tahun kedai kopi pertama di Venesia: sumber berbeda (1645, 1683/1685; EBSCO menyebut ketiganya).
+- Kisah Paus Klemens VIII "membaptis" kopi: NCA-hist mengaitkannya dengan 1615, padahal Klemens VIII wafat 1605. Kronologinya tidak cocok, jadi dibuang.
+- Istanbul, "penny university" dan menyebarnya kedai kopi ke kota-kota Eropa (topik film A4 dan A5).
+
+## anim-legenda-kaldi
+Dibuka 3 Des 2026 (WebFetch / teks mentah Wikipedia). Film menceritakan Kaldi sebagai **legenda** ("konon", "menurut legenda"); efek "terjaga" hanya bagian dari cerita, bukan klaim tentang kopi.
+1. Menurut legenda, penggembala kambing bernama Kaldi di Etiopia (dataran tinggi Etiopia, hutan kopi kuno) menemukan biji kopi setelah kambingnya memakan buah (ceri) dari sebuah pohon. Sumber: NCA, https://www.aboutcoffee.org/origins/history-of-coffee/ ("According to legend, a goat herder named Kaldi ..."; "after his goats ate the cherries of a particular tree in the ancient coffee forests of the Ethiopian plateau").
+2. Menurut legenda, kambing-kambing itu jadi penuh energi sampai tak mau tidur malam. Sumber: NCA (idem) ("so full of energy that they didn't want to sleep at night").
+3. Menurut legenda, Kaldi melapor ke kepala biara setempat; sang kepala biara membuat minuman dari buah itu dan tetap terjaga selama doa malam. Sumber: NCA (idem) ("reported his findings to the abbot of the local monastery"; "struggled to stay awake during the long hours of evening prayer"; "made a drink with the cherries and found that it kept him alert").
+4. Kisah ini baru tercatat pada 1671 (Antoine Faustus Nairon, risalah berbahasa Latin, Roma), jadi kemungkinan besar apokrif. Sumber: https://en.wikipedia.org/wiki/History_of_coffee ("This legend does not appear before 1671"; sitasi Nairon 1671); https://en.wikipedia.org/wiki/Kaldi (pertama diceritakan Nairon 1671; risalah: https://archive.org/details/bub_gb_XqtX_0BdDbwC).
+5. Di catatan tertua penggembalanya tidak bernama; nama Kaldi muncul jauh belakangan (abad ke-20, dipopulerkan W. H. Ukers 1922). Sumber: https://en.wikipedia.org/wiki/History_of_coffee ("The herder is unnamed in the earliest account and the name Kaldi appears to be a later invention in the twentieth century"); https://en.wikipedia.org/wiki/Kaldi.
+Tidak dipakai: tahun legenda (abad ke-9 / ±850) karena hanya bagian dari legenda; tidak ada klaim kesehatan atau efek kafein.
+
+## anim-lloyds-dari-kedai-kopi
+Dibuka 3 Des 2026, terutama dari halaman sejarah Lloyd's sendiri. Lloyd's disebut "pasar asuransi", bukan bank/perusahaan biasa; tahun 1688 = **pertama kali tercatat**, bukan tahun berdiri. Tidak ada logo/lambang Lloyd's di gambar.
+1. Lloyd's of London, pasar asuransi global, berawal di kedai kopi Edward Lloyd. Sumber: NCA, https://www.aboutcoffee.org/origins/history-of-coffee/ ("Lloyd's of London, the global insurance marketplace, began at the Edward Lloyd's Coffee House"); Lloyd's, https://www.lloyds.com/about-lloyds/history ("in a coffee shop by the Thames in the 1680's").
+2. 1688: kedai kopi Edward Lloyd di Tower Street disebut untuk pertama kali di London Gazette. Sumber: Lloyd's, https://www.lloyds.com/about-lloyds/history/coffee-and-commerce ("Edward Lloyd's Coffee House in Tower Street was referred to for the first time in the London Gazette").
+3. Kedai ini populer di kalangan pemilik kapal dan kapten yang pulang dari pelayaran. Sumber: Lloyd's coffee-and-commerce ("popular with ship owners and captains returning from overseas voyages").
+4. Lloyd's menyewakan "boxes" (meja) tempat para pengusaha menjual asuransi kepada pemilik kapal untuk kemungkinan kapalnya tidak kembali. Sumber: Lloyd's coffee-and-commerce ("began renting out 'boxes' (tables) where entrepreneurial businessmen took the opportunity to sell insurance to ship owners in the event their ship did not return").
+5. 1691: pindah ke 16 Lombard Street. Sumber: Lloyd's coffee-and-commerce. (Cadangan.)
+6. Kedai ini menerbitkan kabar pelayaran harian (keberangkatan dan kedatangan kapal); edisi resmi pertama "Lloyd's List" terbit 1734. Sumber: Lloyd's coffee-and-commerce ("Lloyd's Coffee House published daily shipping news, informing people about departures and arrivals"; "The first official edition of the 'Lloyd's List' was first published by Thomas Jemson in 1734"). Wikipedia menyebut daftar pergerakan kapal satu halaman sudah ada sejak 1692: https://en.wikipedia.org/wiki/English_coffeehouses_in_the_17th_and_18th_centuries ; film tidak menyebut tahun untuk kabar kapal.
+7. 1774: para "Subscribers to Lloyd's" menempati tempat baru di Royal Exchange, Cornhill. Sumber: Lloyd's coffee-and-commerce ("the 'Subscribers to Lloyd's' occupied new premises at the Royal Exchange in Cornhill").
+Tidak dipakai: Pasqua Rosée/1652 (topik film A5), bursa saham (Jonathan's).
+
+## anim-maragogype
+Film A14 (paper-popup). Halaman dibuka 3 Des 2026 oleh agen A3.
+
+Sumber:
+- **WCR-mar**: https://varieties.worldcoffeeresearch.org/varieties/maragogipe (World Coffee Research, katalog varietas arabika)
+- **WCR-pac**: https://varieties.worldcoffeeresearch.org/varieties/pacamara
+- **WP-Maragogipe**: https://en.wikipedia.org/wiki/Maragogipe (kota) dan https://en.wikipedia.org/wiki/Maragogipe_Coffee
+
+Ejaan: WCR menulis "Maragogipe"; "Maragogype" ejaan lain yang umum. Narasi memakai "Maragogipe" (lebih mudah dibaca TTS); judul film menulis keduanya.
+
+1. Maragogipe adalah mutasi alami dari Typica, ditemukan dekat kota Maragogipe, Brasil, tahun 1870. Sumber: WCR-mar ("A natural mutation of Typica, discovered near the Brazilian city of Maragogipe in 1870").
+2. Kota Maragogipe ada di negara bagian Bahia, Brasil. Sumber: WP-Maragogipe ("a municipality in the state of Bahia"); WP-Maragogipe_Coffee (penemuan di Maragogipe, Bahia, mengutip WCR).
+3. Mutasinya disebabkan satu gen dominan. Sumber: WCR-mar ("due to a single dominant gene").
+4. Ukuran biji: sangat besar ("Very Large"; "Maragogipe beans are especially large"). Sumber: WCR-mar.
+5. Tanamannya tinggi, daun besar, ruas (internode) panjang. Sumber: WCR-mar (stature "Tall"; "large leaves and large internodes").
+6. Hasil panen sangat rendah. Sumber: WCR-mar ("Very low yielding"; yield potential "Low").
+7. Sangat rentan karat daun. Sumber: WCR-mar ("highly susceptible to rust").
+8. Mutu seduhan baik sampai sangat baik (di Amerika Tengah). Sumber: WCR-mar ("Good to very good cup quality in Central America").
+9. Maragogipe salah satu induk Pacamara (Pacas × Maragogipe), hasil seleksi Institut Riset Kopi El Salvador (ISIC); biji Pacamara juga sangat besar. Sumber: WCR-pac ("Pacas x Maragogipe"; "Salvadoran Institute of Coffee Research (ISIC)"; bean size "Very Large").
+
+Tidak dipakai: julukan "elephant bean" (kalimat Wikipedia tanpa sitasi). Ukuran biji di layar adalah ilustrasi perbandingan (besar vs biasa), bukan ukuran milimeter. Film tidak menyebut produk kami berisi Maragogipe.
+
+## anim-max-havelaar
+Film A20 (vintage-collage). Halaman dibuka 3 Des 2026 oleh agen A4. Britannica menolak diakses (403).
+Nada: sastra dan sejarah kolonial, hormat; tanpa adegan kekerasan, tanpa potret wajah penulis.
+
+Sumber:
+- **CANON-MH**: https://www.canonvannederland.nl/en/maxhavelaar
+- **RIJKS**: https://www.rijksmuseum.nl/en/collection/node/Eduard-Douwes-Dekker-Multatuli--62668c70b5934d8ab7903c363ea86ee2
+- **WP-MH**: https://en.wikipedia.org/wiki/Max_Havelaar
+- **WP-MU**: https://en.wikipedia.org/wiki/Multatuli
+
+1. Novel *Max Havelaar* terbit tahun 1860. Sumber: CANON-MH ("is published in 1860"); RIJKS ("In 1860, Eduard Douwes Dekker (1820-1887) released his novel Max Havelaar").
+2. Judul lengkapnya *Max Havelaar, of de koffi-veilingen der Nederlandsche Handel-Maatschappij*: "lelang kopi Perusahaan Dagang Belanda". Sumber: WP-MH (judul Belanda dan Inggris); RIJKS. Catatan: judulnya menyebut lelang kopi; film tidak mengklaim seluruh isi novel tentang lelang.
+3. Penulisnya Eduard Douwes Dekker (1820–1887), dengan nama pena Multatuli. Sumber: RIJKS; WP-MU.
+4. Multatuli dari bahasa Latin, artinya "aku sudah banyak menderita". Sumber: CANON-MH (teks Belanda: "Dat is Latijn en het betekent: ik heb veel geleden"); WP-MU ("multa tuli, meaning 'I have suffered much'").
+5. Ia pernah menjadi pejabat kolonial (asisten residen) di Lebak, Banten. Sumber: WP-MU ("appointed Assistant Resident of Lebak"); CANON-MH (pejabat pemerintah di Hindia Belanda). Tahunnya tidak disebut (WP-MU menulis 1857, sumber lain 1856).
+6. Novel ini menggugat penyalahgunaan kekuasaan kolonial di Hindia Belanda, atas rakyat Jawa. Sumber: CANON-MH ("fierce condemnation of the abuses under colonial rule in the Dutch East Indies"; kisah Saijah dan Adinda sebagai serangan terhadap "the exploitation and cruelties suffered by the population of Java"); RIJKS ("combats the malpractices and abuses of power"). Narasi memakai "atas rakyat Jawa": pada take pertama TTS mengucapkan "Hindia" sehingga terdengar "India" (Whisper small dan medium).
+7. Di dalamnya ada kisah Saijah dan Adinda. Sumber: CANON-MH ("the famous tale of Saïdjah and Adinda"). Hanya nama, ditampilkan sebagai label; tanpa adegan.
+8. Novel ini dibaca di seluruh Eropa dan menginspirasi banyak pejuang dekolonisasi. Sumber: RIJKS ("read throughout Europe, and it was an inspiration to many people fighting for decolonisation").
+9. Pramoedya Ananta Toer menyebutnya "buku yang membunuh kolonialisme". Sumber: WP-MH ("the book that killed colonialism"). Disampaikan sebagai kutipan.
+10. Museum Multatuli dibuka di Rangkasbitung, Lebak, 11 Februari 2018. Sumber: WP-MU. (Hanya di caption.)
+
+## anim-penny-university
+Dibuka 3 Des 2026. Britannica menolak akses otomatis (HTTP 403); dipakai NCA, Wikipedia (dengan sumber bukunya) dan The Public Domain Review. Tidak ada klaim "semua orang setara" (sejarawan berbeda pendapat soal perempuan sebagai tamu, dan "aturan" 1674 itu satire), tidak ada konversi harga penny.
+1. Di kedai kopi Inggris abad ke-17–18, satu penny membeli tiket masuk dan secangkir kopi. Sumber: https://en.wikipedia.org/wiki/English_coffeehouses_in_the_17th_and_18th_centuries ("A penny bought admission and a cup of coffee"); NCA, https://www.aboutcoffee.org/origins/history-of-coffee/ (penny universities: "you could purchase both a cup of coffee and stimulating conversation" for a penny).
+2. Kedai kopi itu dijuluki "penny universities". Sumber: NCA (idem) ("England's 'penny universities'"); Wikipedia English coffeehouses (sajak 1672: "So great a Universitie ... For spending of a Penny"; buku Aytoun Ellis 1956 "The Penny Universities").
+3. Ada koran dan obrolan; topiknya politik, gosip, peristiwa terkini, filsafat dan ilmu alam. Sumber: Wikipedia English coffeehouses ("access to newspapers and conversation"); The Public Domain Review, https://publicdomainreview.org/essay/the-lost-world-of-the-london-coffeehouse (meja panjang penuh koran; sapaan "What news have you?"); Wikipedia Penny university/English coffeehouses (politik, filsafat, ilmu alam).
+4. Mahasiswa universitas juga sering datang ke kedai kopi (Oxford). Sumber: Wikipedia English coffeehouses ("Students from the universities also frequented the coffeehouses").
+5. Kedai kopi pertama di London dibuka 1652 oleh Pasqua Rosée di St Michael's Alley, Cornhill. Sumber: Wikipedia English coffeehouses (Cowan 2005 hlm. 94); The Public Domain Review (idem).
+6. Pengunjungnya dari macam-macam kalangan (pengacara, warga terpandang, pelaut, dll.). Sumber: Wikipedia English coffeehouses ("the patrons were from all levels of society"; Ellis 1956: "a town wit, a grave citizen, a worthy lawyer ... and a voluble sailor"). Catatan: sejarawan berbeda pendapat soal perempuan sebagai tamu (Bramah: dilarang; Cowan: ada pengecualian informal), jadi film tidak menyebut "semua orang" atau "setara".
+Tidak dipakai: jumlah "300 kedai kopi" (NCA) karena tidak cocok dengan sumber lain; Lloyd's (topik film A6).
+
+## anim-proses-anaerob
+Dibuka 3 Des 2026 (WebFetch). Istilah "anaerob" di kopi adalah label industri; tidak ada angka jam/suhu yang dipakai karena sumbernya tidak memberi angka yang konsisten. Kedua sumber berbeda soal bahan (ceri utuh vs sudah dikupas), jadi film berkata "bisa ceri utuh, bisa yang sudah dikupas".
+1. Proses anaerob adalah fermentasi yang terjadi tanpa oksigen. Sumber: Barista Magazine, https://www.baristamagazine.com/understanding-the-process-anaerobic-processing/ ("Anaerobic processing is a style of fermentation that happens without the presence of oxygen").
+2. Kopi, biasanya dalam bentuk ceri tapi bisa juga yang sudah dikupas, dimasukkan ke tong/tangki yang tertutup dari udara luar. Sumber: Barista Magazine (idem) ("usually in cherry form (but it can also be pulped), is placed in barrels that are sealed off from the outside air"); Daily Coffee News, https://dailycoffeenews.com/2019/06/03/a-guide-to-carbonic-maceration-and-anaerobic-fermentation-in-coffee/ ("placed in an airtight tank, often stainless steel, with a valve to allow for off-gassing"; menyebut kopi "typically pulped").
+3. Di atas tong ada katup satu arah; gas hasil fermentasi mendorong oksigen keluar lewat katup itu, sehingga lama-lama tercipta lingkungan anaerob. Sumber: Barista Magazine (idem) ("There's a one-way valve on top of the barrel"; "Fermentation releases gasses which push the oxygen out through this valve, creating an anaerobic environment over time").
+4. Fermentasinya bisa lebih lama dari waktu fermentasi biasa, berjam-jam bahkan berhari-hari lebih lama. Sumber: Daily Coffee News (idem) ("may extend the traditional timeframe ... by hours or even days in some cases"). Hanya di teks layar ("bisa lebih lama"), tanpa angka.
+5. Secara umum, kopi proses anaerob sering digambarkan ber-body tebal dengan rasa seperti anggur (winey) dan kismis. Sumber: Barista Magazine (idem), Bram de Hoog ("in general, one could say anaerobic-processed coffee has a heavy body, and a winey/rum and raisin-like flavor"). Film memakai "sering digambarkan".
+6. Prosesnya sulit dikuasai; satu kesalahan bisa merusak satu batch. Sumber: Barista Magazine (idem) ("has a steep learning curve, and any mistake can ruin a batch of coffee").
+7. **[brief]** Abmisibil: Pegunungan Bintang, Papua, Natural Anaerob Process, 1900 MASL, Arabica Bourbon & Typica. Hanya di caption; tanpa tasting notes (draf) dan tanpa status stok.
+Tidak dipakai: CO2 yang dipompa/dibilas ke tangki, angka jam atau suhu, klaim "pertama kali".
+
+## anim-q-grader
+Dibuka 3 Des 2026. Hanya angka dari halaman SCA saat ini yang dipakai (bukan angka program CQI lama: 19/20 ujian, 36 bulan).
+1. Q Grader adalah kredensial yang diakui internasional untuk profesional kopi yang berpengalaman dalam cupping dan analisis sensorik. Sumber: SCA, https://sca.coffee/education/q-grader ("an internationally recognized credential for coffee professionals with experience in cupping and sensory analysis").
+2. Lisensinya diterbitkan SCA. Sumber: SCA q-grader ("Issued by the Specialty Coffee Association (SCA)"). Latar: SCA mengambil alih pengelolaan program Q dari Coffee Quality Institute (CQI) mulai 1 Okt 2025: https://dailycoffeenews.com/2025/04/25/the-specialty-coffee-association-is-taking-over-the-q-grader-program
+3. Kursusnya enam hari. Sumber: SCA q-grader ("The Q Grader Course runs over six days").
+4. Total sembilan asesmen: delapan ujian praktik dan satu ujian tertulis. Sumber: SCA q-grader ("9 total assessments: 8 practical evaluations and 1 written exam").
+5. Ujian praktik antara lain: Physical Assessment (biji), Descriptive Assessment, Triangulation, Olfactory Category Examples (aroma), Main Taste Solutions (rasa dasar), Roasting Problems (masalah sangrai), Affective Assessment; fokus kursus: evaluasi sensorik, cupping dan grading biji hijau. Sumber: SCA q-grader (jadwal contoh).
+6. Lisensi diperbarui tiap tiga tahun. Sumber: SCA q-grader ("The license is renewable every three years").
+7. Lebih dari 8.000 profesional kopi sudah disertifikasi lewat program Q. Sumber: Daily Coffee News (idem) ("more than 8,000 coffee professionals"). (Cadangan; dipakai hanya bila ada di narasi.)
+Tidak dipakai: definisi rinci triangulasi (tidak dijelaskan di halaman SCA), tahun berdirinya program.
+
+## anim-sejarah-mesin-espresso
+Dibuka 3 Des 2026 (WebFetch). "Penemu mesin espresso" diperdebatkan dan tergantung definisi: film berkata "tergantung, mesin yang mana", menyebut tahun paten Moriondo, mesin uap generasi awal, lalu mesin tuas-piston. Tahun Pavoni (1903/1905) dan tahun mesin tuas Gaggia (1945/1947/1948) berbeda antar sumber, jadi film memakai "1940-an" dan tidak menyebut Pavoni. Nama orang disebut, nama perusahaan/produk tidak.
+1. 1884: Angelo Moriondo dari Turin mematenkan "nuovi apparecchi a vapore per la confezione economica ed istantanea del caffè in bevanda" (mesin uap untuk kopi), dipamerkan di Esposizione generale italiana 1884; dipakai di hotel/usahanya, tidak diproduksi massal. Sumber: https://www.ilpost.it/2022/06/06/angelo-moriondo-caffe-espresso/ ("una caldaia verticale e da un sistema di tubi ... sia il vapore che l'acqua"; "non pensò mai di avviare una produzione industriale"); https://en.wikipedia.org/wiki/Espresso_machine ("patented a steam-driven 'instantaneous' coffee beverage making device in 1884").
+2. Mesin Moriondo menyeduh dalam jumlah banyak sekaligus, bukan per cangkir. Sumber: https://en.wikipedia.org/wiki/Espresso_machine ("Unlike true espresso machines, it brewed in bulk, not as individual servings", sitasi Bersten).
+3. 1901: Luigi Bezzera (Milan) mematenkan mesin tegak yang memanaskan air di ketel (boiler). Sumber: Museu do Café + MUMAC, https://artsandculture.google.com/exhibit/design-espresso/hgLiplh4OeKBJg ("In 1901, Luigi Bezerra patented a vertical machine that heated water in a boiler"). Mesin berdasar paten ini dipamerkan di sebuah pameran di Milan tahun 1906 (Il Post, idem). Nama Bezzera hanya di teks layar kecil, tidak di narasi.
+4. Mesin uap generasi awal hanya mencapai sekitar 1,5 bar; hasilnya kopi pahit dan gelap. Sumber: Museu do Café + MUMAC (idem) ("high temperatures of the steam reached only 1.5 bar, which resulted in a bitter, dark coffee").
+5. 1940-an: Achille Gaggia memakai mekanisme tuas-piston: air panas didorong dengan tekanan, tanpa uap, sekitar 10 bar. Sumber: https://www.gaggia.com/our-history/ ("registered his second patent, for a lever-piston brewing mechanism"; "used hot water pressure instead of steam"; slogan "Crema caffè naturale - Funziona senza vapore"; linimasa 1947); Museu do Café + MUMAC (idem) (mesin 1948, "water would pass through a filter at a pressure of 10 bar, allowing a creamy, tasty, coffee"); Wikipedia Espresso_machine (1945). Ketiga tahun jatuh di 1940-an.
+6. Espresso hari ini: sekitar 9 bar (rujukan silang ke FACTS_EDU edu-apa-itu-espresso 2, WP-Espresso). Cadangan konteks; tidak dipakai di film maupun caption.
+Model di film adalah ilustrasi generik (bentuk bubut sederhana), bukan mesin merek mana pun dan bukan rekonstruksi mesin bersejarah; ditandai "model ilustrasi" di layar.
+
+## anim-senyawa-aroma
+Film A17 (pictogram-motion). Halaman dibuka 3 Des 2026 oleh agen A3 (teks lengkap dua artikel dibaca lewat Europe PMC, salinan terbuka PMC).
+
+Sumber:
+- **Foods-2025**: Chen dkk., "Identification of Key Aroma-Active Compounds in Commercial Coffee Using GC-O/AEDA and OAV Analysis", *Foods* 14(18):3192 (2025), doi:10.3390/foods14183192. https://pmc.ncbi.nlm.nih.gov/articles/PMC12469716/ (teks: https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12469716/fullTextXML)
+- **FrontNutr-2023**: Zhang dkk., "Roles of sulfur-containing compounds in fermented beverages with 2-furfurylthiol as a case example", *Frontiers in Nutrition* 10:1196816 (2023). https://pmc.ncbi.nlm.nih.gov/articles/PMC10348841/
+- **WP-List_of_chemical_compounds_in_coffee** (sudah dipakai FACTS_EDU `edu-arti-tasting-notes` 2: "over 850 after roasting")
+
+1. Aroma kopi berasal dari senyawa volatil (mudah menguap) yang terbentuk saat biji disangrai. Sumber: Foods-2025 ("The aroma of coffee ... is generated by volatile compounds formed during roasting").
+2. Jumlah senyawa volatil di kopi: ratusan sampai lebih dari seribu, tergantung sumber. Film bilang "lebih dari 800" (benar untuk kedua sumber: >850 dan >1000). Sumber: Foods-2025 ("over 1000 volatile compounds have been identified in coffee"); WP-List_of_chemical_compounds_in_coffee ("over 850 after roasting").
+3. Kelompok utama penyumbang aroma: furan, pirazin, keton, dan fenol. Sumber: Foods-2025 ("furans, pyrazines, ketones, and phenols being the most significant contributors").
+4. Furan dan pirazin terbentuk terutama lewat reaksi Maillard dan degradasi termal saat sangrai. Sumber: Foods-2025 ("Furans and pyrazines are primarily generated through Maillard reactions and thermal degradation during roasting").
+5. Pirazin memberi aroma kacang (nutty) dan tanah (earthy); ambang baunya relatif rendah. Sumber: Foods-2025 ("Pyrazine compounds can bring nutty and earthy aromas"; "relatively low odor threshold").
+6. Fenol (guaiacol, 4-etil guaiacol, 4-vinil guaiacol) berasal dari penguraian asam klorogenat oleh panas, memberi aroma asap (smoky) dan kayu (woody). Sumber: Foods-2025 ("Phenolic compounds originate from the thermal degradation of chlorogenic acid ... which provide the smoky and woody aromas of coffee").
+7. Maltol memberi aroma karamel. Sumber: Foods-2025 ("maltol, which provides the caramel aroma"). Furan, keton dan pirazin bersama-sama disebut penyumbang aroma sangrai, kacang dan karamel (abstrak Foods-2025).
+8. 2-furfurylthiol (senyawa belerang) memberi aroma "kopi sangrai" atau wijen sangrai; senyawa belerang punya ambang bau sangat rendah, jadi sedikit saja sudah tercium. Bisa terbentuk lewat reaksi Maillard. Sumber: FrontNutr-2023 ("an enticing and distinctive aroma of roasted coffee or toasted sesame seeds"; "extremely low odor threshold"; "formed via Maillard reaction").
+
+Tidak dipakai: deskriptor "pedas/cengkeh" untuk 4-vinil guaiacol dan "mentega" untuk 2,3-butanedion (hanya dari ringkasan pencarian, halamannya tidak dibuka). Tidak ada klaim kesehatan. Ikon di layar adalah simbol (kacang, asap, kayu, karamel, wijen), bukan rasa tambahan; film tidak menyebut produk kami punya aroma tertentu.
+
+## anim-skor-specialty-80
+Dibuka 3 Des 2026. Film menyebut skala 100 poin sebagai **form/protokol cupping SCA** (bukan definisi resmi "specialty" yang berlaku sekarang), lalu menyebut CVA sebagai sistem baru.
+1. Form cupping SCA mencatat atribut Fragrance/Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean Cup, Sweetness dan Overall (10 atribut bernilai positif), plus Defects (nilai negatif). Sumber: SCA "Protocols & Best Practices" (rev. 2018), bagian 3.3 Sample Evaluation, salinan PDF ber-merek SCA: https://static1.squarespace.com/static/587af1d4db29d69a1a226b95/t/60748749cf593c00972df582/1618249556105/SCA+Protocols+%26+Best+Practices.pdf
+2. Tiap atribut berskala maksimal 10 poin (skala kualitas 6–9,75 per seperempat poin; teoretis 0–10). Sumber: SCA-pdf bagian 3.3 ("Theoretically, the above scale ranges from a minimum value of 0 to a maximum value of 10 points").
+3. Final Score = jumlah skor atribut ("Total Score") dikurangi nilai cacat (defects). Sumber: SCA-pdf bagian 3.5 Final Scoring.
+4. Klasifikasi: 90–100 Outstanding (specialty); 85–89,99 Excellent (specialty); 80–84,99 Very Good (specialty); di bawah 80 "Below Specialty Quality – Not Specialty". Sumber: SCA-pdf bagian 3.5.
+5. Grading biji mentah dihitung per sampel 350 gram; grade specialty harus nol cacat Kategori 1 (primer) dan maksimal lima cacat Kategori 2. Sumber: SCA-pdf bagian 2.1 Grading Principles. (Hanya "nol cacat primer per 350 gram" yang dipakai di film.)
+6. CVA (Coffee Value Assessment) adalah sistem SCA untuk menilai kopi; tidak bergantung pada satu skor, tapi menggabungkan empat jenis penilaian (fisik, deskriptif, afektif, ekstrinsik). Sumber: https://sca.coffee/value-assessment ("Rather than rely on a single score, the CVA combines four complementary assessment types").
+7. CVA diluncurkan 2023 dan dirancang menggantikan form cupping lama SCA. Sumber: Daily Coffee News, https://dailycoffeenews.com/2025/04/25/the-specialty-coffee-association-is-taking-over-the-q-grader-program ("rolled out in 2023 and designed to replace the group's legacy cupping forms").
+Tidak dipakai: skor produk Titik Asal Kopi (tidak ada klaim skor produk).
+
+## anim-tanam-paksa-kopi
+Film A19 (paper-popup). Halaman dibuka 3 Des 2026 oleh agen A4. Britannica (Culture System) menolak diakses (403), jadi tidak dikutip.
+Nada: sejarah kolonial, disampaikan datar dan hormat; tanpa lelucon, tanpa adegan kekerasan.
+
+Sumber:
+- **WP-CS**: https://en.wikipedia.org/wiki/Cultivation_System
+- **CANON-MH**: https://www.canonvannederland.nl/en/maxhavelaar (Canon van Nederland; bagian yang menjelaskan cultuurstelsel)
+- **EWC**: https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/java-cultivation-system ("Encyclopedia of Western Colonialism since 1450")
+- **FERNANDO**: https://www.cambridge.org/core/books/global-coffee-economy-in-africa-asia-and-latin-america-15001989/coffee-cultivation-in-java-18301917/23BE70FD2653CC24A00172A5D61FEDE5 (M. R. Fernando, "Coffee Cultivation in Java, 1830–1917", dalam Clarence-Smith & Topik (ed.), *The Global Coffee Economy...*, Cambridge UP 2003; hanya ringkasan bab yang terbaca)
+
+1. Tahun 1830 pemerintah kolonial Belanda memulai cultuurstelsel di Jawa, di bawah Gubernur Jenderal Johannes van den Bosch. Sumber: CANON-MH ("a tax system introduced in 1830 by the Governor General of the Dutch East Indies, Johannes van den Bosch"); WP-CS; EWC ("sent him to Java in 1830").
+2. Sejarawan Indonesia menyebutnya "tanam paksa". Sumber: WP-CS.
+3. Desa wajib menyisihkan seperlima (20%) tanahnya untuk tanaman ekspor pemerintah. Sumber: WP-CS ("20% of village land had to be devoted to government export crops"); EWC ("one-fifth of village land").
+4. Yang tak punya tanah bekerja 66 hari setahun di kebun pemerintah. Sumber: WP-CS ("work in government-owned plantations for 66 days of the year").
+5. Kopi termasuk tanaman wajib (ditetapkan 1832); juga tebu dan nila (indigo). Sumber: EWC ("In 1832 coffee became one of the designated crops"); CANON-MH (kopi dan gula); WP-CS (indigo dan gula). Di layar: label "kopi · tebu · nila".
+6. Kenyataannya tanah yang diambil sering jauh lebih dari seperlima. Sumber: WP-CS ("in reality they were forced to dedicate significantly more than the originally ordained 20%").
+7. Tahun 1840-an kelaparan dan wabah melanda Cirebon, lalu Jawa Tengah. Sumber: WP-CS ("famines and epidemics in the 1840s, firstly in Cirebon and then Central Java"). Angka korban tidak disebut.
+8. Sistem dibongkar bertahap (Undang-Undang Gula dan Undang-Undang Agraria 1870); sisa monopoli kopi baru diakhiri 1917. Sumber: WP-CS (Suikerwet dan Agrarische Wet 1870 sebagai langkah menuju penghapusan); FERNANDO ("By 1917, when the final remains of the monopoly were wound up").
+9. Hasil panen wajib dikirim ke Belanda tanpa imbalan yang layak (dipakai hanya sebagai gambar: karung berlabel ke kapal). Sumber: CANON-MH (produk "went to the Netherlands without compensation").
+
+Tidak dipakai: angka 50% pendapatan negara Belanda (WP saja), angka korban jiwa, 823 juta gulden (hanya dari cuplikan Britannica yang tak bisa dibuka).
+
+## edu-aeropress
+Halaman dibuka 3 Des 2026. AeroPress adalah nama merek sekaligus nama alat (tak terhindarkan, disebut netral, tanpa perbandingan/klaim mutu). Tanpa klaim keasaman/kepahitan.
+- **WP-aero**: https://en.wikipedia.org/wiki/AeroPress
+
+1. AeroPress adalah alat seduh kopi manual ciptaan Alan Adler. Sumber: WP-aero ("a manual coffeemaker invented by Alan Adler", lead).
+2. Alan Adler adalah pensiunan dosen teknik di Stanford. Sumber: WP-aero ("invented by retired Stanford engineering lecturer Alan Adler").
+3. Terdiri dari tabung seduh berbentuk silinder, plunger dengan segel silikon kedap udara, dan tutup ulir yang menahan saringan. Sumber: WP-aero ("a cylindrical brewing chamber, a plunger with an airtight silicone seal, and a screw-on cap which holds a paper or mesh filter").
+4. Kopi direndam di dalam tabung, lalu plunger ditekan sehingga kopi terdorong melewati saringan. Sumber: WP-aero ("Coffee is steeped inside, then forced through the filter by pressing the plunger down through the chamber.").
+5. Diperkenalkan resmi November 2005 di pameran CoffeeFest, Seattle. Sumber: WP-aero ("officially unveiled in November 2005, at the CoffeeFest trade show in Seattle").
+6. World AeroPress Championship pertama digelar di Oslo, Norwegia, tahun 2008, dengan hanya tiga peserta. Sumber: WP-aero ("It was first held in Oslo, Norway, in 2008, with only three competitors").
+
+## edu-affogato
+Halaman dibuka 3 Des 2026. Tanpa varian likuor; tidak menyebut rasa gelato di video (stracciatella, bukan fiordilatte/vanila), jadi narasi hanya "gelato".
+- **WP-affogato**: https://en.wikipedia.org/wiki/Affogato
+- **NCA-esp**: https://www.aboutcoffee.org/brewing/espresso/
+
+1. Affogato adalah satu scoop gelato yang disiram espresso. Sumber: WP-affogato ("comprising a scoop of gelato, either fiordilatte (plain milk-flavored) or vanilla, topped with espresso", lead).
+2. Kata affogato dalam bahasa Italia berarti "tenggelam"; nama lengkapnya affogato al caffè, "tenggelam dalam kopi". Sumber: WP-affogato ("affogato al caffè (lit. 'drowned in coffee')"; Etymology: "translates to 'drowned', describing the process of covering gelato or ice cream in espresso").
+3. Espresso dibuat dengan tekanan tinggi yang mendorong air hampir mendidih melewati kopi giling halus, sekitar 20–30 detik. Sumber: NCA-esp ("It uses high pressure to force nearly boiling water through finely ground coffee in about 20–30 seconds.").
+4. Diyakini berasal dari kafe-kafe di Italia. Sumber: WP-affogato ("It is believed to have originated in Italian cafés, where espresso and gelato were regularly served").
+5. Di Italia affogato biasanya digolongkan hidangan penutup; di luar Italia kafe dan restoran sering menggolongkannya sebagai minuman. Sumber: WP-affogato ("In Italy the affogato is often categorized as a dessert, while outside of Italy restaurants and cafés categorize it as a beverage").
+
+## edu-cascara
+Halaman dibuka 3 Des 2026. Tanpa klaim kafein/kesehatan (WP membahas kafein, efek saraf, dan EFSA: tidak dipakai), tanpa harga.
+- **WP-cascara**: https://en.wikipedia.org/wiki/Coffee_cherry_tea
+
+1. Cascara adalah teh herbal dari kulit dan/atau daging buah kopi yang dikeringkan. Sumber: WP-cascara ("an herbal tea made from the dried skins and/or pulp of the fruit of the coffee plant", lead).
+2. Nama cascara dari bahasa Spanyol cáscara, artinya kulit buah. Sumber: WP-cascara ("from the Spanish cáscara, meaning 'husk'"; "Cascara in Spanish means skin or peel of fruit").
+3. Kulitnya bisa dikeringkan jadi serpihan atau potongan mirip kismis. Sumber: WP-cascara ("dried and flaked like ground tea or dried into raisinlike pieces").
+4. Diseduh dengan air panas sekitar empat menit, atau air dingin 12–16 jam. Sumber: WP-cascara ("steeping three tablespoons of dried flaked cascara in 10 to 12 ounces (300 to 350 mL) of hot water for four minutes or cold water for 12 to 16 hours").
+5. Rasanya digambarkan fruity dan floral. Sumber: WP-cascara ("The tea is described as fruity and floral").
+6. Hashara dan qishr adalah minuman serupa yang tradisional di Etiopia dan Yaman. Sumber: WP-cascara ("Hashara and qishr are similar drinks traditional in Ethiopia and Yemen").
+7. Di kebanyakan negara penghasil kopi, buah kopi biasanya dianggap limbah dari proses produksi kopi. Sumber: WP-cascara ("in most coffee-producing countries the coffee fruit is usually considered a wasted byproduct of the coffee-production process").
+
+## edu-chemex
+Halaman dibuka 3 Des 2026. Fakta sejarah netral tentang alat seduh (Chemex juga nama merek); tidak ada perbandingan atau klaim kualitas.
+- **WP-Chemex**: https://en.wikipedia.org/wiki/Chemex_Coffeemaker
+- **NCA-po**: https://www.aboutcoffee.org/brewing/pour-over-coffee/
+
+1. Chemex adalah alat seduh pour over manual dari kaca. Sumber: WP-Chemex ("a manual pour-over style glass coffeemaker", lead).
+2. Diciptakan Peter Schlumbohm tahun 1941. Sumber: WP-Chemex ("invented by Peter Schlumbohm in 1941", lead, tanpa sitasi inline).
+3. Bentuknya labu kaca seperti jam pasir; leher kayu tahan panas diikat tali kulit, supaya mudah dipegang dan dituang. Sumber: WP-Chemex ("hourglass-shaped glass flask"; "heatproof wooden collar around the neck"; tali kulit dengan sitasi [8]).
+4. Kertas saringnya lebih tebal dan menahan sebagian besar minyak kopi. Sumber: WP-Chemex ("The thicker paper of the Chemex filters removes most of the coffee oils", sitasi [6]). NCA-po (tanpa menyebut merek): brewer kerucut dengan karafe menyatu "uses a thicker filter, so the flow rate is slower than other conical brewers".
+5. Brewer kerucut dengan karafe menyatu cocok untuk menyeduh lebih banyak sekaligus. Sumber: NCA-po ("especially if you want to brew larger batches of coffee").
+6. Air panas dituang melewati kopi dan saringan, kopi tertampung di labu. Sumber: WP-Chemex (sitasi [10][11][6]).
+7. Gilingan sedang, rasio 1:13 sampai 1:16 untuk pour over. Sumber: NCA-po ("start with a medium grind"; "1 gram of coffee to 13-16 grams of water"). (Rasio pour over sudah dibahas di reel lain; dipakai hanya sebagai catatan caption bila perlu.)
+8. Masuk koleksi Museum of Modern Art (MoMA), New York. Sumber: WP-Chemex (sitasi [1]–[4], termasuk halaman koleksi MoMA; halaman moma.org menolak dibuka, 403).
+
+## edu-dalgona
+Halaman dibuka 3 Des 2026.
+- **KNET**: https://www.korea.net/NewsFocus/Culture/view?articleId=187587 (Korea.net, situs resmi pemerintah Korea Selatan, "[Monthly KOREA] Brewing Popularity", 14 Jul 2020)
+- **WP-Dalgona**: https://en.wikipedia.org/wiki/Dalgona_coffee
+
+1. Bahannya kopi instan, gula, dan air panas dengan rasio 1:1:1. Sumber: KNET ("instant coffee, sugar and hot water in a simple ratio of 1:1:1"); WP-Dalgona ("equal parts instant coffee powder, sugar, and hot water", dengan sitasi). Ini resep dari sumber, bukan resep kami.
+2. Dikocok manual atau pakai mixer; ada yang berbusa setelah sekitar 400 kocokan, ada yang butuh 4.000. Sumber: KNET ("While some created froth after 400 or so whisks, others needed 4,000").
+3. Busanya disendok ke atas susu, lalu diaduk pelan supaya bercampur. Sumber: KNET ("scoop and lay the dalgona froth atop the surface of the milk"; "Gently stir the cream to let it mix with the milk"). Susu dingin atau panas: WP-Dalgona ("adding it to cold or hot milk").
+4. Kopi bubuk dari biji sangrai tidak menghasilkan busa; air terlalu banyak juga menggagalkan busa. Sumber: KNET ("Ground coffee from roasted beans produce no froth, and too much water will also disable froth formation"). Karena itu reel tidak menyarankan memakai kopi bubuk/biji kami untuk dalgona.
+5. Namanya dari dalgona, permen gula khas Korea (honeycomb toffee, dari gula dan soda kue), karena mirip rasa dan tampilannya. Sumber: KNET (caption: "Dalgona (honeycomb toffee) is made from sugar and baking soda"); WP-Dalgona ("derived from dalgona, a Korean sugar candy, due to the resemblance in taste and appearance", tanpa sitasi di kalimat itu).
+6. Populer di masa pandemi, saat banyak orang di rumah; video membuat dalgona di YouTube melonjak. Sumber: KNET ("risen in popularity amid the coronavirus era"; "the number of dalgona coffee-making videos on YouTube has skyrocketed overseas"); WP-Dalgona ("popularized on social media during the COVID-19 pandemic").
+
+## edu-es-kopi-susu-di-rumah
+Resep "salah satu cara" (bukan dari sumber eksternal) memakai produk kami; fakta produk hanya dari brief. Tanpa harga, tanpa ketersediaan.
+- **[brief]**: docs/00-brand-brief.md
+
+1. **[brief]** Houseblend BOLD = Arabica Natural & Fine Robusta Natural; notes: choco, almond, caramel. Rasio campuran BOLD tidak disebut.
+2. **Takaran "salah satu cara"** (resep kami, ditandai "SALAH SATU CARA" di layar dan caption): untuk satu gelas, sekitar 40 ml kopi pekat (mis. dua shot espresso atau seduhan moka pot) dari BOLD, satu sampai dua sendok makan susu kental manis atau gula aren cair (sesuaikan selera), 150 ml susu segar dingin, es batu secukupnya. Urutan: pemanis + susu + es di gelas, kopi dituang terakhir, aduk.
+3. Espresso dan moka pot sebagai cara membuat kopi pekat: lihat FACTS_EDU edu-apa-itu-espresso dan edu-moka-pot (tidak ada klaim baru).
+
+## edu-espresso-tonic
+Halaman dibuka 3 Des 2026. **Sumber lemah**: satu-satunya rujukan yang bisa dibuka adalah Wikipedia (Perfect Daily Grind tidak bisa dibuka); kalimat yang dipakai punya sitasi kecuali yang ditandai.
+- **WP-ET**: https://en.wikipedia.org/wiki/Espresso_and_tonic
+
+1. Espresso tonic adalah minuman campuran tanpa alkohol dari espresso dan air tonik. Sumber: WP-ET (lead).
+2. Cara tradisionalnya: espresso dituang ke atas air tonik berisi es, sehingga minumannya berlapis. Sumber: WP-ET ("traditionally created by pouring espresso over iced tonic water, creating a layered drink").
+3. Kalau tonik yang dituang ke espresso, terbentuk kepala busa. Sumber: WP-ET ("If the tonic is poured onto espresso, a head of foam is created on the drink", sitasi [8]).
+4. Catatan tertua tentang minuman ini dari tahun 2007 di Oslo; lalu populer di Skandinavia, dan pada 2010-an menyebar lewat kompetisi barista internasional. Sumber: WP-ET (sitasi [3]). Nama kedai tidak disebut (aturan: tanpa klaim tentang brand lain).
+5. Bisa ditambah sirup gula, irisan lemon, atau rasa lain seperti ceri, jeruk nipis, atau madu. Sumber: WP-ET (sitasi [8][9][10]).
+6. **Takaran: "salah satu cara"**, bukan dari sumber: satu shot espresso (double) di atas sekitar 100–150 ml air tonik dingin dengan es. Ditandai "SALAH SATU CARA" di layar dan di caption; WP-ET menyatakan tidak ada rasio baku.
+
+## edu-giling-basah
+Halaman dibuka 3 Des 2026. Efek rasa hanya dengan "dipercaya" (WP: "is thought to"); tanpa klaim mutu atau perbandingan merek.
+- **WP-gb**: https://en.wikipedia.org/wiki/Giling_Basah
+
+1. Giling basah (wet hulled) adalah istilah pemroses kopi Indonesia untuk cara mereka mengupas kulit tanduk (hull) kopi; arti harfiahnya "wet grinding". Sumber: WP-gb ("a term used by Indonesian coffee processors to describe the method they use to remove the hulls"; "The coffee industry also uses the term 'wet hulled'").
+2. Kebanyakan petani kecil di Sumatra, Sulawesi, Flores, dan Papua memakai proses ini. Sumber: WP-gb ("Most small-scale farmers in Sumatra, Sulawesi, Flores and Papua use the Giling Basah process.").
+3. Cara ini jawaban atas iklim yang lembap dan sering hujan, yang menyulitkan penjemuran berminggu-minggu. Sumber: WP-gb ("a pragmatic response to the region's humid, rainy climate, which makes it impractical to dry the coffee using more traditional methods that require weeks of consistent sun"). (Hanya di caption.)
+4. Kulit buah dikupas dengan mesin pengupas buatan lokal. Sumber: WP-gb ("Farmers remove the outer skin mechanically using locally built pulping machines.").
+5. Biji berlendir didiamkan sampai sehari sehingga fermentasi alami menguraikan lendirnya, lalu dicuci. Sumber: WP-gb ("stored for up to a day during which a natural fermentation breaks down the sticky residue. Afterwards the coffee beans ... are washed off before being let out to dry").
+6. Kulit tanduk dikupas saat kadar air biji masih 30–35% (setengah basah), bukan sekitar 12% seperti cara lain. Sumber: WP-gb ("hulled when they reach between 30 and 35% moisture content; still semi-wet"; "where the parchment coffee is dried until it reaches about 12% moisture content").
+7. Biji hijau lalu dijemur lagi sampai kadar air 12%. Sumber: WP-gb ("The green coffee beans are then further dried to reach the exportable 12% moisture content.").
+8. Hasilnya biji berwarna hijau kebiruan; proses ini dipercaya menurunkan keasaman dan menambah body. Sumber: WP-gb ("gives the beans a unique bluish-green appearance and is thought to reduce the acidity and increase the body").
+
+## edu-java-preanger
+Sumber utama **Kementan-IG**: Kementerian Pertanian (Biro Kerja Sama Luar Negeri), "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020", hlm. 77–78, bagian "Kopi Arabika Java Preanger": https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content (PDF diunduh dan teksnya dibaca langsung, 3 Des 2026).
+Kopi Java Preanger bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja. Sengaja tidak menyebut sejarah 1696/1699 atau asal nama "Java" (sudah dibahas di reel lain), dan tidak menyebut Garut/Palimping.
+
+1. "Preanger" adalah sebutan Belanda untuk Priangan (Parahyangan), wilayah pegunungan di Jawa Barat. Sumber: WP-Parahyangan, https://en.wikipedia.org/wiki/Parahyangan ("The Parahyangan ... or Priangan (Dutch: Preanger) is a cultural and mountainous region in West Java province"). Hanya Wikipedia; cukup untuk etimologi nama.
+2. Kopi Arabika Java Preanger terdaftar sebagai Indikasi Geografis, Nomor IG ID G 000 000 022, tanggal register 10 September 2013. Sumber: Kementan-IG hlm. 77.
+3. Lokasi pertanaman antara lain Gunung Malabar, Caringin/Gunung Tilu, Patuha, Burangrang, Tangkuban Parahu, Manglayang (juga Cikuray, Papandayan, Halu, Beser). Sumber: Kementan-IG hlm. 77 ("Lokasi Pertanaman").
+4. Ditanam di ketinggian di atas 1.000 m dpl. Sumber: Kementan-IG hlm. 78 ("Kopi Arabika Java Preanger ini ditanam di wilayah ketinggian di atas 1.000 m d.p.l.").
+5. Varietas: Ateng, Lini S 795, Sigararutang, Kartika, Timtim, dan Andung Sari. Sumber: Kementan-IG hlm. 77 ("Varietas").
+6. Profil cita rasa: lembut (mild, clean cup, medium body, medium acidity); aroma antara lain flowery, fruity, nutty, dark chocolate. Sumber: Kementan-IG hlm. 77 ("Profil Cita Rasa").
+
+## edu-kopi-flores-bajawa
+Sumber (dibuka 3 Des 2026):
+- **EEAS**: Delegasi Uni Eropa untuk Indonesia, "A proud moment for Flores coffee!", 22 Okt 2026: https://www.eeas.europa.eu/flores_coffee_en
+- **Kementan-IG**: Biro Kerja Sama Luar Negeri Kementerian Pertanian, "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020" (data dari Buku Persyaratan DJKI), entri "Kopi Arabika Flores Bajawa", hlm. 129–130: https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content
+Kopi Flores Bajawa bukan produk Titik Asal Kopi (produk NTT kami, Oelbiteno, dari Kupang, tidak dikaitkan); reel ini edukasi asal kopi saja.
+
+1. Kopi Arabika Flores Bajawa berasal dari dataran tinggi Bajawa, Kabupaten Ngada, Flores, NTT. Sumber: Kementan-IG ("Ditanam di Dataran Tinggi Bajawa"; alamat Kabupaten Ngada, Provinsi NTT; lokasi Kecamatan Bajawa, Golewa, Golewa Barat); EEAS ("Arabica coffee plants grown in the Ngada Regency").
+2. Ketinggian sekitar 1.200–1.550 m dpl. Sumber: Kementan-IG ("pada ketinggian sekitar 1.200 - 1.550 m.d.p.l."). EEAS menyebut "above 1,000 m a.s.l." (konsisten).
+3. Terdaftar sebagai IG di Indonesia pada 28 Maret 2012 (ID G 000 000 014). Sumber: Kementan-IG (Nomor IG dan tanggal register).
+4. Diakui Uni Eropa sebagai Protected Geographical Indication (PGI) pada 21 Oktober 2026, untuk biji kopi hijau dari arabika yang tumbuh di Kabupaten Ngada. Sumber: EEAS ("received EU recognition as Protected Geographical Indications (PGIs) on 21 October 2026"; "green coffee beans produced from Arabica coffee plants grown in the Ngada Regency").
+5. Aroma bunga yang khas, ada rasa manis, keasaman seimbang. Sumber: EEAS ("known for its distinctive floral aroma"; "floral aroma, sweetness, balanced acidity").
+6. Body medium sampai tinggi; rasa pasca cicip kuat dan lama bertahan. Sumber: EEAS ("medium to high body (thickness)"); Kementan-IG ("Kekentalan tinggi"; "Rasa pasca cicip kuat dan lama bertahan").
+
+Footage: jBFVytUgwAI ("Indahnya Ngada Senikmat Kopinya", Icons Media Nusantara/IconTV; Gunung Inerie, Kampung Bena, biji kopi, orang minum kopi di Ngada) dan 9WOkzR7uCTk ("Produksi kopi Flores secara tradisional", Kenny Dupe; Flores, desa tidak disebut, jadi teks layarnya tanpa nama daerah).
+
+## edu-kopi-gayo
+Sumber utama **GI-Gayo**: dokumen spesifikasi PGI "Kopi Arabika Gayo" (Version 9, 10 Juli 2016), yang diajukan MPKG ke Uni Eropa dan kini dipublikasikan pemerintah Inggris di register GI-nya: https://assets.publishing.service.gov.uk/media/665851b97b792ffff71a853c/Kopi_Arabika_Gayo.pdf (dibuka 3 Des 2026, teks PDF dibaca langsung).
+Kopi Gayo bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja.
+
+1. Dataran Tinggi Gayo ada di bagian tengah Provinsi Aceh (punggung Bukit Barisan, Sumatra). Sumber: GI-Gayo hlm. 4 ("lies on the centre of Aceh Province").
+2. Kopi Arabika Gayo diproduksi di tiga kabupaten: Aceh Tengah, Bener Meriah, dan Gayo Lues. Sumber: GI-Gayo hlm. 4 dan bagian D ("within three administrative districts 'Aceh Tengah', 'Bener Meriah' and 'Gayo Lues'").
+3. Ketinggian 900–1.700 m di atas permukaan laut. Sumber: GI-Gayo bagian D ("produced at an elevation of between 900 m – 1700 m above sea level").
+4. Panen dipetik tangan; yang dipetik buah merah, dipilih di pohon; musim panen September sampai Mei atau Juni. Sumber: GI-Gayo bagian F.4.i ("hand-picking system. The red beans are picked by sorting in the trees ... The harvest time begins from September until May or June").
+5. Indikasi Geografis "Kopi Arabika Gayo" diberikan pemerintah Indonesia pada 28 April 2010 (atas permohonan MPKG). Sumber: GI-Gayo hlm. 6 ("which was granted on 28 of April 2010").
+6. Profil rasa menurut spesifikasi: nutty, chocolaty, caramelly, fruity, bright acidity, full body, long finish. Sumber: GI-Gayo bagian C ("such as nutty, chocolaty, caramelly, fruity, bright acidity, full body as well as long finish"). Di reel ditulis "spesifikasinya menggambarkan", bukan klaim rasa produk.
+
+Footage: JPzMiX47hDk ("Bener Meriah Harmony", Humas Aceh; kebun kopi dan petik di Bener Meriah, salah satu kabupaten wilayah IG) dan COdeh15iZk0 (panen kopi di Bener Meriah, video vertikal).
+
+## edu-kopi-ijen-raung
+Sumber utama **Kementan-IG**: Kementerian Pertanian (Biro Kerja Sama Luar Negeri), "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020", hlm. 105–106, bagian "Kopi Arabika Java Ijen Raung": https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content (PDF diunduh dan teksnya dibaca langsung, 3 Des 2026).
+Kopi Java Ijen-Raung bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja.
+
+1. Kopi Arabika Java Ijen-Raung terdaftar sebagai Indikasi Geografis, Nomor IG ID G 000 000 023, tanggal register 10 September 2013. Sumber: Kementan-IG hlm. 105.
+2. Lokasi pertanaman: Kabupaten Bondowoso, Situbondo, dan Banyuwangi (Jawa Timur). Sumber: Kementan-IG hlm. 105 ("Lokasi Pertanaman").
+3. Dataran pegunungan Ijen-Raung berada pada ketinggian 900–1.500 m dpl. Sumber: Kementan-IG hlm. 106 ("Dataran pengunungan Ijen-Raung yang berada pada ketinggian antara 900 - 1.500 m d.p.l").
+4. Temperatur udara sekitar 18–24 °C. Sumber: Kementan-IG hlm. 106.
+5. Panen manual, dipetik dengan tangan; pemanenan selektif, hanya buah masak sempurna yang dipetik. Sumber: Kementan-IG hlm. 106 ("pemetikan dengan tangan"; "hanya buah-buah masak sempurna saja yang dipetik").
+6. Skor cup test (medium roast) 80,27–84,88, dikategorikan specialty menurut standar SCAA. Sumber: Kementan-IG hlm. 105. Di reel ditulis "di atas delapan puluh".
+7. Aroma kopi sangrai dan bubuknya kuat bernuansa wangi bunga (floral). Sumber: Kementan-IG hlm. 105.
+
+Footage: awalnya tidak ada footage Ijen-Raung (YouTube memblokir unduhan baru saat reel dibuat). Quality pass 3 Des: shot 1-2 sekarang footage udara Kawah Ijen asli, SwVDe-PINz0 ("KAWAH IJEN DRONE VIEW", Masbro Tutorial Official, CC BY, detik 46-54 dan 71-76, tanpa teks); shot 3-6 kebun generik RP2MGSJcpB0 ("Tanaman Kopi", Karya AQJ Chanel, CC BY), supaya tidak ada shot yang sama dengan reel lain. Teks layar tetap tanpa nama daerah; nama Ijen-Raung/kabupaten hanya ada di VO, caption, dan end card.
+
+## edu-kopi-joss
+Halaman dibuka 3 Des 2026. Tanpa klaim kesehatan (detik memuat klaim "khasiat"; tidak dipakai), tanpa harga, tanpa tahun asal (sumber saling bertentangan), tanpa menyebut nama angkringan asal.
+- **WP-joss**: https://en.wikipedia.org/wiki/Kopi_joss
+- **detik-joss**: https://www.detik.com/jogja/kuliner/d-7044015/sejarah-kopi-joss-jogja-ternyata-tercipta-dari-kejadian-unik-di-angkringan (media populer; dipakai hanya untuk asal nama)
+
+1. Kopi joss adalah minuman kopi tradisional dari Yogyakarta yang disajikan dengan arang panas. Sumber: WP-joss ("a traditional coffee beverage from Yogyakarta served with hot charcoal", lead).
+2. Arang panas dicelupkan ke kopi hitam yang sudah diberi gula, lalu disajikan. Sumber: WP-joss ("The hot charcoal is submerged in brewed black coffee and sugar before serving."). detik-joss ("campuran kopi hitam dan gula yang diseduh dengan air panas kemudian ditambahkan beberapa potongan bara arang").
+3. Biasanya dijual di angkringan, warung atau gerobak makanan pinggir jalan. Sumber: WP-joss ("typically sold at angkringans, a type of street food stall or cart, in Yogyakarta").
+4. Nama joss konon dari bunyi saat arang panas dicelupkan ke kopi. Sumber: detik-joss ("mencelupkan arang panas ke dalam kopi ini yang mengeluarkan bunyi 'jooosss' sehingga dinamakan sebagai Kopi Joss"). Sumber lemah (media populer), karena itu dinarasikan dengan "katanya".
+5. Kopi joss berasal dari sebuah angkringan dekat Stasiun Tugu; banyak pelanggannya pegawai kereta api. Sumber: WP-joss ("originated at Angkringan Lek Man"; "Due to its proximity to Tugu Station, many of Angkringan Lek Man's customers were railway employees", sitasi MerahPutih 2016). Nama angkringan tidak disebut di reel.
+6. Kopi joss lalu banyak ditiru penjual lain dan menjadi minuman khas Yogyakarta. Sumber: WP-joss ("subsequently widely imitated by other vendors and became one of Yogyakarta's distinctive drinks").
+
+## edu-kopi-kerinci
+Dokumen dibuka 3 Des 2026. Fakta IG berlaku untuk kopi berindikasi geografis "Kopi Arabika Sumatera Koerintji", BUKAN klaim tentang produk kami. Produk kami hanya disebut dari brief.
+- **KEMENTAN-IG**: "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020", Biro Kerja Sama Luar Negeri, Kementerian Pertanian, hlm. 46–47: https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content
+- **SIRINOV**: Wardiana, "Peluang dan Tantangan Indikasi Geografis Kopi Indonesia", SIRINOV 6(1), 2018 (Balittri, Kementan): https://repository.pertanian.go.id/server/api/core/bitstreams/c7e2dac0-36d3-4d60-b948-e8e2de7fd547/content
+- **WP-Kerinci**: https://en.wikipedia.org/wiki/Mount_Kerinci (sumber terakhir; kalimatnya tanpa sitasi inline)
+
+1. Gunung Kerinci, 3.805 mdpl, gunung api tertinggi di Indonesia dan gunung tertinggi di Sumatra, di Kabupaten Kerinci, Jambi. Sumber: WP-Kerinci ("At 3,805 metres ... Kerinci is the highest volcano in Indonesia"; "the highest mountain in Sumatra"). Mongabay (https://mongabay.co.id/2019/02/24/harum-kopi-arabika-di-kaki-gunung-tertinggi-sumatera/) menyebut 3.805 m dpl dan julukan "Atap Sumatera" (tidak dipakai).
+2. "Kopi Arabika Sumatera Koerintji" terdaftar sebagai Indikasi Geografis, nomor ID G 000 000 058, tanggal 17 April 2017. Sumber: KEMENTAN-IG; SIRINOV (tabel IG kopi, "(17 April 2017)").
+3. Wilayah IG: Kabupaten Kerinci, Kecamatan Kayu Aro, Kayu Aro Barat, dan Gunung Tujuh. Sumber: KEMENTAN-IG ("Lokasi Pertanaman").
+4. Ditanam pada ketinggian 1.400–1.800 mdpl. Sumber: KEMENTAN-IG ("Ditanam di dataran dengan ketinggian 1.400 - 1.800 m d.p.l."). Sumber berita lain berbeda (700–1.200; 1.400–1.700), jadi reel memakai angka dokumen Kementan.
+5. Varietas: Sigararutang dan Andung Sari. Sumber: KEMENTAN-IG ("Varietas: Sigararutang, Andung Sari").
+6. Profil cita rasa IG: manis dominan, keasaman tinggi, aroma bunga (floral, lemony, chocolaty, caramel). Sumber: KEMENTAN-IG ("rasa manis yang dominan"; "Tingkat keasaman (acidity) yang tinggi"; "floral, lemony, chocolaty dan caramel").
+7. Panen besar Mei–Juli, panen kecil November–Januari. Sumber: KEMENTAN-IG.
+8. **[brief]** Single origin Kerinci kami: "Pegunungan Kerinci, Jambi", lini Reguler (Pilihan Nusantara). Proses, ketinggian, varietas, dan rasa produk kami TIDAK disebut, dan tidak diklaim berstatus IG.
+
+## edu-kopi-kintamani
+Sumber (dibuka 3 Des 2026, teks PDF dibaca langsung):
+- **FAO-Kintamani**: Surip Mawardi (ICCRI), "Advantages, constraints and key success factors in establishing origin- and tradition-linked quality signs: the case of Kintamani Bali Arabica coffee geographical indication, Indonesia", studi kasus untuk FAO, 25 Mei 2009: https://ei-ado.aciar.gov.au/sites/default/files/Mawardi(2009)AdvantagesContraintsKeySuccessFactorsEstablishingOriginKintamaniBaliArabicaCoffee_FAO.pdf
+- **Kementan-IG**: Biro Kerja Sama Luar Negeri Kementerian Pertanian, "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020" (data dari Buku Persyaratan DJKI), hlm. 111–112: https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content
+Kopi Kintamani bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja. Tidak menyebut luwak.
+
+1. Kopi Arabika Kintamani Bali tumbuh di dataran tinggi Kintamani, di lereng Gunung Batur. Sumber: Kementan-IG ("tumbuh di dataran tinggi Kintamani di lereng-lereng Gunung Batur yang berapi").
+2. Sertifikat IG diterbitkan Ditjen HKI Kemenkumham pada 5 Desember 2008; produk pertama yang dilindungi IG di Indonesia. Sumber: FAO-Kintamani ("issued by the Directorate General for Intellectual Property Rights ... on 5 December 2008. 'Kopi Arabika Kintamani Bali' is thus the first GI-protected product in Indonesia"); Kementan-IG (Nomor IG "ID G 000 000 001", tanggal register 5 Desember 2008).
+3. Ketinggian: wilayahnya dibatasi di atas 900 m; FAO menyebut 900–1.500 m (kebanyakan 1.100–1.400 m), Kementan menyebut 900–1.550 m dpl. Reel memakai "mulai sembilan ratus meter ke atas" yang cocok dengan keduanya. Sumber: FAO-Kintamani ("delimited on the basis of altitude (above 900 metres)"; "The altitude ranges from 900 to 1 500 metres above sea level"); Kementan-IG ("Ditanam di ketinggian 900 - 1.550 m dpl").
+4. Kopi biasanya tumbuh di bawah pohon naungan, terutama jeruk, pisang, dan pohon legum. Sumber: FAO-Kintamani ("usually grown under shade trees – mainly citrus, banana and perennial legume trees"); Kementan-IG ("tumbuh dibawah penaung").
+5. Petani secara tradisional berhimpun dalam subak abian, organisasi petani khas Bali di dataran tinggi. Sumber: FAO-Kintamani ("Farmers have traditionally been organized into subak abians – typical Balinese farmers' organizations found in upland areas").
+6. Dipetik tangan dan dipilih untuk mendapatkan sedikitnya 95% gelondong merah, lalu diolah dengan metode basah. Sumber: Kementan-IG ("dipilih dengan cermat untuk mendapatkan sedikitnya 95% gelondong merah. Gelondong merah ini kemudian diolah dengan metode basah").
+7. Profil rasa: asam bersih tingkat sedang sampai tinggi; aroma kuat, kadang dengan rasa buah khususnya jeruk. Sumber: Kementan-IG ("Rasa asam bersih dari tingkat sedang sampai tinggi"; "Aroma yang kuat, kadang dengan rasa buah khususnya jeruk peras"); FAO-Kintamani ("a medium to high acidity", "a fruity taste (often lemony)").
+
+Footage: ryaCvD75E94 ("Perjalanan Secangkir Kopi Bali", BaleBengong), kebun dan pengolahan di Desa Mengani, Bali (peta di menit 1:40 video menandai Mengani, dengan label Kintamani di dekatnya). Nama desa tidak disebut di layar; teks layar hanya "dataran tinggi Kintamani, Bali" pada shot lanskap.
+
+## edu-kopi-lintong
+Pengganti topik decaf (tidak ada footage CC proses dekafeinasi). Halaman dibuka 3 Des 2026. Footage: The Genuine Origin Coffee Project "Sumatra" (CC BY); bagian 0:48-1:24 diberi judul "LINTONG" di videonya sendiri, bagian 2:08-2:32 berjudul "NORTH SUMATRA". Tanpa klaim rasa, ketinggian, harga, atau merek lain.
+- **WP-cpi**: https://en.wikipedia.org/wiki/Coffee_production_in_Indonesia
+- **WP-toba**: https://en.wikipedia.org/wiki/Lake_Toba
+- **WP-gi**: https://en.wikipedia.org/wiki/Geographical_indications_in_Indonesia
+
+1. Kopi Lintong ditanam di Kecamatan (District) Lintong Nihuta, di barat daya Danau Toba. Sumber: WP-cpi ("Lintong coffee is grown in the District of Lintong Nihuta, to the south-west of Lake Toba."). Catatan: paragraf ini di WP tanpa rujukan sendiri.
+2. Danau Toba adalah kaldera raksasa dari gunung api super Toba. Sumber: WP-toba ("The lake is the massive caldera of the Toba supervolcano.").
+3. Kedalaman maksimum Danau Toba 505 meter. Sumber: WP-toba (infobox "max_depth = 505 m"); WP-cpi ("one of the deepest in the world, at 505 meters").
+4. Di dataran tinggi Sumatera Utara, kopi pertama kali ditanam dekat Danau Toba pada 1888. Sumber: WP-cpi ("In North Sumatra highlands coffee was first grown near Lake Toba in 1888").
+5. Varietas Linie S (paling umum S-288 dan S-795, dikembangkan dari Bourbon di India) ditemukan di Lintong. Sumber: WP-cpi ("Linie S – This is a group of varieties was originally developed in India, from the Bourbon cultivar. The most common are S-288 and S-795, which are found in Lintong, Aceh, Flores and other areas.").
+6. "Kopi Arabika Sumatera Lintong" terdaftar sebagai indikasi geografis Indonesia pada 21 Desember 2017. Sumber: WP-gi (tabel: "Kopi Arabika Sumatera Lintong (Sumatera Lintong Arabica Coffee) || 2017-12-21 || Domestic").
+7. Danau Toba terletak di Sumatera Utara. Sumber: WP-toba ("Lake Toba ... is a large natural lake in North Sumatra").
+
+## edu-kopi-luwak
+Halaman dibuka 3 Des 2026. Netral dan faktual; tanpa harga (WP menyebut "termahal" dan harga per kg: tidak dipakai), tanpa klaim rasa, tanpa nama merek atau produsen. Footage tidak menampilkan luwak dalam kandang; isu kesejahteraan diletakkan di atas gambar netral (hutan, biji sangrai), bukan di atas produsen di video.
+- **WP-luwak**: https://en.wikipedia.org/wiki/Kopi_luwak
+- **NatGeo-luwak**: https://www.nationalgeographic.com/animals/article/160429-kopi-luwak-captive-civet-coffee-Indonesia (Rachael Bale, 29 Apr 2016)
+
+1. Kopi luwak terdiri dari ceri kopi yang dimakan luwak (musang luwak, Paradoxurus hermaphroditus), lalu keluar bersama kotorannya dan dikumpulkan. Sumber: WP-luwak ("consists of partially digested coffee cherries, which have been eaten and defecated by the Asian palm civet"; "after being defecated with other fecal matter, they are collected").
+2. Ceri kopi mengalami fermentasi saat melewati usus luwak. Sumber: WP-luwak ("The cherries are fermented as they pass through a civet's intestines").
+3. Bijinya dibersihkan, lalu disangrai. Sumber: WP-luwak ("collected from the forest floor and cleaned"; "In the roasting process, the proteins undergo a non-enzymatic Maillard reaction").
+4. Pada abad ke-19, petani di Jawa Tengah mulai menyeduh dan minum kopi dari biji yang keluar bersama kotoran luwak, di perkebunan kopi yang dibangun Belanda. Sumber: WP-luwak ("In the 19th century, farmers in central Java started to brew and drink coffee from excreted beans collected at their plantations"; "Dutch colonialists established coffee plantations in Indonesia").
+5. Dulu bijinya dikumpulkan langsung dari kebun dan hutan. Sumber: WP-luwak ("Traditionally, excreted coffee beans were collected directly in plantations and forests.").
+6. Kini banyak luwak dikurung dan dipaksa makan ceri kopi. Sumber: WP-luwak ("an intensive farming method, in which the palm civets are kept in battery cages and are force-fed the cherries"; "some producers turned to caged production methods to increase yields").
+7. Studi 2016 (Oxford WildCRU dan World Animal Protection, jurnal Animal Welfare) atas hampir 50 luwak di kandang di 16 perkebunan di Bali: semua perkebunan yang dikunjungi gagal memenuhi syarat dasar kesejahteraan hewan. Sumber: NatGeo-luwak ("assessed the living conditions of nearly 50 wild civets held in cages at 16 plantations on Bali. The results, published Thursday in the journal Animal Welfare"; "every plantation the researchers visited failed basic animal welfare requirements").
+
+## edu-kopi-naungan
+Sumber (dibuka 3 Des 2026):
+- **BSIP-GAP**: Kementerian Pertanian, BSIP Sumatera Utara (2023), "Penerapan Good Agriculture Practices (GAP) Kopi di Sumatera Utara", bab Penanaman Naungan dan Pengelolaan Naungan: https://repository.pertanian.go.id/bitstreams/5f2d737f-37b9-4995-8e04-0ea188e1f238/download (PDF dibaca langsung).
+Topik umum budidaya; reel tidak menyebut daerah tertentu dan tidak memakai klaim kesehatan.
+
+1. Kebun kopi di Indonesia umumnya ditanami pohon penaung tetap (dasar kalimat pembuka "banyak kebun kopi ditanam di bawah pohon lain"). Sumber: BSIP-GAP ("Di Indonesia naungan tetap yang di gunakan pada umum nya: ..."; penanaman penaung dimasukkan dalam tahap persiapan lahan: "Mengajir dan menanam tanaman penaung sementara dan penaung tetap"). Diperkuat Kementan-IG (Profil IG Produk Pertanian 2020, https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content): Kintamani Bali "Pohon-pohon kopinya tumbuh dibawah penaung"; Flores Bajawa "Tanaman kopi ditanam dibawah tanaman penaung antara lain berupa tanaman dadap, sengon"; Toraja "Tanaman pelindung kopi arabika yang banyak digunakan adalah gamal, sengon dan dadap".
+2. Penaung tetap mutlak diperlukan dalam budidaya kopi berkelanjutan. Sumber: BSIP-GAP ("Penaung tetap mutlak diperlukan dalam sistem tanaman kopi berkelanjutan").
+3. Tanpa naungan, degradasi lahan lebih cepat dan keberlanjutan budidaya kopi terancam. Sumber: BSIP-GAP ("Penanaman kopi tanpa naungan akan menyebabkan percepatan degradasi lahan dan mengancam keberlanjutan budi daya kopi").
+4. Penaung tetap yang umum di Indonesia: lamtoro (Leucaena), gamal (Gliricidia), kelapa, dadap (Erythrina), cemara/kasuari (Casuarina; di reel ditulis "cemara"), sengon; di dataran tinggi juga jeruk keprok. Sumber: BSIP-GAP ("Di Indonesia naungan tetap yang di gunakan pada umum nya: lamtoro (Leucaena sp.), Gliricidia, kelapa, dadap (Erythrina sp.), Kasuari (Casuarina sp.) dan sengon"; "Di dataran tinggi jerok keprok juga di gunakan sebagai pohon naungan").
+5. Syarat pohon penaung: perakaran dalam, daun relatif kecil yang memberi cahaya menyebar (difus), leguminosa dan berumur panjang. Sumber: BSIP-GAP ("Memiliki perakaran yang dalam"; "Ukuran daun relatif kecil ... memberikan cahaya yang menyebar (diffus)"; "Termasuk leguminosa dan berumur panjang").
+6. Cabang terbawah penaung tetap diusahakan 1–2 m di atas pohon kopi untuk memperlancar peredaran udara dan masuknya cahaya. Sumber: BSIP-GAP ("Percabangan paling bawah penaung tetap ... diusahakan 1-2 m di atas pohon kopi untuk memperlancar peredaran udara dan masuknya cahaya").
+7. (Hanya catatan, tidak dipakai di VO) Populasi akhir penaung dipertahankan 400–600 pohon/ha. Sumber: BSIP-GAP.
+
+Footage: CeFJGBfxbwo (Antara, kopi di bawah tegakan pinus UB Forest Malang; dipakai bagian tanpa lower-third) dan np0RgUe7RNM (lika liku kopi, "Pohon naungan", kebun kopi di bawah pohon penaung; lokasi tidak disebut, teks layar tanpa nama daerah).
+
+## edu-kopi-sanger-aceh
+Halaman dibuka 3 Des 2026. Asal-usul sanger adalah cerita tutur; dua sumber pemerintah dipakai dan VO memakai kata "konon/ceritanya".
+- **IDTRAVEL**: https://www.indonesia.travel/au-en/travel-ideas/gastronomy/sanger (Kemenparekraf, Wonderful Indonesia)
+- **DJKN**: https://www.djkn.kemenkeu.go.id/kanwil-aceh/baca-artikel/13897/Ada-Kopi-Ada-Cerita-Lain-Kopi-Lain-Cerita-Mari-Ngopi-Kita-Bercerita.html (Kanwil DJKN Aceh, Kemenkeu)
+
+1. Sanger adalah minuman kopi khas Aceh dari campuran espresso dan susu kental manis. Sumber: IDTRAVEL ("Sanger adalah minuman kopi khas Aceh yang terbuat dari campuran espresso dan susu kental manis dengan perbandingan yang pas").
+2. Penyajiannya mirip tarik susu: kopi dan susu dikocok sampai berbusa. Sumber: IDTRAVEL ("Teknik penyajiannya mirip dengan tarik susu, di mana kopi dan susu dikocok hingga berbusa").
+3. Nama "sanger" dari "sama-sama ngerti" / "sama-sama mengerti". Sumber: IDTRAVEL; DJKN ("sama-sama ngerti" yang disingkat menjadi Sanger).
+4. Ceritanya bermula dari mahasiswa pada 1996 yang ingin minum kopi susu saat kondisi ekonomi memburuk; mereka minta kopi dengan sedikit susu dan gula. Sumber: DJKN ("bermula dari sejumlah mahasiswa pada 1996 yang hendak minum kopi susu"; "kondisi ekonomi memburuk"; kopi dicampur sedikit susu dan gula).
+5. Sanger sering disajikan di warung kopi tradisional Aceh. Sumber: IDTRAVEL.
+6. Takaran pasti tidak disebut kedua sumber, jadi reel tidak memberi rasio.
+
+## edu-kopi-toraja
+Sumber (dibuka 3 Des 2026, teks PDF dibaca langsung):
+- **Kementan-IG**: Biro Kerja Sama Luar Negeri Kementerian Pertanian, "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020" (data dari Buku Persyaratan DJKI), entri "Kopi Arabika Toraja", hlm. 160–161, di bawah Provinsi Sulawesi Selatan: https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content
+Kopi Toraja bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja.
+
+1. Kopi Arabika Toraja berasal dari Toraja, Provinsi Sulawesi Selatan, ditanam di pegunungan tinggi berbukit curam. Sumber: Kementan-IG (bab Provinsi Sulawesi Selatan; "Ditanam di pegunungan tinggi berbukit curam").
+2. Ketinggian 900–2.400 m dpl. Sumber: Kementan-IG ("dengan ketinggian 900 - 2.400 m d.p.l.").
+3. Budidaya dan pengolahan kopi arabika dilakukan turun-temurun. Sumber: Kementan-IG ("Budidaya dan pengolahan kopi arabika telah dilakukan secara turun temurun").
+4. Terdaftar sebagai Indikasi Geografis pada 9 Oktober 2013 (ID G 000 000 025), pemegang MPIG Kopi Arabika Toraja. Sumber: Kementan-IG (Nomor IG dan tanggal register).
+5. Profil cita rasa: kompleks dan seimbang, rasa asam yang baik, mutu aroma kuat; nuansa manis, cokelat, rempah, jeruk, dan aroma bunga. Sumber: Kementan-IG ("Cita rasa kompleks seimbang. Rasa asam yang baik. Mutu aroma yang kuat. Memiliki nuansa rasa manis, rasa coklat, rasa rempah, rasa jeruk dan aroma bunga").
+Tidak dipakai: terasering dan pohon pelindung (gamal, sengon, dadap), karena tidak ada footage CC kebun Toraja yang memperlihatkannya; HS basah/giling basah (topik F1).
+
+Footage: 3QiyroK1uI0 (Desa Kete Kesu, Toraja Utara, drone dan darat, Kenny Dupe) dan JR4yItd4ot4 ("Toraja, South Sulawesi", rkarl tsubiantoro; urutan kopi: ceri, biji, sangrai tradisional, cangkir; lanskap awan di pegunungan).
+
+## edu-kopi-turki-cezve
+Halaman dibuka 3 Des 2026.
+- **UNESCO**: https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645 ("Turkish coffee culture and tradition", Representative List of the Intangible Cultural Heritage of Humanity)
+- **WP-Turkish_coffee**: https://en.wikipedia.org/wiki/Turkish_coffee
+
+1. Biji yang baru disangrai digiling sampai jadi bubuk halus. Sumber: UNESCO ("The freshly roasted beans are ground to a fine powder").
+2. Bubuk kopi, air dingin, dan gula dimasukkan ke dalam panci kopi, lalu dimasak pelan di atas kompor sampai muncul busa. Sumber: UNESCO ("the ground coffee, cold water and sugar are added to a coffee pot and brewed slowly on a stove to produce the desired foam"). WP: gula "if desired", jadi VO menyebut gula sebagai bagian resep tradisional, bukan keharusan.
+3. Pancinya disebut cezve di Turki (di tempat lain sering disebut ibrik). Sumber: WP-Turkish_coffee ("a special pot called cezve in Turkey, and often called ibrik elsewhere"). VO tidak mengucapkan "cezve" (TTS), kata itu hanya di teks layar.
+4. Kopi Turki diseduh tanpa disaring; ampas ikut tersaji, sebagian mengendap di dasar cangkir. Sumber: WP-Turkish_coffee ("using very finely ground coffee beans without filtering"; "The coffee grounds remain in the coffee when served"; "some sinks to the bottom and is left").
+5. Disajikan dalam cangkir kecil, ditemani segelas air. Sumber: UNESCO ("served in small cups, accompanied by a glass of water").
+6. Tradisinya simbol keramahan dan persahabatan. Sumber: UNESCO ("a symbol of hospitality, friendship, refinement and entertainment").
+7. Budaya dan tradisi kopi Turki masuk Daftar Representatif Warisan Budaya Takbenda UNESCO tahun 2013 (sidang ke-8 komite, 8.COM). Sumber: UNESCO.
+
+## edu-kulit-tanduk
+Halaman/dokumen dibuka 3 Des 2026. Fokus hanya pada pengupasan kulit tanduk; rendemen, kadar air, kulit ari, giling basah, dan penjemuran dibahas reel lain (A23, A18, A15, F2, F19) dan tidak disebut.
+- **IAARD-2018**: Towaha dkk., "Teknologi Pengolahan Kopi: Upaya Peningkatan Mutu dan Nilai Tambah Kopi Rakyat", IAARD Press 2018: https://repository.pertanian.go.id/bitstreams/1c517bed-7f5f-4a55-87f1-8e7f6c6cd9c8/download
+- **PUSLITBANGBUN-2017**: Prastowo dkk., "Budidaya dan Pascapanen Kopi", Puslitbangbun 2017: https://repository.pertanian.go.id/bitstreams/25b13d05-d413-4c7c-971a-21e976607411/download
+- **BSIP-2023**: "Budidaya, Pascapanen dan Pengolahan Kopi Terstandar", BSIP Sumatera Selatan, Kementan 2023: https://repository.pertanian.go.id/bitstreams/5bf2625c-d3d9-4f53-8d49-7c1915e79a7d/download
+- **FAO**: https://www.fao.org/4/x6939e/X6939E01.htm (FAO, dokumen X6939E, bab Introduction)
+- **NCA-proc**: https://www.aboutcoffee.org/beans/processes/
+
+1. Di dalam buah, biji kopi dibungkus kulit buah, daging buah, lapisan lendir, kulit tanduk, dan kulit ari. Sumber: IAARD-2018 ("Biji kopi masih terlindung oleh kulit buah, daging buah, lapisan lendir, kulit tanduk dan kulit ari"). Kulit ari tidak dibahas di VO.
+2. Kulit tanduk (parchment) adalah lapisan tipis pelindung yang membungkus biji. Sumber: NCA-proc ("the parchment, a thin, protective layer wrapped around the bean"); FAO ("a parchment-like covering (the endocarp)").
+3. Setelah kulit buah dikupas mesin pulper, hasilnya kopi HS: biji yang masih terbungkus kulit tanduk. Sumber: PUSLITBANGBUN-2017 ("pengupasan kulit buah dengan mesin pengupas (pulper) tipe silinder untuk kemudian menghasilkan kopi HS, yaitu biji kopi yang masih terbungkus kulit tanduk"); IAARD-2018 ("Biji kopi HS ... adalah biji kopi berkulit tanduk (cangkang)").
+4. Kopi berkulit tanduk (parchment coffee) disimpan dalam bentuk itu sampai menjelang dikupas. Sumber: FAO ("is stored and remains in this form until shortly before hulling").
+5. Setelah kering, kulit tanduk dikupas dengan mesin huller, hasilnya kopi beras yang siap disortasi. Sumber: BSIP-2023 ("Setelah proses pengeringan, biji kopi dihilangkan kulit tanduknya dengan menggunakan mesin huller, kemudian diperoleh kopi beras yang siap disortasi"); NCA-proc ("After drying, the papery inner parchment is removed").
+6. Biji yang sudah lepas dari semua kulitnya disebut green bean, biji beras, atau ose. Sumber: IAARD-2018 ("disebut green bean atau biji beras, ose"); FAO ("the unroasted coffee beans are known as green coffee").
+7. Pada proses natural, kulit kering dan kulit tanduk dilepas sekaligus oleh mesin huller. Sumber: NCA-proc ("The dried beans are then hulled, removing the entire dried husk, including the outer layer, pulp, and parchment"); FAO ("All the outer layers of the dried cherry are removed in one step by the hulling machine").
+
+## edu-liberika
+Sumber (dibuka 3 Des 2026):
+- **Kementan-IG**: Biro Kerja Sama Luar Negeri Kementerian Pertanian, "Profil Indikasi Geografis (IG) Produk Pertanian Tahun 2020" (data dari Buku Persyaratan DJKI), entri "Kopi Liberika Rangsang Meranti" hlm. 39–40 dan "Kopi Liberika Tungkal Jambi" hlm. 42–43: https://repository.pertanian.go.id/server/api/core/bitstreams/0e436df0-123a-4c94-be62-6decd9d93734/content (PDF dibaca langsung).
+- **WP-Coffea_liberica**: https://en.wikipedia.org/wiki/Coffea_liberica (hanya untuk ciri umum spesies; Wikipedia sebagai pilihan terakhir).
+Kopi liberika bukan produk Titik Asal Kopi; reel ini edukasi jenis kopi saja. Sejarah karat daun (sudah dibahas) sengaja tidak disebut.
+
+1. Liberika (Coffea liberica) asli Afrika bagian barat dan tengah. Sumber: WP-Coffea_liberica ("native to western and central Africa (from Liberia to Uganda and Angola)").
+2. Pohonnya bisa mencapai 20 m. Sumber: WP-Coffea_liberica ("very tall, reaching up to 20 m (66 ft) high").
+3. Buah dan bijinya termasuk yang paling besar di antara jenis kopi. Sumber: WP-Coffea_liberica ("The cherries, beans, and leaves are also among the largest of all coffee varieties"); Kementan-IG (Meranti: "ukuran biji yang besar"; Tungkal: "Buah merah lebih besar dibandingkan buah kopi arabika dan robusta").
+4. Dua liberika terdaftar IG di Indonesia: Kopi Liberika Tungkal Jambi (ID G 000 000 032, 23 Juli 2015; Kabupaten Tanjung Jabung Barat) dan Kopi Liberika Rangsang Meranti (ID G 000 000 041, 2 Mei 2016; Kecamatan Rangsang Pesisir, Kabupaten Kepulauan Meranti, Riau). Sumber: Kementan-IG.
+5. Keduanya tumbuh di dataran rendah lahan gambut: Tungkal 1–10 m dpl, "hanya dapat tumbuh dan berproduksi dengan baik di lahan gambut"; Meranti 1,5–3 m dpl, "hidup di lahan gambut". Sumber: Kementan-IG. Di reel: "cuma beberapa meter di atas permukaan laut", teks layar "1–10 mdpl".
+6. Liberika Meranti: "Rasa manis (sweetness) kuat"; nilai cita rasa 80–84,24 (LIM1) dan 84,50 (LIM2), di atas batas specialty 80. Sumber: Kementan-IG. Di reel: "manis kuat, skor cupping di atas delapan puluh".
+7. Profil Liberika Tungkal Jambi mencantumkan "Rasa nangka (jackfruit)". Sumber: Kementan-IG. Hanya di caption.
+
+Footage: SZ7eXdLwO1o ("Kopi Liberika Meranti", DOKPROJECT), kebun dan pengolahan liberika di Kepulauan Meranti. Video ini punya subtitle di kiri bawah; semua shot dipotong zoom 0.75, y 0 sehingga subtitle tidak masuk. Teks layar yang menyebut Tungkal hanya ada di shot daftar IG (Tungkal & Meranti) dan shot lahan gambut (keduanya).
+
+## edu-penjemuran-kopi
+Sumber (dibuka 3 Des 2026):
+- **Kementan-TPK**: Kementerian Pertanian, buku "Teknologi Pengolahan Kopi: Upaya Peningkatan Mutu dan Nilai Tambah Kopi Rakyat", bab Pengeringan > Penjemuran (hlm. 29–30): https://repository.pertanian.go.id/bitstreams/1c517bed-7f5f-4a55-87f1-8e7f6c6cd9c8/download (PDF dibaca langsung).
+- **NCA-proc**: https://www.aboutcoffee.org/beans/processes/
+Tidak membahas natural/washed/honey (sudah ada reel-nya) dan tidak memakai angka kadar air (topik animasi A18).
+
+1. Kopi harus dikeringkan setelah diolah; bisa dijemur matahari atau dengan pengering mekanis. Sumber: Kementan-TPK ("Proses pengeringan dapat dilakukan dengan cara penjemuran di bawah sinar matahari, menggunakan pengering mekanis atau kombinasi keduanya"); NCA-proc ("the beans must be dried ...").
+2. Alas jemur: terpal plastik bersih, lantai jemur dari semen, atau yang terbaik para-para. Sumber: Kementan-TPK ("Sebagai alas penjemuran dapat menggunakan terpal plastik bersih, lantai jemur dari semen, atau yang terbaik menggunakan para-para").
+3. Para-para = meja jemur. Sumber: NCA-proc ("sun-dried by spreading them on drying tables or floors"); Kementan-TPK Gambar 15 ("Penjemuran biji kopi berkulit cangkang di atas para-para dan lantai semen"). "Ditinggikan" di VO menggambarkan meja jemur.
+4. Kopi dibolak-balik rutin setiap 1–2 jam untuk menghindari serangan jamur dan mikroba. Sumber: Kementan-TPK ("Untuk menghindari serangan jamur dan mikrob, kopi harus dibolak-balik secara rutin setiap 1–2 jam"); NCA-proc ("turned regularly").
+5. Malam hari kopi ditutup terpal yang diberi jarak dari biji supaya air embun tidak menetes ke kopi; hindarkan dari hujan. Sumber: Kementan-TPK ("Kopi ditutup pada malam hari dengan terpal ... diberikan jarak antara biji dan penutup untuk mencegah pengembunan ... tidak jatuh ke kopi"; "Hindarkan dari tetesan air atau hujan"); NCA-proc ("covered at night or during rain").
+6. Penjemuran kopi berkulit tanduk perlu ± 1–2 minggu. Sumber: Kementan-TPK ("diperlukan selama ± 1–2 minggu", bagian penjemuran kopi HS/berkulit tanduk).
+
+Footage: HfocnJ__9rQ (Inside Coffee, penjemuran di patio dan meja jemur/raised bed; lokasi tidak disebut, teks layar tanpa nama daerah) dan rtzRDPkJ0lc (penjemuran di atas terpal, Semende; video vertikal 498x1080, dipakai zoom 0.8).
+
+## edu-phin-vietnam
+Halaman dibuka 3 Des 2026. Tanpa klaim kafein/kesehatan (WP menyebut kafein robusta; tidak dipakai), tanpa merek susu.
+- **WP-vic**: https://en.wikipedia.org/wiki/Vietnamese_iced_coffee
+- **NCA-reg**: https://www.aboutcoffee.org/origins/coffee-regions-of-the-world/
+
+1. Phin adalah saringan kopi logam tradisional Vietnam. Sumber: WP-vic ("a traditional metal filter, called a phin", lead). NCA-reg ("the country has its own unique coffee brewing filter, known as the phin").
+2. Air panas dituang lewat phin berisi bubuk kopi, kopinya menetes ke gelas yang sudah berisi susu kental manis. Sumber: WP-vic ("made by pouring hot water through a traditional metal filter, called a phin, containing dark-roast robusta coffee grounds, into a small cup with sweetened condensed milk already in it").
+3. Setelah diaduk, kopinya dituang ke gelas penuh es. Sumber: WP-vic ("The contents of the cup are then stirred together and poured into a tall glass full of ice.").
+4. Cà phê sữa đá artinya kopi susu es. Sumber: WP-vic ("cà phê sữa đá, lit. 'iced milk coffee'").
+5. Susu kental manis dipakai karena di masa kolonial Prancis susu segar langka. Sumber: WP-vic ("has its origins in French colonialism"; "Due to the scarcity of fresh milk ... were forced to use the only reasonable substitute they had on hand, which was imported, shelf-stable sweetened condensed milk").
+6. Kopinya robusta sangrai gelap, yang pahitnya mengimbangi manis susu kental manis. Sumber: WP-vic ("Dark-roast robusta coffee was discovered to pair best with the condensed milk"; "the higher degree of bitterness from this specific roast and coffee variety could offset the condensed milk's sweetness").
+7. Vietnam penghasil robusta terbanyak di dunia. Sumber: NCA-reg ("Vietnam produces more robusta than any other place on Earth.").
+
+## edu-robusta-lampung
+Kopi Robusta Lampung bukan produk Titik Asal Kopi; reel ini edukasi asal kopi saja. Sengaja tidak membandingkan arabika vs robusta atau sejarah robusta 1900 (sudah dibahas di reel lain).
+
+Sumber:
+- **BPS-2023**: BPS, "Statistik Kopi Indonesia 2023", Tabel 3.3.2 dan Ulasan Ringkas 2.2 (PDF dari halaman https://www.bps.go.id/id/publication/2024/11/29/d748d9bf594118fe112fc51e/indonesian-coffee-statistics-2023.html, diunduh dan dibaca langsung 3 Des 2026).
+- **Ditjenbun**: Direktorat Jenderal Perkebunan, "Statistik Perkebunan Unggulan Nasional 2020–2022", Tabel 4.21 (robusta per provinsi 2020), 4.22 (robusta per kabupaten 2020), 4.25 (arabika per provinsi 2020): https://ditjenbun.pertanian.go.id/template/uploads/2022/08/STATISTIK-UNGGULAN-2020-2022.pdf (dibaca langsung).
+- **Pergub-Lampung**: Peraturan Gubernur Lampung Tahun 2015 tentang Tata Kelola dan Tata Niaga Kopi di Provinsi Lampung: https://jdih.lampungprov.go.id/product-hukum/provinsi/5121/pdf/tata-kelola-dan-tata-niaga-kopi-di-provinsj- (dibaca langsung).
+
+1. Kopi Lampung hampir seluruhnya robusta: tahun 2020 luas robusta perkebunan rakyat Lampung 156.458 ha (produksi 117.311 ton, 141.614 KK petani), sedangkan arabika hanya 2 ha (1 ton). Sumber: Ditjenbun Tabel 4.21 dan 4.25.
+2. Tahun 2023 produksi kopi Lampung 105.807 ton dari 152.614 ha, terbesar kedua setelah Sumatera Selatan (207.320 ton); Sumatera Utara ketiga (89.610 ton). Sumber: BPS-2023 Tabel 3.3.2. Di reel: "sekitar seratus enam ribu ton".
+3. Seluruh produksi kopi Lampung 2023 berasal dari perkebunan rakyat (kolom PBN dan PBS untuk Lampung kosong). Sumber: BPS-2023 Tabel 3.3.2.
+4. Kabupaten penghasil robusta terbesar di Lampung tahun 2020: Lampung Barat (57.930 ton), disusul Tanggamus (34.129 ton). Sumber: Ditjenbun Tabel 4.22.
+5. Kopi Robusta Lampung memegang sertifikat Indikasi Geografis tanggal 13 Mei 2014 (Nomor ID G 000000026). Sumber: Pergub-Lampung, bagian "Mengingat" butir 3 (di Pasal lain nomornya tertulis ID G 00000006; reel hanya menyebut tahun 2014).
+6. Bahan tanam kopi robusta Lampung berasal dari klon-klon unggul yang dianjurkan. Sumber: Pergub-Lampung Pasal 5 ayat (1).
+
+## edu-siphon
+Halaman dibuka 3 Des 2026. Fakta cara kerja dan sejarah alat seduh; tanpa merek, tanpa klaim rasa.
+- **WP-vac**: https://en.wikipedia.org/wiki/Vacuum_coffee_maker
+
+1. Siphon (vacuum coffee maker, vac pot) menyeduh kopi dengan dua tabung, memakai tekanan uap dan gravitasi. Sumber: WP-vac ("brews coffee using two chambers where vapor pressure and gravity produce coffee"; "also known as vac pot, siphon or syphon coffee maker", lead).
+2. Saat air di tabung bawah dipanaskan, tekanan uap mendorong air naik lewat pipa ke tabung atas. Sumber: WP-vac ("heating and cooling the lower vessel changes the vapor pressure of water in the lower, first pushing the water up into the upper vessel"; "the remaining water is pushed up through the siphon tube (C) into the upper vessel (D)").
+3. Kopi diseduh di tabung atas. Sumber: WP-vac ("into the upper vessel, where the coffee is brewed"; "Coffee grounds are added to the water in the upper chamber").
+4. Setelah api/panas diangkat, tekanan di tabung bawah turun dan kopi tertarik turun ke tabung bawah, ampasnya tertinggal di atas. Sumber: WP-vac ("the heat is removed and the pressure in the lower vessel decreases ... the brewed coffee is pulled into the lower vessel ..., leaving the coffee grounds in the upper vessel").
+5. Saringannya bisa batang kaca, atau saringan dari logam, kain, kertas, atau nilon. Sumber: WP-vac ("the filter can be either a glass rod or a screen made of metal, cloth, paper, or nylon").
+6. Ditemukan Johann Nörrenberg pada 1827. Sumber: WP-vac ("invented by Johann Nörrenberg in 1827", sitasi Nörrenberg 1827, Zeitschrift für Physik und Mathematik).
+7. Masih populer di sebagian Asia, termasuk Jepang dan Taiwan. Sumber: WP-vac ("remain popular in some parts of Asia, including Japan and Taiwan", sitasi Wall Street Journal 2009).
+
+## edu-sortir-biji-hijau
+Pengganti topik grinder-burr-vs-blade (tidak ada footage CC yang jujur). Halaman dibuka 3 Des 2026. Ini sortir biji hijau di dry mill, bukan sortir apung ceri. Tanpa klaim mutu produk sendiri atau merek lain.
+- **WP-cp**: https://en.wikipedia.org/wiki/Coffee_production (bagian "Dry milling" / "Cleaning and sorting"; sumber yang dikutip WP: ITC 2023, Brando 2012 dalam Wintgens, ICO)
+
+1. Tahap akhir pengolahan (mengupas sisa kulit kering, membersihkan, menyortir) dijalani kopi proses basah maupun kering, biasanya di pabrik khusus dan tidak lama sebelum ekspor; di dunia dagang disebut dry milling. Sumber: WP-cp ("Wet- and dry-processed coffee alike go through them, usually at a dedicated plant and not long before export"; "In the trade they are more often called dry milling").
+2. Pembersihan dengan udara membuang debu, serpihan kulit, dan material ringan lain; setelah itu biji disortir menurut ukuran, berat jenis (densitas), dan warna. Sumber: WP-cp ("Air cleaning removes dust, husk fragments and other light material, after which the beans are sorted by size, by density and by color.").
+3. Ukuran dipisah lebih dulu, di saringan datar atau saringan silinder berputar. Sumber: WP-cp ("Size is separated first, on flat screens or on rotating cylindrical ones").
+4. Langkah itu juga memisahkan peaberry (biji bulat, satu biji per ceri) dari biji pipih biasa; peaberry sekitar sepersepuluh panen biasa. Sumber: WP-cp ("separating the ordinary flat beans, which grow two to a cherry, from the rounded peaberries that form where a cherry carries a single seed; peaberries are around a tenth of a typical crop").
+5. Berat jenis dipisah dengan mesin: di catador, aliran udara membawa material ringan dan cacat keluar, biji sehat yang lebih berat turun ke bawah. Sumber: WP-cp ("A catador is a tall, narrow column through which air is blown or drawn upward: light and defective material is carried up ... while the heavier sound beans descend and leave at the bottom").
+6. Langkah terakhir sortir warna: memisahkan biji cacat dari yang sehat menurut tampilannya, dengan tangan (pekerja memungut biji yang warnanya menyimpang) atau secara optik dengan mesin. Sumber: WP-cp ("The last step is color sorting, which separates defective beans from sound ones by appearance ... It may be done by hand, teams of workers picking discolored beans out of the stream, or optically by machine.").
+7. Mesin sortir optik mendeteksi biji cacat lewat kecerahan atau warna, lalu semburan udara bertekanan melontarkan biji yang ditolak. Sumber: WP-cp ("sensors calibrated to detect defective beans by brightness or color, and a jet of compressed air ejects each rejected bean from the stream").
+8. Sortir akhir dengan tangan atau mesin sangat ditentukan oleh biaya tenaga kerja. Sumber: WP-cp ("Whether the final sorting is done by hand or by machine depends largely on the cost of labor."). (Hanya di caption.)
+
+## edu-upacara-kopi-etiopia
+Halaman dibuka 3 Des 2026. **Sumber lemah**: hanya Wikipedia (tidak ditemukan halaman kedutaan/universitas yang bisa dibuka). Kalimat yang dipakai bersitasi kecuali ditandai.
+- **WP-CC**: https://en.wikipedia.org/wiki/Coffee_ceremony_of_Ethiopia_and_Eritrea
+
+1. Biji kopi hijau disangrai di wajan di atas api terbuka. Sumber: WP-CC ("roasting the green coffee beans over an open flame in a pan", sitasi [2][3]).
+2. Aroma sangrainya ikut dinikmati tamu sebagai bagian dari jamuan. Sumber: WP-CC (sitasi [2]).
+3. Biji ditumbuk dengan mukecha, lumpang dan alu kayu tradisional. Sumber: WP-CC ("a mukecha, a traditional wooden mortar and pestle", sitasi [3]).
+4. Diseduh dalam jebena, teko tanah liat tradisional berisi air mendidih. Sumber: WP-CC ("a traditional clay pot, which contains boiling water", sitasi [3]).
+5. Kopi dituang dari ketinggian sekitar satu kaki tanpa berhenti sampai tiap cangkir penuh. Sumber: WP-CC ("from a height of one foot without stopping until each cup is full", sitasi [3]).
+6. Disajikan tiga putaran; dalam bahasa Amhara disebut abol, tona, dan baraka. Sumber: WP-CC (sitasi [4]).
+7. Bisa disertai dupa, dan camilan seperti popcorn atau kacang. Sumber: WP-CC (dupa sitasi [4]; camilan sitasi [3]).
+8. Biasanya dipimpin perempuan tuan rumah dan dianggap sebuah kehormatan; tujuannya berkumpul dengan keluarga, tetangga, atau tamu. Sumber: WP-CC ("typically performed by the woman of the household and is considered an honor", sitasi [1]; tujuan berkumpul tanpa sitasi).
+
+## edu-varietas-geisha
+Halaman dibuka 3 Des 2026. Harga lelang sengaja tidak disebut (aturan: tanpa harga).
+- **WCR-gei**: https://varieties.worldcoffeeresearch.org/varieties/geisha-panama (World Coffee Research, "Geisha (Panama)")
+
+1. Awalnya dikumpulkan dari hutan kopi di Etiopia pada 1930-an, di wilayah dekat gunung yang dalam bahasa Inggris paling sering ditulis "Gesha". Sumber: WCR-gei ("originally collected from coffee forests in Ethiopia in the 1930s"; "in a region close to a mountain ... most commonly rendered in English as Gesha").
+2. Ejaan Geisha dan Gesha sering dipakai bergantian. Sumber: WCR-gei ("The spellings Geisha and Gesha are often used interchangeably").
+3. Dikirim ke stasiun riset Lyamungu di Tanzania, lalu tercatat di CATIE, Kosta Rika, tahun 1953 sebagai aksesi T2722. Sumber: WCR-gei.
+4. Disebarkan ke Panama lewat CATIE pada 1960-an karena dikenal toleran terhadap karat daun. Sumber: WCR-gei ("recognized for tolerance to coffee leaf rust"; "distributed throughout Panama via CATIE in the 1960s").
+5. Cabangnya rapuh dan kurang disukai petani, jadi awalnya tidak banyak ditanam. Sumber: WCR-gei ("the plant's branches were brittle and not favored by farmers so it was not widely planted").
+6. Mulai terkenal tahun 2005, ketika keluarga Peterson dari Boquete, Panama, mengikutkannya ke kompetisi "Best of Panama" dan mendapat nilai sangat tinggi. Sumber: WCR-gei ("came to prominence in 2005"; "received exceptionally high marks"). Bagian rekor harga lelang tidak dipakai.
+7. Dikenal dengan aroma floral, melati, dan mirip persik yang lembut. Sumber: WCR-gei ("known for its delicate floral, jasmine, and peach-like aromas").
+8. Kualitasnya sangat tinggi di dataran tinggi. Sumber: WCR-gei ("exceptionally high quality at high altitudes").
+9. Banyak kopi yang disebut "Geisha" tidak punya genetika Geisha Panama. Sumber: WCR-gei ("often applied to other coffees that do not share the distinct genetics of Panamanian Geisha").
+10. Tanaman berperawakan tinggi (stature: Tall). Sumber: WCR-gei.
