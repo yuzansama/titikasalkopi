@@ -655,6 +655,44 @@ export const singleOriginBeans: SingleOriginBean[] = [
     status: managedStatus("blueberry-infused"),
     searchTerms: ["kopi Blueberry Infused", "kopi Jawa Tengah", "arabica Jawa Tengah"],
   },
+
+  /* --- Dua varian infused baru, dijual mulai 15 Desember 2026 (owner) --- */
+  {
+    id: "peach-infused",
+    slug: "peach-infused",
+    name: "Peach Infused",
+    tier: "reguler",
+    origin: null,
+    // Sama seperti Blueberry Infused: owner hanya menyebut provinsi.
+    region: null,
+    province: "Jawa Tengah", // owner, 15 Des 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("peach-infused"),
+    searchTerms: ["kopi Peach Infused", "kopi Jawa Tengah", "arabica Jawa Tengah"],
+  },
+  {
+    id: "guava-infused",
+    slug: "guava-infused",
+    name: "Guava Infused",
+    tier: "reguler",
+    origin: null,
+    // Sama seperti Blueberry Infused: owner hanya menyebut provinsi.
+    region: null,
+    province: "Jawa Tengah", // owner, 15 Des 2026
+    process: null,
+    altitudeMasl: null,
+    varietals: null,
+    tastingNotes: null,
+    image: null,
+    hasMiniPack: false,
+    status: managedStatus("guava-infused"),
+    searchTerms: ["kopi Guava Infused", "kopi Jawa Tengah", "arabica Jawa Tengah"],
+  },
 ];
 
 /* ------------------------------------------------------------------ */

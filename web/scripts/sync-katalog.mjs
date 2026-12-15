@@ -88,6 +88,9 @@ const OPTIONAL_STOCK_SLUGS = [
   "yellow-bourbon",
   "solok-honey-wash",
   "blueberry-infused",
+  // Owner, 15 Des 2026.
+  "peach-infused",
+  "guava-infused",
 ];
 
 /** Seluruh slug yang dikenali tab "stok", wajib maupun opsional. */

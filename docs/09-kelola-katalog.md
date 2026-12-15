@@ -75,11 +75,14 @@ Kolom `keterangan` untuk Anda sendiri; isinya diabaikan sistem. Keenam belas bar
 | kunci | keterangan | harga |
 |---|---|---|
 | single.blueberry-infused.pack1 | Blueberry Infused, 1 pack 200 gr | 170000 |
+| single.peach-infused.pack1 | Peach Infused, 1 pack 200 gr | 170000 |
+| single.guava-infused.pack1 | Guava Infused, 1 pack 200 gr | 170000 |
 
 - Baris ada → biji itu memakai harga ini di halaman produk, kartu katalog, keranjang, dan pesan WhatsApp. Batas wajarnya sama dengan harga lain (Rp10.000 sampai Rp5.000.000).
 - Baris tidak ada → biji itu memakai harga tiernya. Sinkronisasi tetap berjalan. Akibatnya: **menghapus barisnya berarti biji itu kembali ke harga tier.**
 - Hanya kemasan 200 gr (`.pack1`) yang bisa diberi harga per biji. Slug yang salah ketik, atau `.pack3`/`.mini1` per biji, ditolak sebagai "tidak dikenali kode".
 - Owner, 30 November 2026: **Blueberry Infused Rp170.000 per 200 gr**; single origin lain tetap harga tier. Baris di atas wajib ada di sheet — tanpa itu sinkronisasi malam mengembalikan Blueberry ke Rp150.000.
+- Owner, 15 Desember 2026: **Peach Infused dan Guava Infused juga Rp170.000 per 200 gr**. Kedua barisnya wajib ada di sheet dengan alasan yang sama.
 
 > **Perubahan 11 November 2026.** BOLD dan BRIGHT sekarang dijual sebagai satu blend dalam kemasan 100 gr, 200 gr, dan 1 kg. Kunci rasio BOLD (`houseblend.bold-70-30` dan seterusnya) serta `houseblend.bright-signature`/`houseblend.bright-reguler` **dihapus**; ganti delapan baris itu di tab `harga` dengan delapan kunci baru di atas. Kemasan 1 kg punya dua harga: `.kg` tampil dicoret, `.kg.promo` yang ditagih. Isi keduanya sama bila tidak sedang promo — harga coret hilang dengan sendirinya. Di tab `stok`, single origin dan `full-robusta` ditandai `out-of-stock`.
 
@@ -112,7 +115,7 @@ Begitu pula kemasan 100 gr: ia wajib lebih murah daripada kemasan 200 gr.
 
 Hanya dua nilai yang diterima: `available` dan `out-of-stock`. Kesebelas baris wajib ada.
 
-**Lima baris opsional (sejak 30 November 2026).** Lima single origin baru dijual mulai tanggal itu. Baris mereka **boleh** ditambahkan ke tab `stok`, dan sebaiknya ditambahkan:
+**Tujuh baris opsional.** Lima single origin baru dijual mulai 30 November 2026; Peach Infused dan Guava Infused menyusul 15 Desember 2026. Baris mereka **boleh** ditambahkan ke tab `stok`, dan sebaiknya ditambahkan:
 
 | slug | status |
 |---|---|
@@ -121,8 +124,10 @@ Hanya dua nilai yang diterima: `available` dan `out-of-stock`. Kesebelas baris w
 | yellow-bourbon | available |
 | solok-honey-wash | available |
 | blueberry-infused | available |
+| peach-infused | available |
+| guava-infused | available |
 
-Selama barisnya belum ada, situs menganggap kopinya **tersedia** dan sinkronisasi tetap berjalan. Akibatnya: untuk menandai salah satunya kosong, isi `out-of-stock` — **menghapus barisnya berarti kembali "tersedia"**, bukan kosong. Setelah kelima baris ada di sheet, pengembang bisa menjadikannya wajib (`REQUIRED_STOCK_SLUGS` di `web/scripts/sync-katalog.mjs`).
+Selama barisnya belum ada, situs menganggap kopinya **tersedia** dan sinkronisasi tetap berjalan. Akibatnya: untuk menandai salah satunya kosong, isi `out-of-stock` — **menghapus barisnya berarti kembali "tersedia"**, bukan kosong. Setelah ketujuh baris ada di sheet, pengembang bisa menjadikannya wajib (`REQUIRED_STOCK_SLUGS` di `web/scripts/sync-katalog.mjs`).
 
 ### Tidak ada tab ketiga
 

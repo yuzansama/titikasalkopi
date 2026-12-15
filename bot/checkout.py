@@ -152,7 +152,8 @@ TEMPLATE = ("Halo kak, biar pesanannya cepat diproses, isi template ini ya:\n\nN
 LINE_WORDS = {"bold": "bold", "bright": "bright", "oelbiteno": "oelbiteno", "abmisibil": "abmisibil", "sabin": "sabin",
               "pyramid": "pyramid", "peneli": "peneli", "tiom": "gn-tiom", "tilu": "gunung-tilu", "palimping": "palimping",
               "kersamanah": "kersamanah-anaerob", "yellow": "yellow-bourbon", "manglayang": "manglayang-honey",
-              "sindoro": "sindoro", "blueberry": "blueberry-infused", "kerinci": "kerinci", "solok": "solok-honey-wash",
+              "sindoro": "sindoro", "blueberry": "blueberry-infused", "peach": "peach-infused",
+              "guava": "guava-infused", "kerinci": "kerinci", "solok": "solok-honey-wash",
               "pondok": "pondok-baru"}
 FIELDS = {"nama": "name", "no hp": "phone", "hp": "phone", "nomor hp": "phone", "no wa": "phone", "alamat lengkap": "addr",
           "alamat": "addr", "kecamatan / kode pos": "area", "kecamatan/kode pos": "area", "kecamatan": "area",

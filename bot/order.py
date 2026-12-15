@@ -65,14 +65,17 @@ BEANS = {
     "manglayang-honey": ("Manglayang Honey", "reguler", "Jawa Barat"),
     "sindoro": ("Sindoro", "reguler", "Gunung Sindoro, Jawa Tengah"),
     "blueberry-infused": ("Blueberry Infused", "reguler", "Jawa Tengah"),
+    "peach-infused": ("Peach Infused", "reguler", "Jawa Tengah"),   # owner, 15 Dec 2026
+    "guava-infused": ("Guava Infused", "reguler", "Jawa Tengah"),
     "kerinci": ("Kerinci", "reguler", "Pegunungan Kerinci, Jambi"),
     "solok-honey-wash": ("Solok Honey & Wash", "reguler", "Solok, Sumatera Barat"),
     "pondok-baru": ("Pondok Baru", "reguler", "Bener Meriah, Aceh"),
 }
 PO = " (pre-order)"
-# Beans priced on their own sheet key instead of the tier's (owner, 30 Nov 2026: Blueberry Infused Rp170.000 / 200 gr).
+# Beans priced on their own sheet key instead of the tier's (owner, 30 Nov 2026: Blueberry Infused Rp170.000 / 200 gr;
+# 15 Dec 2026: Peach and Guava Infused the same).
 # Until the key is in the catalog the bean is left off the buttons, never sold at the tier price.
-OWN_PRICE = {"blueberry-infused"}
+OWN_PRICE = {"blueberry-infused", "peach-infused", "guava-infused"}
 for _slug, (_name, _tier, _) in BEANS.items():
     VARIANTS[f"{_slug}-200g"] = (_name, _slug, "Kemasan 200 gr", "pack",
                                  f"single.{_slug if _slug in OWN_PRICE else _tier}.pack1", None)
@@ -236,15 +239,17 @@ def _check():
           '    bright: "available",\n  },\n')
     cat = parse_managed(ts)
     assert cat["harga"]["houseblend.bold.kg.promo"] == 300_000 and cat["stok"]["pondok-baru"] == "out-of-stock"
-    bb = "blueberry-infused-200g"   # own price key, not in this catalog: hidden, never sold at the tier price
-    assert on_sale(cat) == [v for v in VARIANTS if v != bb]
+    bb = "blueberry-infused-200g"
+    own_ids = {f"{s}-200g" for s in OWN_PRICE}   # no own price in this catalog: hidden, never sold at the tier price
+    assert on_sale(cat) == [v for v in VARIANTS if v not in own_ids]
     assert on_sale({"harga": cat["harga"], "stok": {"bold": "out-of-stock"}}) == [
-        v for v in VARIANTS if "bold" not in v and v != bb]
+        v for v in VARIANTS if "bold" not in v and v not in own_ids]
     own = valid_catalog({**cat["harga"], "single.blueberry-infused.pack1": 170_000}, cat["stok"])
     assert bb in on_sale(own) and lines_of({bb: 1}, own)[0][3] == 170_000
+    assert "peach-infused-200g" not in on_sale(own)   # each needs its own key
     assert lines_of({"yellow-bourbon-200g": 1}, own)[0][3] == 150_000   # others keep the tier price
     assert "sabin-200g" in on_sale(cat) and cat["stok"]["sabin"] == "out-of-stock"   # pre-order ignores stock
-    assert len(BEANS) == 16 and all(VARIANTS[f"{b}-200g"][4].endswith(".pack1") for b in BEANS)
+    assert len(BEANS) == 18 and all(VARIANTS[f"{b}-200g"][4].endswith(".pack1") for b in BEANS)
     so = message("TAK-261124-K7Q2", lines_of({"solok-honey-wash-200g": 2}, cat), "")
     assert "1. Solok Honey & Wash (Single Origin, Reguler)\n   Varian: Kemasan 200 gr (pre-order)\n" in so
     assert "Jumlah: 2 pack x Rp150.000\n   Subtotal: Rp300.000" in so

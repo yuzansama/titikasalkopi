@@ -37,6 +37,7 @@ Sejak 30 November 2026 bertambah **empat**: `gunung-tilu`, `manglayang-honey`,
 `yellow-bourbon`, dan `blueberry-infused`, single origin baru yang belum punya
 artwork. (`solok-honey-wash` memakai ilustrasi Solok di
 `web/src/images/solok/`.) Berkasnya salinan `sindoro.svg` dengan nama diganti.
+15 Desember 2026: `peach-infused` dan `guava-infused`, dengan cara yang sama.
 
 > **Utang mutu yang disengaja, 10 September 2026.** Empat gambar terakhir
 > (`oelbiteno`, `pyramid`, `palimping`, `kerinci`) BUKAN berasal dari kartu

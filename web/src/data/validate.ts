@@ -23,7 +23,8 @@ const VALID_TIERS: readonly Tier[] = ["signature", "reguler"];
 /** Hitungan pagar dari brand brief (V-15). */
 // 8 -> 13 pada 30 Nov 2026: Gunung Tilu, Manglayang Honey, Yellow Bourbon,
 // Solok Honey & Wash, dan Blueberry Infused mulai dijual (owner).
-export const EXPECTED_SINGLE_ORIGIN_COUNT = 13;
+// 13 -> 15 pada 15 Des 2026: Peach Infused dan Guava Infused (owner).
+export const EXPECTED_SINGLE_ORIGIN_COUNT = 15;
 export const EXPECTED_HOUSEBLEND_LINE_COUNT = 3;
 export const EXPECTED_HOUSEBLEND_VARIANT_COUNT = 8;
 
