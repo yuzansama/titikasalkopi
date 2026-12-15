@@ -50,6 +50,7 @@ LABELS = {   # event: what it means, in the order the summary prints them
     "checkout_pickup": "checkout ambil sendiri / janjian dipilih",
     "pickup_done": "pesanan ambil sendiri diserahkan",
     "manual_qr": "admin: QR bayar manual dibuat",
+    "qr_static": "QR tanpa nominal diminta (misal myBCA)",
 }
 
 

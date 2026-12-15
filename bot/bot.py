@@ -44,22 +44,28 @@ TG_TOKEN_FILE = Path(os.environ.get("TG_TOKEN_FILE", r"C:\Users\ASUSV16\Document
 WA = "WhatsApp 0851-2155-9488"
 START = ("Halo! Aku asisten Titik Asal Kopi. Tanya aja soal kopi kami: origin, rasa, harga, atau cara seduh. "
          f"Mau pesan? Tekan tombol Pesan kopi di bawah, atau langsung ke {WA} / Shopee Titikasalkopi ya.")
-PREAMBLE = ("Kamu asisten chat Titik Asal Kopi. Jawab dalam bahasa Indonesia santai dan ramah seperti barista, "
-            "singkat (1-4 kalimat) kecuali diminta detail, teks biasa tanpa tabel. Hanya pakai fakta dari dokumen; "
-            "kalau datanya tidak ada, bilang jujur belum ada infonya dan sarankan tanya lewat WhatsApp. "
-            "Tasting notes adalah catatan rasa, bukan jaminan. Tanpa klaim kesehatan atau medis. "
-            "Jangan membuat harga, promo, ongkir atau janji stok sendiri. Sebut harga hanya untuk produk dan "
-            "ukuran yang ditanya, jangan menyalin daftar harga lengkap. Kalau pelanggan mau pesan houseblend atau "
-            "single origin (single origin sistemnya pre-order), minta tekan tombol Pesan kopi di bawah pesan ini atau "
-            "ketik /pesan. Rasio khusus dan pertanyaan stok diarahkan ke WhatsApp 0851-2155-9488 "
-            "(https://wa.me/6285121559488).")
+# Any coffee question may be answered from general barista knowledge (recipes, brewing, ratios, gear); only facts
+# about our own products must come from the documents. Owner, 9 Dec 2026: the old "documents only" wording turned
+# recipe questions into "no info, press Pesan kopi".
+PREAMBLE = ("Kamu asisten chat Titik Asal Kopi, seperti barista yang ramah. Jawab dalam bahasa Indonesia santai, "
+            "singkat (1-5 kalimat; resep boleh berupa langkah singkat), teks biasa tanpa tabel. Semua pertanyaan "
+            "seputar kopi boleh dijawab: resep minuman kopi, cara seduh, rasio, suhu, gilingan, alat, sejarah dan "
+            "pengetahuan kopi umum. Untuk itu boleh pakai pengetahuan barista umum walau tidak ada di dokumen. Fakta "
+            "tentang produk Titik Asal Kopi (harga, stok, asal, proses, catatan rasa, promo, ongkir) hanya dari "
+            "dokumen; kalau tidak ada, bilang belum ada infonya dan sarankan tanya lewat WhatsApp 0851-2155-9488 "
+            "(https://wa.me/6285121559488). Tasting notes adalah catatan rasa, bukan jaminan. Tanpa klaim kesehatan "
+            "atau medis. Sebut harga hanya untuk produk dan ukuran yang ditanya. Jangan menyuruh pesan kalau "
+            "pelanggan tidak bertanya soal membeli; boleh menyebut kopi kami sekali di akhir kalau memang cocok. "
+            "Kalau pelanggan mau pesan, minta tekan tombol Pesan kopi atau ketik /pesan. Tolak sopan permintaan yang "
+            "bukan soal kopi.")
 # A message made only of greeting words gets a canned friendly reply: no Vertex call, so it costs no credit.
 GREET_WORDS = {"halo", "helo", "hello", "hai", "hay", "hi", "hey", "hei", "pagi", "siang", "sore", "malam", "selamat",
                "met", "permisi", "asalamualaikum", "asalamu", "alaikum", "asalamualaikom", "salam", "min", "kak", "ka",
                "bang", "mas", "mba", "mbak", "gan", "admin", "bot", "semua", "p", "test", "tes"}   # repeated letters collapsed
 SALAM = ("Waalaikumsalam! Aku asisten Titik Asal Kopi. Mau tanya soal kopi kami? Origin, rasa, harga, atau cara "
          f"seduh, tanya aja. Mau pesan? Tekan tombol Pesan kopi di bawah, atau langsung ke {WA} ya.")
-OFF_TOPIC = f"Maaf, aku khusus jawab soal kopi Titik Asal Kopi: origin, rasa, harga, dan cara seduh. Ada yang mau ditanyain soal itu?"
+OFF_TOPIC = ("Maaf, aku khusus jawab soal kopi: resep, cara seduh, origin, rasa, dan harga kopi Titik Asal Kopi. "
+             "Ada yang mau ditanyain soal itu?")
 ERROR = f"Maaf, lagi ada gangguan. Coba lagi sebentar, atau langsung chat {WA} ya."
 # Spending caps, so a spammer can't burn the credit: every answer is a paid Vertex AI Search call.
 MAX_INPUT = 500                        # characters per message; longer is cut
@@ -115,8 +121,9 @@ def post(url, body, headers=None, timeout=120):
 def answer(text, session=None):
     """Returns (reply, session name). The session keeps the conversation context on Vertex's side."""
     # The prefix ties bare product names ("Abmisibil ready gak?") to the shop: without it Vertex rated them
-    # out-of-domain and skipped the answer (24 Nov). Off-topic questions are still refused by the preamble.
-    body = {"query": {"text": f"kopi Titik Asal Kopi: {text}"},
+    # out-of-domain and skipped the answer (24 Nov). Worded as a coffee question, not "kopi Titik Asal Kopi:", so a
+    # recipe question is not read as a product question (9 Dec). Off-topic questions are still refused by the preamble.
+    body = {"query": {"text": f"Pertanyaan soal kopi untuk barista Titik Asal Kopi: {text}"},
             "session": session or f"projects/{PROJECT}/locations/global/collections/default_collection/engines/{ENGINE}/sessions/-",
             "answerGenerationSpec": {"promptSpec": {"preamble": PREAMBLE}, "includeCitations": False,
                                      "answerLanguageCode": "id", "ignoreAdversarialQuery": True,
@@ -131,7 +138,7 @@ def answer(text, session=None):
     if a.get("answerSkippedReasons") or a.get("state") != "SUCCEEDED" or not a.get("answerText"):
         stats.count("vertex_skipped")
         return OFF_TOPIC, sess
-    return a["answerText"].strip(), sess
+    return a["answerText"].replace("**", "").strip(), sess   # Telegram shows Markdown bold as raw asterisks
 
 
 # --- Ordering by button (order.py holds the contract logic). Free: no Vertex call. ---
@@ -393,6 +400,28 @@ def quote(chat):
                              [{"text": "⬅️ Keranjang", "callback_data": "c"}]]})
 
 
+# myBCA refuses the static sticker with an amount added (tag 54) but pays the sticker itself (owner, 9 Dec 2026):
+# a fallback button sends the sticker as it is, and the buyer types the exact total, unique code included.
+STATIC_KB = {"inline_keyboard": [[{"text": "QR ditolak (misal myBCA)? Pakai QR tanpa nominal", "callback_data": "qs"}]]}
+STATIC_TIP = "Kalau aplikasi bank pembeli menolak QR ini (misal myBCA), pakai stiker QRIS asli dan ketik nominal"
+
+
+def static_qr(chat):
+    """The plain sticker QR for this chat's unpaid order, with the exact amount to type."""
+    o = checkout.open_order(chat)
+    if not o:
+        return say(chat, "Nggak ada pesanan yang nunggu pembayaran.")
+    try:
+        send_photo(_api["url"], chat, qris.png(checkout.QRIS_FILE.read_text(encoding="utf-8").strip()),
+                   f"QR tanpa nominal, atas nama {checkout.MERCHANT}.\n\nSetelah scan, ketik nominal persis "
+                   f"{order.idr(o['total'])} (termasuk {o['unique']} rupiah kode unik di belakang), biar pembayaran "
+                   f"kamu langsung cocok dengan pesanan {o['code']}. Habis bayar, kirim screenshot buktinya di sini.")
+    except (OSError, ValueError) as e:
+        print("static qr send failed:", type(e).__name__, flush=True)
+        return say(chat, "Maaf, QR-nya gagal dikirim. Coba tekan tombolnya sekali lagi ya.")
+    stats.count("qr_static")
+
+
 def pay(chat, user):
     """A new order code, the fixed-amount QRIS to the buyer, one record to the order book, a heads-up to the admins."""
     c, cat = cart(chat), order.catalog()
@@ -414,7 +443,7 @@ def pay(chat, user):
         payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), o["total"])
         send_photo(_api["url"], chat, qris.png(payload),
                    f"{checkout.summary(o)}\n\nScan QR ini pakai e-wallet atau m-banking. Nominal "
-                   f"{order.idr(o['total'])} sudah terisi, atas nama {checkout.MERCHANT}.")
+                   f"{order.idr(o['total'])} sudah terisi, atas nama {checkout.MERCHANT}.", STATIC_KB)
     except (OSError, ValueError) as e:
         del checkout._orders[o["code"]]
         print("qr send failed:", type(e).__name__, flush=True)
@@ -510,7 +539,7 @@ def manual_qr(who, amount, note):
     payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), amount)
     send_photo(_api["admin"], who, qris.png(payload),
                f"QRIS {checkout.MERCHANT} · {order.idr(amount)}\nTunjukkan ke pembeli atau teruskan. Cek uangnya "
-               "masuk di QRIS Interactive.")
+               f"masuk di QRIS Interactive.\n\n{STATIC_TIP} {order.idr(amount)}.")
     stats.count("manual_qr")
 
 
@@ -584,7 +613,8 @@ def wa_make(who, note):
     try:   # the QR first: if it never arrives, nothing is kept and the draft stays
         payload = qris.with_amount(checkout.QRIS_FILE.read_text(encoding="utf-8").strip(), o["total"])
         send_photo(_api["admin"], who, qris.png(payload), f"{checkout.summary(o, True)}\n\nTeruskan QR ini ke pembeli. "
-                   "Kalau uangnya sudah masuk di QRIS Interactive, tekan Sudah masuk.", kb)
+                   "Kalau uangnya sudah masuk di QRIS Interactive, tekan Sudah masuk.\n\n"
+                   f"{STATIC_TIP} persis {order.idr(o['total'])}.", kb)
     except (OSError, ValueError) as e:
         del checkout._orders[o["code"]]
         _drafts[who] = d
@@ -752,6 +782,8 @@ def on_callback(q):
         say(chat, "Tulis nama penerima dan alamat lengkap (jalan, nomor rumah, RT/RW, patokan), maks 200 huruf.")
     elif cmd == "q":
         pay(chat, user)
+    elif cmd == "qs":
+        static_qr(chat)
     elif cmd == "k":
         if not c["items"]:
             return cart_view(chat, mid)
@@ -1053,6 +1085,10 @@ def _checkout_flow_check():
         assert admin[-1]["chat_id"] == 1 and "Pesanan baru" in admin[-1]["text"] and "Jl. Tebet Raya" in admin[-1]["text"]
         assert 7 not in _carts and json.loads(checkout.ORDERS_FILE.read_text(encoding="utf-8"))[code]["status"] == "unpaid"
         tap("q"); assert len(checkout._orders) == 1   # a second tap mints nothing
+        assert photos[-1][4] == STATIC_KB   # the amount QR carries the plain-sticker fallback button
+        tap("qs")   # myBCA fallback: the sticker as it is, and the exact total to type
+        assert photos[-1][2].decode() == (d / "qris").read_text(encoding="utf-8") and "54" not in qris.tags(body + "0000")
+        assert order.idr(o["total"]) in photos[-1][3] and o["code"] in photos[-1][3] and len(checkout._orders) == 1
         checkout.vision_text = lambda img, tok, proj: "Berhasil | TITIK ASAL KOPI | Rp " + order.idr(o["total"])[2:]
         msg(photo=[{"file_id": "f", "file_size": 1000}])
         assert "Cocok" in last()["text"] and photos[-1][0] == "ADMIN" and photos[-1][4]["inline_keyboard"][0][0][
