@@ -125,6 +125,9 @@ const PUBLIC_ROUTES = [
   "produk/yellow-bourbon",
   "produk/solok-honey-wash",
   "produk/blueberry-infused",
+  // Dijual sejak 15 Des 2026.
+  "produk/peach-infused",
+  "produk/guava-infused",
   // `segera-hadir/solok` BUKAN rute publik lagi sejak 30 Nov 2026: ia halaman
   // pengalihan ber-noindex ke produk/solok-honey-wash (lihat REDIRECT_ROUTES).
 ];
@@ -223,6 +226,8 @@ check("FR-44: judul halaman produk menyebut daerah asal", () => {
     "produk/yellow-bourbon": "Jawa Barat",
     "produk/solok-honey-wash": "Sumatera Barat",
     "produk/blueberry-infused": "Jawa Tengah",
+    "produk/peach-infused": "Jawa Tengah",
+    "produk/guava-infused": "Jawa Tengah",
   };
   for (const [route, needle] of Object.entries(expectations)) {
     const title = titleOf(pages.get(route).html);
@@ -330,12 +335,12 @@ check("FR-49: beranda memuat Organization dengan jam balas 08:00–21:00", () =>
   assert.equal(hours?.dayOfWeek?.length, 7, "jam balas harus berlaku 7 hari");
 });
 
-check("FR-49: keenam belas halaman produk memuat Product + Offer + BreadcrumbList", () => {
+check("FR-49: setiap halaman produk memuat Product + Offer + BreadcrumbList", () => {
   const productRoutes = PUBLIC_ROUTES.filter(
     (route) => route.startsWith("produk/") || route.startsWith("houseblend/"),
   );
-  // 13 single origin (sejak 30 Nov 2026) + 3 lini houseblend.
-  assert.equal(productRoutes.length, 16);
+  // 15 single origin (sejak 15 Des 2026) + 3 lini houseblend.
+  assert.equal(productRoutes.length, 18);
   for (const route of productRoutes) {
     const blocks = jsonLdOf(pages.get(route).html).map((raw) => JSON.parse(raw));
     const product = blocks.find((block) => block["@type"] === "Product");
@@ -839,18 +844,18 @@ check(
 
 const catalog = catalogModule;
 
-check("BRD Bagian 12: katalog tayang berisi 16 produk dan 21 varian jual", () => {
+check("BRD Bagian 12: katalog tayang berisi 18 produk dan 23 varian jual", () => {
   const products = catalog.allProducts ?? catalog.products;
   assert.ok(Array.isArray(products), "daftar produk tidak ditemukan di catalog");
-  assert.equal(products.length, 16);
+  assert.equal(products.length, 18);
   const variantCount = products.reduce(
     (total, product) => total + product.variants.length,
     0,
   );
-  // 13 biji single origin x 1 kemasan 200 gr = 13 (sejak 30 Nov 2026; 26 Nov
+  // 15 biji single origin x 1 kemasan 200 gr = 15 (sejak 15 Des 2026; 26 Nov
   // 2026 8), ditambah BOLD dan BRIGHT x 3 ukuran = 6, ditambah Full Robusta x
   // 2 ukuran = 2.
-  assert.equal(variantCount, 21);
+  assert.equal(variantCount, 23);
 });
 
 check("BRD Bagian 12: halaman katalog menampilkan seluruh nama produk", () => {
@@ -1215,7 +1220,7 @@ check("QR: kopi di luar katalog (Peneli) tetap punya halaman, tanpa tautan produ
 check("QR: kode -pack1 lima biji baru menautkan halaman produknya", () => {
   // Stikernya tercetak sebelum kopinya masuk katalog (href: null). Sejak 30 Nov
   // 2026 kode yang sama wajib membuka /q yang menautkan /produk/<slug>.
-  for (const slug of ["gunung-tilu", "manglayang-honey", "yellow-bourbon", "solok-honey-wash", "blueberry-infused"]) {
+  for (const slug of ["gunung-tilu", "manglayang-honey", "yellow-bourbon", "solok-honey-wash", "blueberry-infused", "peach-infused", "guava-infused"]) {
     const html = pages.get(`q/${slug}-pack1`)?.html;
     assert.ok(html, `/q/${slug}-pack1 tidak dibangun`);
     assert.ok(html.includes("Tentang kopi ini"), `/q/${slug}-pack1 tidak menautkan halaman produk`);

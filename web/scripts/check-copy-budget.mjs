@@ -86,6 +86,8 @@ const BUDGETS = new Map([
   ["produk/yellow-bourbon", 280],
   ["produk/solok-honey-wash", 280],
   ["produk/blueberry-infused", 280],
+  ["produk/peach-infused", 280],
+  ["produk/guava-infused", 280],
   ["cerita-kami", 260],
   ["kontak", 260],
 ]);

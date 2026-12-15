@@ -483,5 +483,8 @@ insert into public.varian (kode, jenis, ukuran, harga, batas_min, urutan) values
   ('manglayang-honey-pack1',   'MANGLAYANG HONEY',   '200 gr', 150000, 5, 240),
   ('blueberry-infused-pack1',  'BLUEBERRY INFUSED',  '200 gr', 150000, 5, 250),
   -- Gunung Tilu (owner, 29 Nov 2026): datang di invoice Santana INVRSV44167, batch 3,5.
-  ('gunung-tilu-pack1',        'GUNUNG TILU',        '200 gr', 150000, 5, 260)
+  ('gunung-tilu-pack1',        'GUNUNG TILU',        '200 gr', 150000, 5, 260),
+  -- Owner, 15 Des 2026.
+  ('peach-infused-pack1',      'PEACH INFUSED',      '200 gr', 170000, 5, 270),
+  ('guava-infused-pack1',      'GUAVA INFUSED',      '200 gr', 170000, 5, 280)
 on conflict (kode) do nothing;

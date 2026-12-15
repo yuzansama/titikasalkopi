@@ -171,6 +171,8 @@ const BARU = [
   "yellow-bourbon",
   "solok-honey-wash",
   "blueberry-infused",
+  "peach-infused",
+  "guava-infused",
 ];
 
 check("Stok opsional: sheet TANPA baris kelima biji baru tetap diterima", () => {

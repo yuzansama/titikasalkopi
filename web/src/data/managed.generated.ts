@@ -52,6 +52,8 @@ export const managedCatalog: ManagedCatalog = {
     "houseblend.full-robusta": 180000,
     "houseblend.full-robusta.half": 100000,
     "single.blueberry-infused.pack1": 170000,
+    "single.peach-infused.pack1": 170000,
+    "single.guava-infused.pack1": 170000,
   },
 
   stok: {
@@ -71,6 +73,8 @@ export const managedCatalog: ManagedCatalog = {
     "yellow-bourbon": "available",
     "solok-honey-wash": "available",
     "blueberry-infused": "available",
+    "peach-infused": "available",
+    "guava-infused": "available",
   },
 };
 

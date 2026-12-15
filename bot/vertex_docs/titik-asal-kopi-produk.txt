@@ -1,7 +1,7 @@
 # Pengetahuan bot Titik Asal Kopi (mas_bas_bot)
 
 Sumber: `docs/00-brand-brief.md`, `web/src/data/products.ts`, harga dan stok dari `web/src/data/managed.generated.ts`
-(harga single origin dari owner 26 Nov 2026; status stok dari tab `stok` Google Sheet tracker per 30 Nov 2026) dan `web/src/data/segera-hadir.ts`. Fakta edukasi
+(harga single origin dari owner 26 Nov 2026; status stok dari tab `stok` Google Sheet tracker per 30 Nov 2026; Peach dan Guava Infused dari owner 15 Des 2026) dan `web/src/data/segera-hadir.ts`. Fakta edukasi
 kopi umum ada di `marketing/FACTS_EDU.md`. Kalau harga atau stok di sheet owner berubah, perbarui bagian Dijual sekarang
 dan Stok di bawah, lalu jalankan `python bot/vertex_setup.py`.
 
@@ -57,13 +57,14 @@ Semua houseblend ready stock. Harga:
 - Rasio arabica : robusta khusus (misalnya 70:30 atau 50:50) atau varian blend lain: jangan sebut harga atau
   ketersediaannya. Minta pelanggan langsung chat admin di WhatsApp 0851-2155-9488 (https://wa.me/6285121559488).
 
-## Single origin: Rp150.000 per 200 gr (Blueberry Infused Rp170.000)
-Semua single origin (16 kopi di bawah) harganya Rp150.000 per kemasan 200 gr (owner, 26 Nov 2026), kecuali Blueberry
-Infused: Rp170.000 per kemasan 200 gr (owner, 30 Nov 2026). Hanya ada
-kemasan 200 gr; tidak ada kemasan 100 gr atau paket 3 pack. Pesan lewat tombol "Pesan kopi" atau /pesan.
+## Single origin: Rp150.000 per 200 gr (varian Infused Rp170.000)
+Semua single origin (18 kopi di bawah) harganya Rp150.000 per kemasan 200 gr (owner, 26 Nov 2026), kecuali tiga varian
+Infused, yaitu Blueberry Infused, Peach Infused dan Guava Infused: Rp170.000 per kemasan 200 gr (owner, 30 Nov dan
+15 Des 2026). Hanya ada kemasan 200 gr; tidak ada kemasan 100 gr atau paket 3 pack. Pesan lewat tombol "Pesan kopi" atau /pesan.
 
-Status per 30 Nov 2026:
-- **Ready stock**: Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused. Stoknya
+Status per 15 Des 2026:
+- **Ready stock**: Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused, Peach
+  Infused, Guava Infused. Stoknya
   sedikit; jangan menyebut jumlah bungkus, cukup bilang ready dan admin mengonfirmasi saat pesanan masuk.
 - **Kosong, bisa pre-order**: Oelbiteno, Abmisibil, Sabin, Pyramid, Palimping, Kerinci, Pondok Baru, Sindoro.
 - **Segera hadir, bisa pre-order**: Gn. Tiom, Peneli, Kersamanah Anaerob.
@@ -94,6 +95,8 @@ kopi yang berbeda.
 - **Yellow Bourbon**: Jawa Barat. Ready stock. Halaman: titikasalkopi.id/produk/yellow-bourbon.
 - **Blueberry Infused**: Jawa Tengah. Ready stock. Rp170.000 per 200 gr (beda dari single origin lain). Halaman:
   titikasalkopi.id/produk/blueberry-infused.
+- **Peach Infused**: Jawa Tengah. Ready stock. Rp170.000 per 200 gr. Halaman: titikasalkopi.id/produk/peach-infused.
+- **Guava Infused**: Jawa Tengah. Ready stock. Rp170.000 per 200 gr. Halaman: titikasalkopi.id/produk/guava-infused.
 - **Solok Honey & Wash**: Solok, Sumatera Barat. Ready stock. Lihat bagian Solok di bawah.
 - **Gn. Tiom**: Papua. Segera hadir, bisa pre-order.
 - **Peneli**: Papua. Segera hadir, bisa pre-order.
@@ -130,8 +133,9 @@ artinya; tanya proses yang dimaksud atau arahkan ke WhatsApp. Kalau pelanggan ti
 bilang saat order lewat WhatsApp supaya dibantu memilih.
 
 ## Stok
-Per 30 Nov 2026. Semua houseblend (BOLD, BRIGHT, Full Robusta) tersedia. Single origin Rp150.000/200 gr (Blueberry Infused
-Rp170.000/200 gr): ready stock Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash, Blueberry Infused; yang lain kosong atau segera
+Per 15 Des 2026. Semua houseblend (BOLD, BRIGHT, Full Robusta) tersedia. Single origin Rp150.000/200 gr (Blueberry, Peach
+dan Guava Infused Rp170.000/200 gr): ready stock Gunung Tilu, Manglayang Honey, Yellow Bourbon, Solok Honey & Wash,
+Blueberry Infused, Peach Infused, Guava Infused; yang lain kosong atau segera
 hadir dan bisa pre-order (lihat bagian Single origin). Jangan menyebut jumlah bungkus atau kilo. Untuk ongkir dan waktu
 kirim, arahkan ke WhatsApp. Untuk pesan houseblend atau single origin, tombol Pesan kopi atau /pesan. Full Robusta
 belum ada di tombol: pesan lewat WhatsApp.

@@ -254,6 +254,9 @@ const LEMBAR_PRODUCT = {
     "Yellow Bourbon",
     "Solok Honey & Wash",
     "Blueberry Infused",
+    // Ditambahkan owner 15 Des 2026.
+    "Peach Infused",
+    "Guava Infused",
   ],
   // Biji yang punya baris pada kolom "Mini Packs" lembar itu.
   denganKemasanMini: [
@@ -709,7 +712,8 @@ check("tidak ada baris keranjang yang membawa harga kedua", () => {
  * dihitung dari data yang sedang diuji, katalog yang menyusut diam-diam akan
  * tetap lulus.
  *
- *   13 biji single origin x 1 kemasan 200 gr = 13 (sejak 30 Nov 2026: lima biji
+ *   15 biji single origin x 1 kemasan 200 gr = 15 (15 Des 2026: Peach dan Guava
+ *   Infused ditambahkan; sejak 30 Nov 2026: lima biji
  *     baru dari owner; 26 Nov 2026 8; sebelumnya 23),
  * + BOLD dan BRIGHT x 3 ukuran (100 gr, 200 gr, 1 kg) = 6,
  * + Full Robusta x 2 ukuran (1 kg, 0,5 kg) = 2.
@@ -718,7 +722,7 @@ check("tidak ada baris keranjang yang membawa harga kedua", () => {
  * dari `assets/brand/Kopi from heart.xlsx`; lini "Katalog Kopi 100 gram" dari
  * poster dihapus seluruhnya.
  */
-const EXPECTED_VARIANT_COUNT = 21;
+const EXPECTED_VARIANT_COUNT = 23;
 
 check("seluruh subtotal baris bilangan bulat untuk setiap varian katalog", () => {
   const items = Object.values(index).flatMap((entry) =>
