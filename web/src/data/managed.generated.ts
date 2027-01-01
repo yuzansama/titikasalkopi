@@ -32,7 +32,7 @@ export type ManagedCatalog = {
 };
 
 export const managedCatalog: ManagedCatalog = {
-  syncedAt: "2027-01-01",
+  syncedAt: "2027-01-02",
 
   harga: {
     "single.signature.pack1": 150000,
